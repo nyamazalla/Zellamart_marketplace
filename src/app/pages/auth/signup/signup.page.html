@@ -1,0 +1,161 @@
+<ion-header>
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Create Account</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="signup-container">
+    <div class="welcome-section">
+      <h2>Welcome to ZellaMart Marketplace!</h2>
+      <p>Join thousands of customers in Lesotho's premier marketplace</p>
+    </div>
+
+    <!-- Step Indicatorr -->
+    <div class="step-indicator">
+      <div class="step active">
+        <ion-icon name="checkmark-circle" color="success"></ion-icon>
+        <span>Step 1</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <ion-icon name="ellipse" color="medium"></ion-icon>
+        <span>Step 2</span>
+      </div>
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+      <!-- Profile Picture Upload -->
+      <div class="profile-picture-section">
+        <div class="profile-picture-container">
+          <div class="profile-picture" [class.has-image]="profileImageUrl">
+            <img *ngIf="profileImageUrl" [src]="profileImageUrl" alt="Profile Preview">
+            <ion-icon *ngIf="!profileImageUrl" name="person" size="large"></ion-icon>
+          </div>
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none;">
+          <ion-button fill="outline" size="small" (click)="fileInput.click()">
+            <ion-icon name="camera" slot="start"></ion-icon>
+            {{ profileImageUrl ? 'Change Photo' : 'Add Photo' }}
+          </ion-button>
+        </div>
+        <p class="photo-note">Profile picture is optional</p>
+      </div>
+
+      <!-- First Name -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('firstName')">
+        <ion-label position="stacked">First Name *</ion-label>
+        <ion-input 
+          formControlName="firstName" 
+          placeholder="Enter your first name"
+          [class.error]="isFieldInvalid('firstName')">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('firstName')" class="error-message">
+        {{ getErrorMessage('firstName') }}
+      </ion-text>
+
+      <!-- Last Name -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('lastName')">
+        <ion-label position="stacked">Last Name *</ion-label>
+        <ion-input 
+          formControlName="lastName" 
+          placeholder="Enter your last name"
+          [class.error]="isFieldInvalid('lastName')">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('lastName')" class="error-message">
+        {{ getErrorMessage('lastName') }}
+      </ion-text>
+
+      <!-- Email -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('email')">
+        <ion-label position="stacked">Email Address *</ion-label>
+        <ion-input 
+          type="email" 
+          formControlName="email" 
+          placeholder="Enter your email address"
+          [class.error]="isFieldInvalid('email')">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('email')" class="error-message">
+        {{ getErrorMessage('email') }}
+      </ion-text>
+
+      <!-- Password -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('password')">
+        <ion-label position="stacked">Password *</ion-label>
+        <ion-input 
+          [type]="showPassword ? 'text' : 'password'" 
+          formControlName="password" 
+          placeholder="Create a secure password"
+          [class.error]="isFieldInvalid('password')">
+        </ion-input>
+        <ion-button fill="clear" slot="end" (click)="togglePasswordVisibility()">
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('password')" class="error-message">
+        {{ getErrorMessage('password') }}
+      </ion-text>
+
+      <!-- Phone Number -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('phone')">
+        <ion-label position="stacked">Phone Number *</ion-label>
+        <ion-input 
+          type="tel" 
+          formControlName="phone" 
+          placeholder="Enter your phone number"
+          [class.error]="isFieldInvalid('phone')">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('phone')" class="error-message">
+        {{ getErrorMessage('phone') }}
+      </ion-text>
+
+      <!-- Location -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('location')">
+        <ion-label position="stacked">Location *</ion-label>
+        <ion-input 
+          formControlName="location" 
+          placeholder="Enter your city or district"
+          [class.error]="isFieldInvalid('location')">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('location')" class="error-message">
+        {{ getErrorMessage('location') }}
+      </ion-text>
+
+      <!-- Sign Up Code (Optional)
+      <ion-item class="form-item">
+        <ion-label position="stacked">Referral Code (Optional)</ion-label>
+        <ion-input 
+          formControlName="signupCode" 
+          placeholder="Enter referral code if you have one">
+        </ion-input>
+      </ion-item> -->
+
+      <!-- Next Button -->
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        color="success" 
+        size="large"
+        [disabled]="signupForm.invalid"
+        class="submit-button">
+        <ion-icon name="arrow-forward" slot="end"></ion-icon>
+        Continue to Step 2
+      </ion-button>
+    </form>
+
+    <!-- Footer Links -->
+    <div class="footer-links">
+      <p>Already have an account? <a routerLink="/login">Sign In</a></p>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,474 @@
+// Content Background - Dark blue gradient with white/gray text
+ion-content {
+  --background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  --padding-top: 8px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-bottom: 0;
+  color: #f1f5f9;
+}
+
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --color: #ffffff;
+    --border-width: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    ion-title {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    ion-back-button {
+      --color: #ffffff;
+    }
+  }
+}
+
+.search-filter-section {
+  background: #1e293b;
+  padding: 24px 16px;
+  margin: 0 16px 20px 16px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  ion-searchbar {
+    --background: #0f172a;
+    --color: #f1f5f9;
+    --placeholder-color: #64748b;
+    --icon-color: #818cf8;
+    --clear-button-color: #818cf8;
+    --border-radius: 12px;
+    --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    padding: 0;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+
+    .searchbar-input {
+      font-size: 0.9375rem;
+      color: #f1f5f9;
+    }
+  }
+
+  ion-segment {
+    --background: #0f172a;
+    border-radius: 12px;
+    padding: 4px;
+    overflow-x: auto;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    ion-segment-button {
+      --indicator-color: #818cf8;
+      --indicator-box-shadow: 0 2px 8px rgba(129, 140, 248, 0.3);
+      --color: #94a3b8;
+      --color-checked: #f1f5f9;
+      min-height: 40px;
+      font-weight: 600;
+      min-width: 90px;
+      border-radius: 8px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 0.875rem;
+
+      &[aria-selected="true"] {
+        background: #334155;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  min-height: 50vh;
+  background: transparent;
+
+  ion-spinner {
+    margin-bottom: 20px;
+    width: 48px;
+    height: 48px;
+    --color: #818cf8;
+  }
+
+  p {
+    color: #94a3b8;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.user-stats {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+
+  ion-chip {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.75rem;
+    height: 24px;
+    --background: rgba(129, 140, 248, 0.15);
+    --color: #818cf8;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+    border: 1px solid rgba(129, 140, 248, 0.2);
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      --background: rgba(129, 140, 248, 0.25);
+    }
+
+    ion-icon {
+      font-size: 14px;
+      color: #818cf8;
+    }
+
+    ion-label {
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  text-align: center;
+  min-height: 50vh;
+  background: transparent;
+
+  ion-icon {
+    font-size: 80px;
+    color: #64748b;
+    margin-bottom: 24px;
+    opacity: 0.7;
+  }
+
+  h3 {
+    color: #f1f5f9;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #94a3b8;
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+ion-list {
+  padding: 0 16px 16px;
+  background: transparent;
+}
+
+ion-item-sliding {
+  margin-bottom: 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+ion-item {
+  --background: #1e293b;
+  --padding-start: 20px;
+  --inner-padding-end: 20px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --border-radius: 16px;
+  --ripple-color: rgba(129, 140, 248, 0.1);
+  border-radius: 16px;
+  margin: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    border-color: rgba(129, 140, 248, 0.3);
+  }
+
+  ion-avatar {
+    width: 60px;
+    height: 60px;
+    margin-right: 16px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  ion-label {
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+
+      ion-badge {
+        font-weight: 600;
+        font-size: 0.6875rem;
+        padding: 4px 8px;
+        border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    p {
+      color: #94a3b8;
+      font-size: 0.875rem;
+      margin-bottom: 10px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+  }
+
+  // Swipe indicator on the right side
+  .swipe-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 12px;
+    opacity: 0.6;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    min-width: 60px;
+
+    .swipe-arrow {
+      font-size: 24px;
+      color: #64748b;
+      animation: swipeHint 2s ease-in-out infinite;
+    }
+
+    .swipe-hint {
+      font-size: 0.625rem;
+      color: #94a3b8;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    // Show hint on hover (desktop)
+    @media (hover: hover) {
+      &:hover {
+        opacity: 1;
+
+        .swipe-arrow {
+          color: #818cf8;
+          transform: translateX(4px);
+        }
+
+        .swipe-hint {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  // Animate arrow on item hover
+  &:hover {
+    .swipe-indicator {
+      opacity: 1;
+
+      .swipe-arrow {
+        color: #818cf8;
+      }
+    }
+  }
+}
+
+// Swipe animation hint
+@keyframes swipeHint {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateX(6px);
+    opacity: 1;
+  }
+}
+
+ion-item-options {
+  border-radius: 16px;
+  overflow: hidden;
+
+  ion-item-option {
+    --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0 20px;
+    transition: all 0.3s ease;
+    letter-spacing: -0.01em;
+
+    &:first-child {
+      border-radius: 0 16px 16px 0;
+    }
+
+    &:hover {
+      --background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+      transform: scale(1.05);
+    }
+
+    &[color="danger"] {
+      --background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+
+      &:hover {
+        --background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      }
+    }
+
+    &[color="success"] {
+      --background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+      &:hover {
+        --background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      }
+    }
+
+    &[color="tertiary"] {
+      --background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+
+      &:hover {
+        --background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+      }
+    }
+
+    ion-icon {
+      font-size: 20px;
+      margin-right: 8px;
+    }
+  }
+}
+
+// Role Selection Alert styles are defined in global.scss
+// This ensures proper styling for Ionic AlertController components
+
+// Responsive Design
+@media (max-width: 640px) {
+  .search-filter-section {
+    padding: 12px;
+
+    ion-segment {
+      ion-segment-button {
+        min-width: 70px;
+        font-size: 0.8125rem;
+      }
+    }
+  }
+
+  ion-item {
+    --padding-start: 16px;
+    --inner-padding-end: 16px;
+
+    ion-avatar {
+      width: 52px;
+      height: 52px;
+    }
+
+    ion-label h2 {
+      font-size: 1rem;
+    }
+
+    .swipe-indicator {
+      min-width: 50px;
+      padding: 6px 8px;
+
+      .swipe-arrow {
+        font-size: 20px;
+      }
+
+      .swipe-hint {
+        font-size: 0.5625rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .search-filter-section {
+    padding: 10px;
+
+    ion-segment {
+      padding: 3px;
+
+      ion-segment-button {
+        min-width: 60px;
+        min-height: 36px;
+        font-size: 0.75rem;
+      }
+    }
+  }
+
+  ion-item {
+    --padding-start: 12px;
+    --inner-padding-end: 12px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+
+    ion-avatar {
+      width: 48px;
+      height: 48px;
+      margin-right: 12px;
+    }
+
+    .swipe-indicator {
+      min-width: 40px;
+      padding: 4px 6px;
+
+      .swipe-arrow {
+        font-size: 18px;
+      }
+
+      .swipe-hint {
+        display: none; // Hide hint text on very small screens
+      }
+    }
+  }
+}
+

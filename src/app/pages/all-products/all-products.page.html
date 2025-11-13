@@ -1,0 +1,176 @@
+<ion-header [translucent]="true" class="main-header">
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>All Products</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openFilters()">
+        <ion-icon name="options-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Searchbar -->
+  <ion-toolbar class="toolbar2">
+    <ion-searchbar placeholder="Search products, brands, categories, seller" [(ngModel)]="searchQuery"
+      (ionInput)="filterProducts()" class="searchbar"></ion-searchbar>
+  </ion-toolbar>
+
+  <!-- Categories Segment -->
+  <ion-segment scrollable value="all" [(ngModel)]="selectedCategory" (ionChange)="filterProducts()" class="category-segment">
+    <ion-segment-button value="all">
+      <ion-label>All</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="electronics">
+      <ion-label>Electronics</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="fashion">
+      <ion-label>Fashion</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="home">
+      <ion-label>Home</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="food">
+      <ion-label>Food</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="vehicles">
+      <ion-label>Vehicles</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="toys">
+      <ion-label>Toys</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="entertainment">
+      <ion-label>Entertainment</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+</ion-header>
+
+<ion-content id="main-content" [fullscreen]="true">
+
+  <!-- Filter Chips -->
+  <ion-chip *ngIf="priceRange" color="primary" (click)="clearPrice()">
+    Price: {{priceRange}}
+    <ion-icon name="close-circle" color="light"></ion-icon>
+  </ion-chip>
+  <ion-chip *ngIf="selectedBrand" color="secondary" (click)="clearBrand()">
+    Brand: {{selectedBrand}}
+    <ion-icon name="close-circle" color="light"></ion-icon>
+  </ion-chip>
+
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading products...</p>
+  </div>
+
+  <!-- Products Grid -->
+  <ion-grid *ngIf="!isLoading">
+    <ion-row>
+      <ion-col size="6" sizeMd="4" sizeLg="3" *ngFor="let product of filteredProducts">
+        <ion-card class="product-card" (click)="goToDetails(product.id)">
+
+          <ion-button 
+            fill="clear" 
+            class="favorite-button" 
+            [class.favorite-active]="isFavorite(product)"
+            size="small" 
+            (click)="toggleFavorite(product); $event.stopPropagation()">
+            <ion-icon 
+              slot="icon-only" 
+              [name]="isFavorite(product) ? 'heart' : 'heart-outline'"
+              [color]="isFavorite(product) ? 'danger' : 'medium'">
+            </ion-icon>
+          </ion-button>
+  
+          <div class="product-image-container">
+            <img class="product-image" [src]="product.thumbnail" [alt]="product.name" [title]="product.name" title="Product image" />
+            
+            <!-- Discount Badge -->
+            <ion-badge 
+              color="danger" 
+              class="discount-badge"
+              [class.no-discount]="!hasDiscount(product)">
+              {{ getDiscountPercentage(product) !== null ? '-' + getDiscountPercentage(product) + '%' : '0%' }}
+            </ion-badge>
+          </div>
+          
+          <ion-card-content>
+            <h2 class="product-title">{{product.name}}</h2>
+            <div class="price-container">
+              <p class="product-price">LSL {{product.price | number:'1.2-2'}}</p>
+              <p *ngIf="hasDiscount(product) && product.originalPrice" class="original-price">
+                LSL {{product.originalPrice | number:'1.2-2'}}
+              </p>
+            </div>
+            <div class="product-rating">
+              <ion-badge color="success">{{product.rating}} ★</ion-badge>
+              <span class="review-count">({{product.reviewCount}})</span>
+            </div>
+            <p class="vendor-name">{{product.vendorName}}</p>
+            <ion-button 
+              expand="block" 
+              size="small" 
+              color="primary"
+              (click)="addToCart(product); $event.stopPropagation()">
+              Add to Cart
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- No Products Found -->
+  <div *ngIf="!isLoading && filteredProducts.length === 0" class="no-products">
+    <ion-icon name="search-outline" size="large"></ion-icon>
+    <h2>No products found</h2>
+    <p>Try adjusting your search or filters</p>
+    <ion-button fill="outline" color="primary" (click)="clearAllFilters()">
+      Clear Filters
+    </ion-button>
+  </div>
+  
+</ion-content>
+
+<!-- Floating AI Button -->
+<ion-fab vertical="bottom" horizontal="end" slot="fixed">
+  <ion-fab-button (click)="openAIChatbot()" color="warning">
+    <ion-icon name="sparkles"></ion-icon>
+  </ion-fab-button>
+</ion-fab>
+
+<!-- Filter Modal -->
+<ion-modal [isOpen]="isFilterOpen" (didDismiss)="isFilterOpen=false">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Filters</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="isFilterOpen=false">Close</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        <ion-item>
+          <ion-label>Price Range</ion-label>
+          <ion-select [(ngModel)]="priceRange" (ionChange)="applyFilters()">
+            <ion-select-option value="0-100">M0 - M100</ion-select-option>
+            <ion-select-option value="100-500">M100 - M500</ion-select-option>
+            <ion-select-option value="500-1000">M500 - M1000</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label>Brand</ion-label>
+          <ion-select [(ngModel)]="selectedBrand" (ionChange)="applyFilters()">
+            <ion-select-option value="Samsung">Samsung</ion-select-option>
+            <ion-select-option value="Nike">Nike</ion-select-option>
+            <ion-select-option value="Ikea">Ikea</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-modal>

@@ -1,0 +1,110 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Feedback & Suggestions</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="feedback-content">
+  <div class="feedback-wrapper">
+    <!-- Header Section -->
+    <div class="header-section">
+      <ion-icon name="chatbubble-ellipses-outline" class="header-icon"></ion-icon>
+      <h1>We'd Love to Hear From You!</h1>
+      <p>Your feedback helps us improve ZellaMart. Share your thoughts, report bugs, or make suggestions.</p>
+    </div>
+
+    <!-- Form Section -->
+    <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()" class="feedback-form">
+      <!-- Category Selection -->
+      <div class="form-section">
+        <ion-label class="section-label">
+          <ion-icon name="list-outline"></ion-icon>
+          Category
+        </ion-label>
+        
+        <ion-segment formControlName="category" class="category-segment">
+          <ion-segment-button 
+            *ngFor="let cat of categories" 
+            [value]="cat.value"
+            class="category-button">
+            <ion-icon [name]="cat.icon"></ion-icon>
+            <ion-label>{{ cat.label }}</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+
+        <!-- Selected Category Display -->
+        <div class="selected-category-display" *ngIf="getSelectedCategory()">
+          <ion-chip [color]="getCategoryColor(getSelectedCategory()!)">
+            <ion-icon [name]="getCategoryIcon(getSelectedCategory()!)"></ion-icon>
+            <ion-label>
+              {{ getSelectedCategoryLabel() }}
+            </ion-label>
+          </ion-chip>
+        </div>
+      </div>
+
+      <!-- Message Section -->
+      <div class="form-section">
+        <ion-label class="section-label">
+          <ion-icon name="document-text-outline"></ion-icon>
+          Your Message
+        </ion-label>
+
+                  <ion-item class="message-item" [class.item-has-error]="feedbackForm.get('message')!.invalid && feedbackForm.get('message')!.touched">
+          <ion-label position="stacked">
+            Please provide details about your feedback
+            <span class="required">*</span>
+          </ion-label>
+          <ion-textarea
+            formControlName="message"
+            placeholder="Share your thoughts, describe the issue, or provide suggestions..."
+            rows="8"
+            [counter]="true"
+            maxlength="1000"
+            [autoGrow]="true">
+          </ion-textarea>
+        </ion-item>
+
+        <!-- Validation Messages -->
+        <div class="validation-messages" *ngIf="feedbackForm.get('message')!.touched">
+          <p class="error-message" *ngIf="feedbackForm.get('message')!.errors && feedbackForm.get('message')!.errors!['required']">
+            Message is required.
+          </p>
+          <p class="error-message" *ngIf="feedbackForm.get('message')!.errors && feedbackForm.get('message')!.errors!['minlength']">
+            Message must be at least 10 characters long.
+          </p>
+        </div>
+
+        <div class="help-text">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          <span>Be as specific as possible. This helps us understand and address your feedback better.</span>
+        </div>
+      </div>
+
+      <!-- Info Card -->
+      <ion-card class="info-card">
+        <ion-card-content>
+          <ion-icon name="shield-checkmark-outline" color="primary"></ion-icon>
+          <div>
+            <h3>Privacy & Response</h3>
+            <p>Your feedback is confidential. We review all submissions and may respond via email if you've provided contact information in your profile.</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Submit Button -->
+      <ion-button 
+        expand="block" 
+        type="submit"
+        [disabled]="feedbackForm.invalid || isLoading"
+        class="submit-button"
+        [color]="getCategoryColor(getSelectedCategory() || 'suggestion')">
+        <ion-icon name="send-outline" slot="start"></ion-icon>
+        <ion-label>Submit Feedback</ion-label>
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

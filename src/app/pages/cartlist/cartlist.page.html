@@ -1,0 +1,97 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>My Cart</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Cart Items -->
+  <ion-list *ngIf="cartItems.length > 0; else emptyCart">
+    <ion-item-sliding *ngFor="let item of cartItems; let i = index">
+      
+      <!-- Product Info -->
+      <ion-item>
+        <ion-thumbnail slot="start">
+          <img [src]="item.productImage" [alt]="item.productName">
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ item.productName }}</h2>
+                  <p>Price: LSL {{ item.price | number:'1.2-2' }}</p>
+          <p>Vendor: {{ item.vendorName }}</p>
+        </ion-label>
+        <ion-text color="primary" slot="end">
+          <strong>LSL {{ (item.price * item.quantity) | number:'1.2-2' }}</strong>
+        </ion-text>
+
+        <div class="cart-controls">
+          <ion-button size="small" fill="outline" (click)="decreaseQuantity(item.id, item.quantity)">
+            <ion-icon *ngIf="item.quantity === 1" name="trash"></ion-icon>
+            <span *ngIf="item.quantity !== 1">-</span>
+          </ion-button>
+          <span class="qty">{{ item.quantity }}</span>
+          <ion-button size="small" fill="outline" (click)="increaseQuantity(item.id, item.quantity)">+</ion-button>
+        </div>
+
+      </ion-item>
+
+      <!-- Swipe to Remove -->
+       <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="removeItem(item.id)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list> 
+
+  <!-- Empty Cart Template -->
+  <ng-template #emptyCart>
+    <div class="empty-cart">
+      <ion-icon name="cart-outline" size="large"></ion-icon>
+      <h2>Your cart is empty</h2>
+      <ion-button expand="block" color="primary" routerLink="/all-products">
+        Continue Shopping
+      </ion-button>
+    </div>
+  </ng-template>
+
+ 
+</ion-content>
+
+<ion-footer>
+ <!-- Cart Summary -->
+ <ion-card *ngIf="cartItems.length > 0" class="card-summary">
+  <ion-card-header>
+    <ion-card-title>Order Summary</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+
+    <!-- <div class="summary-row">
+      <span>Subtotal</span>
+      <span>M{{ getSubtotal() }}</span>
+    </div> -->
+    <!-- <div class="summary-row">
+       <span>Delivery</span>
+      <span>M50</span> 
+    </div> -->
+    <div class="summary-row total">
+              <strong>Total</strong>
+              <strong>LSL {{ getSubtotal() | number:'1.2-2' }}</strong>
+    </div>
+
+    <ion-button expand="block" color="success" (click)="goToCheckout()">
+      Proceed to Payment
+    </ion-button>
+    <ion-button expand="block" fill="outline" color="primary" (click)="continueShopping()">
+      Continue Shopping
+    </ion-button>
+    <ion-button expand="block" fill="outline" color="danger" (click)="clearCart()">
+      Clear Cart
+    </ion-button>
+  </ion-card-content>
+</ion-card>
+</ion-footer>

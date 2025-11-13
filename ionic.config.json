@@ -1,0 +1,7 @@
+{
+  "name": "MyZella",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

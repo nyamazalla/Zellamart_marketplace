@@ -1,0 +1,16 @@
+<div class="empty-state">
+  <div class="empty-state-content">
+    <ion-icon [name]="icon" size="large" color="medium"></ion-icon>
+    <h2>{{ title }}</h2>
+    <p>{{ message }}</p>
+    
+    <ion-button 
+      *ngIf="showAction && actionText" 
+      [routerLink]="actionRoute"
+      fill="outline" 
+      class="action-button">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      {{ actionText }}
+    </ion-button>
+  </div>
+</div>

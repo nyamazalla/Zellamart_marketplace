@@ -1,0 +1,119 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin/admin-dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Alerted Users</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Search and Filter -->
+  <div class="search-filter-section">
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchChange($event)"
+      placeholder="Search users..."
+      show-clear-button="focus"
+      debounce="300">
+    </ion-searchbar>
+
+    <ion-segment
+      [(ngModel)]="filterType"
+      (ionChange)="onFilterChange($event)">
+      <ion-segment-button value="all">
+        <ion-label>All</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="warned">
+        <ion-label>Warned</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="reported">
+        <ion-label>Reported</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading alerted users...</p>
+  </div>
+
+  <!-- Users List -->
+  <ion-list *ngIf="!isLoading" class="users-list">
+    <ion-item-sliding *ngFor="let user of filteredUsers">
+      <ion-item button (click)="viewUserDetails(user)" class="alerted-user-item">
+        <ion-avatar slot="start">
+          <img 
+            [src]="user.profileimageurl || 'https://i.pravatar.cc/150?img=12'" 
+            [alt]="user.displayname || (user.firstname + ' ' + user.lastname) || 'User'"
+            [title]="(user.displayname || (user.firstname + ' ' + user.lastname) || 'User') + ' avatar'">
+        </ion-avatar>
+        <ion-label>
+          <h2>{{ user.displayname || (user.firstname + ' ' + user.lastname) || 'User' }}</h2>
+          <p>{{ user.email }}</p>
+          <div class="user-alert-info">
+            <ion-chip [color]="getAlertTypeColor(user.alertTypes || user.alertType)" size="small">
+              <ion-icon [name]="getAlertTypeIcon(user.alertTypes || user.alertType)"></ion-icon>
+              <ion-label>{{ getAlertTypeLabel(user.alertTypes || user.alertType) }}</ion-label>
+            </ion-chip>
+            <ion-chip *ngIf="user.reportCount" color="danger" size="small">
+              <ion-icon name="flag"></ion-icon>
+              <ion-label>{{ user.reportCount }} Report{{ user.reportCount > 1 ? 's' : '' }}</ion-label>
+            </ion-chip>
+            <ion-chip *ngIf="user.warningLevel" 
+              [color]="user.warningLevel === 'high' ? 'danger' : (user.warningLevel === 'medium' ? 'warning' : 'primary')" 
+              size="small">
+              <ion-icon name="warning"></ion-icon>
+              <ion-label>{{ user.warningLevel | titlecase }}</ion-label>
+            </ion-chip>
+          </div>
+          <div class="alert-reason" *ngIf="user.alertReason || user.warningMessage">
+            <ion-icon name="information-circle-outline" color="medium"></ion-icon>
+            <span>{{ user.alertReason || user.warningMessage }}</span>
+          </div>
+          <p class="alert-date">
+            <ion-icon name="time-outline" color="medium"></ion-icon>
+            Alerted: {{ formatDate(user.alertDate) }}
+          </p>
+        </ion-label>
+        <ion-note slot="end">
+          <div class="user-status-badge">
+            <ion-chip [color]="user.isactive ? 'success' : 'medium'" size="small">
+              <ion-icon [name]="user.isactive ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+              <ion-label>{{ user.isactive ? 'Active' : 'Inactive' }}</ion-label>
+            </ion-chip>
+          </div>
+        </ion-note>
+      </ion-item>
+      
+      <ion-item-options side="end">
+        <ion-item-option 
+          color="warning"
+          (click)="deactivateUser(user)">
+          <ion-icon name="close-circle-outline" slot="icon-only"></ion-icon>
+          Deactivate
+        </ion-item-option>
+        <ion-item-option 
+          color="danger"
+          (click)="blockUser(user)">
+          <ion-icon name="ban-outline" slot="icon-only"></ion-icon>
+          Block
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredUsers.length === 0" class="empty-state">
+    <ion-icon name="shield-checkmark-outline"></ion-icon>
+    <h3>No alerted users found</h3>
+    <p *ngIf="searchTerm || filterType !== 'all'">Try adjusting your search or filters</p>
+    <p *ngIf="!searchTerm && filterType === 'all'">All users are clear of warnings and reports</p>
+  </div>
+
+</ion-content>

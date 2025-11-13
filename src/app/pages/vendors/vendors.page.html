@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-gradient">
+  <ion-buttons slot="start">
+    <ion-back-button defaultHref="/dashboard"></ion-back-button>
+  </ion-buttons>
+
+    <ion-title>Vendors</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Featured Vendors</ion-label>
+      <ion-button size="small" fill="clear" (click)="seeAllVendors()">
+        See All
+      </ion-button>
+    </ion-list-header>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" size-md="6" *ngFor="let vendor of vendors.slice(0,7)">
+          <ion-card class="vendor-card">
+            <ion-item lines="none">
+              <ion-avatar slot="start">
+                <img [src]="vendor.image" alt="Vendor Image" />
+              </ion-avatar>
+              <ion-label>
+                <h2>{{ vendor.firstName }} {{ vendor.lastName }}
+                  <ion-badge *ngIf="vendor.verified" color="success" class="verify-badge">✔ Verified</ion-badge>
+                </h2>
+                <p>{{ vendor.businessType || 'Various / Not Specified' }}</p>
+              </ion-label>
+            </ion-item>
+
+            <ion-card-content>
+              <ion-button expand="block" size="small" color="primary" (click)="goToVendorDetails(vendor)">
+                See Vendor Details
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-list>
+
+</ion-content>

@@ -1,0 +1,156 @@
+<ion-header>
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/signup"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Complete Registration</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="signup-container">
+    <div class="welcome-section">
+      <h2>Almost There!</h2>
+      <p>Complete your profile with additional information</p>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step completed">
+        <ion-icon name="checkmark-circle" color="success"></ion-icon>
+        <span>Step 1</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step active">
+        <ion-icon name="checkmark-circle" color="success"></ion-icon>
+        <span>Step 2</span>
+      </div>
+    </div>
+
+    <!-- Profile Preview -->
+    <div class="profile-preview" *ngIf="signupData">
+      <div class="profile-info">
+        <div class="profile-avatar">
+          <img *ngIf="profileImageUrl" [src]="profileImageUrl" alt="Profile">
+          <ion-icon *ngIf="!profileImageUrl" name="person" size="large"></ion-icon>
+        </div>
+        <div class="profile-details">
+          <h3>{{ signupData.firstName }} {{ signupData.lastName }}</h3>
+          <p>{{ signupData.email }}</p>
+          <p>{{ signupData.phone }}</p>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="signupGroup2Form" (ngSubmit)="onSubmit()">
+
+      <!-- ID Type -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('idType')">
+        <ion-label position="stacked">ID Type *</ion-label>
+        <ion-select formControlName="idType" placeholder="Select your ID type">
+          <ion-select-option value="nationalId">National ID</ion-select-option>
+          <ion-select-option value="passport">Passport</ion-select-option>
+          <ion-select-option value="driversLicense">Driver's License</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('idType')" class="error-message">
+        {{ getErrorMessage('idType') }}
+      </ion-text>
+
+      <!-- ID Number -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('idNumber')">
+        <ion-label position="stacked">ID Number *</ion-label>
+        <ion-input 
+          formControlName="idNumber" 
+          placeholder="Enter your ID number"
+          [class.error]="isFieldInvalid('idNumber')">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('idNumber')" class="error-message">
+        {{ getErrorMessage('idNumber') }}
+      </ion-text>
+
+      <!-- Date of Birth -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('dateOfBirth')">
+        <ion-label position="stacked">Date of Birth *</ion-label>
+        <ion-input 
+          type="date" 
+          formControlName="dateOfBirth"
+          [max]="getMaxDate()">
+        </ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('dateOfBirth')" class="error-message">
+        {{ getErrorMessage('dateOfBirth') }}
+      </ion-text>
+
+      <!-- Gender -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('gender')">
+        <ion-label position="stacked">Gender *</ion-label>
+        <ion-select formControlName="gender" placeholder="Select your gender">
+          <ion-select-option value="male">Male</ion-select-option>
+          <ion-select-option value="female">Female</ion-select-option>
+          <ion-select-option value="other">Other</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('gender')" class="error-message">
+        {{ getErrorMessage('gender') }}
+      </ion-text>
+
+      <!-- Agreements -->
+      <div class="agreements-section">
+        <h4>Agreements</h4>
+        
+        <ion-item lines="none" class="agreement-item">
+          <ion-checkbox slot="start" formControlName="agreeAll"></ion-checkbox>
+          <ion-label>
+            <h3>Marketing Communications</h3>
+            <p>Receive promotions, updates, and marketing communications from ZellaMart</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item lines="none" class="agreement-item required">
+          <ion-checkbox slot="start" formControlName="acceptTerms"></ion-checkbox>
+          <ion-label>
+            <h3>Terms & Privacy *</h3>
+            <p>I accept ZellaMart's <a href="#" (click)="openTerms($event)">Terms of Service</a> and <a href="#" (click)="openPrivacy($event)">Privacy Policy</a></p>
+          </ion-label>
+        </ion-item>
+      </div>
+      
+      <ion-text color="danger" *ngIf="formError" class="error-message">
+        You must accept the Terms and Conditions to continue.
+      </ion-text>
+
+      <!-- Buttons -->
+      <div class="button-group">
+        <ion-button 
+          expand="block" 
+          color="medium" 
+          fill="outline" 
+          size="large"
+          (click)="goBack()">
+          <ion-icon name="arrow-back" slot="start"></ion-icon>
+          Back to Step 1
+        </ion-button>
+        
+        <ion-button 
+          expand="block" 
+          color="success" 
+          type="submit" 
+          size="large"
+          [disabled]="signupGroup2Form.invalid"
+          class="submit-button">
+          <ion-icon name="checkmark-circle" slot="start"></ion-icon>
+          Create Account
+        </ion-button>
+      </div>
+    </form>
+
+    <!-- Footer -->
+    <div class="footer-links">
+      <p>By creating an account, you agree to our terms and conditions</p>
+    </div>
+  </div>
+
+</ion-content>

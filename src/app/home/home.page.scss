@@ -1,0 +1,313 @@
+// Onboarding Page Styles
+.onboarding-bg {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --color: white;
+}
+
+.onboarding-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 24px;
+  position: relative;
+}
+
+// Header Styles
+.header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 0;
+  z-index: 10;
+}
+
+.skip-btn {
+  --color: rgba(255, 255, 255, 0.8);
+  --background-hover: rgba(255, 255, 255, 0.1);
+  font-weight: 500;
+  margin-right: -8px;
+}
+
+// Main Content Styles
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+// Logo Styles
+.logo-container {
+  position: relative;
+  margin-bottom: 48px;
+}
+
+.logo-circle {
+  width: 140px;
+  height: 140px;
+  background: rgba(250, 248, 248, 0.959);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 2;
+  animation: float 6s ease-in-out infinite;
+
+  // display: flex;
+  flex-direction: column;
+  // align-items: center; /* optional, to center images horizontally */
+  // gap: 10px; /* optional, spacing between images */
+}
+
+.logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  height: 160px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  filter: blur(20px);
+  z-index: 1;
+}
+
+.onboarding-img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+// Text Content Styles
+.text-content {
+  margin-bottom: 48px;
+}
+
+.onboarding-title {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.onboarding-desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+// Features Grid
+.features-grid {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  ion-icon {
+    font-size: 1.5rem;
+    color: white;
+  }
+}
+
+.feature-text {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+// Footer Styles
+.footer {
+  padding-bottom: 32px;
+}
+
+// Progress Dots
+.onboarding-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &.active {
+      background: white;
+      transform: scale(1.2);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+// Action Buttons
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.primary-btn {
+  --background: white;
+  --color: #667eea;
+  --background-hover: #f8f9fa;
+  --background-activated: #e9ecef;
+  --border-radius: 16px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+  font-weight: 600;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  
+  ion-icon {
+    font-size: 1.2rem;
+  }
+}
+
+.secondary-btn {
+  --border-color: rgba(255, 255, 255, 0.3);
+  --color: white;
+  --background-hover: rgba(255, 255, 255, 0.1);
+  --border-radius: 16px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+  font-weight: 500;
+  
+  ion-icon {
+    font-size: 1.2rem;
+  }
+}
+
+// Footer Text
+.footer-text {
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-weight: 500;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Animations
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+// Responsive Design
+@media (max-width: 480px) {
+  .onboarding-container {
+    padding: 0 20px;
+  }
+  
+  .logo-circle {
+    width: 120px;
+    height: 120px;
+    background: #f6f5f8;
+  }
+  
+  .onboarding-img {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .onboarding-title {
+    font-size: 1.75rem;
+  }
+  
+  .onboarding-desc {
+    font-size: 1rem;
+  }
+  
+  .features-grid {
+    gap: 24px;
+  }
+  
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    
+    ion-icon {
+      font-size: 1.3rem;
+    }
+  }
+}
+
+// Ripple effect for buttons
+.primary-btn, .secondary-btn {
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+  }
+  
+  &:focus::after {
+    animation: ripple 1s ease-out;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}

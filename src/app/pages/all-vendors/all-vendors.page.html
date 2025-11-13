@@ -1,0 +1,137 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>All Vendors</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="clearFilters()">
+        <ion-icon name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Search Bar -->
+  <ion-searchbar
+    [(ngModel)]="searchQuery"
+    (ionInput)="onSearchChange($event)"
+    placeholder="Search vendors..."
+    show-clear-button="focus"
+    class="search-bar">
+  </ion-searchbar>
+
+  <!-- Filters -->
+  <div class="filters-container">
+    <ion-segment [(ngModel)]="selectedCategory" (ionChange)="onCategoryChange($event)" class="category-filter">
+      <ion-segment-button *ngFor="let category of categories" [value]="category.value">
+        <ion-label>{{ category.label }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+    <ion-select
+      [(ngModel)]="sortBy"
+      (ionChange)="onSortChange($event)"
+      placeholder="Sort by"
+      class="sort-select">
+      <ion-select-option *ngFor="let option of sortOptions" [value]="option.value">
+        {{ option.label }}
+      </ion-select-option>
+    </ion-select>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading vendors...</p>
+  </div>
+
+  <!-- Vendors List -->
+  <div *ngIf="!isLoading && filteredVendors.length > 0" class="vendors-container">
+    <ion-card *ngFor="let vendor of filteredVendors; trackBy: trackByVendorId" class="vendor-card" (click)="goToVendorDetails(vendor)">
+      <ion-card-content class="vendor-content">
+        <!-- Vendor Header -->
+        <div class="vendor-header-simple">
+          <div class="vendor-logo-wrapper">
+            <img 
+              [src]="vendor.logo" 
+              [alt]="vendor.businessName" 
+              class="vendor-logo-img" 
+              (error)="handleImageError($event, 'profile', vendor.businessName)"
+              loading="lazy">
+            <ion-badge *ngIf="vendor.isVerified" color="success" class="verified-badge">
+              <ion-icon name="checkmark-circle"></ion-icon>
+            </ion-badge>
+          </div>
+          
+          <div class="vendor-main-info">
+            <h3 class="business-name">{{ vendor.businessName }}</h3>
+            
+            <div class="vendor-rating">
+              <div class="rating-stars">
+                <ion-icon 
+                  *ngFor="let i of [1,2,3,4,5]"
+                  [name]="i <= Math.floor(vendor.rating) ? 'star' : 'star-outline'"
+                  [color]="i <= Math.floor(vendor.rating) ? 'warning' : 'medium'">
+                </ion-icon>
+              </div>
+              <span class="rating-value">{{ vendor.rating | number:'1.1-1' }}</span>
+              <span class="rating-separator">•</span>
+              <span class="products-count">{{ vendor.totalProducts }} {{ vendor.totalProducts === 1 ? 'product' : 'products' }}</span>
+            </div>
+
+            <div class="vendor-location">
+              <ion-icon name="location-outline"></ion-icon>
+              <span>{{ vendor.address.city || 'Location not specified' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories Preview -->
+        <div class="vendor-categories-preview" *ngIf="vendor.categories && vendor.categories.length > 0">
+          <ion-chip *ngFor="let category of vendor.categories.slice(0, 3)" size="small" class="category-chip">
+            <ion-label>{{ category | titlecase }}</ion-label>
+          </ion-chip>
+          <span *ngIf="vendor.categories.length > 3" class="more-categories">+{{ vendor.categories.length - 3 }} more</span>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="vendor-quick-stats" *ngIf="vendor.totalSales > 0">
+          <div class="stat-badge">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <span>{{ vendor.totalSales }} {{ vendor.totalSales === 1 ? 'sale' : 'sales' }}</span>
+          </div>
+        </div>
+
+        <!-- View Details Indicator -->
+        <div class="view-details-hint">
+          <span>View Details</span>
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredVendors.length === 0" class="empty-state">
+    <ion-icon name="storefront-outline" size="large"></ion-icon>
+    <h2>No vendors found</h2>
+    <p *ngIf="searchQuery || selectedCategory !== 'all'">Try adjusting your search or filters</p>
+    <p *ngIf="!searchQuery && selectedCategory === 'all'">No vendors available at the moment</p>
+    <ion-button 
+      *ngIf="searchQuery || selectedCategory !== 'all'" 
+      fill="outline" 
+      color="primary" 
+      (click)="clearFilters()">
+      Clear Filters
+      </ion-button>
+  </div>
+
+  <!-- Results Summary -->
+  <div *ngIf="!isLoading && filteredVendors.length > 0" class="results-summary">
+    <p>{{ filteredVendors.length }} vendor{{ filteredVendors.length > 1 ? 's' : '' }} found</p>
+  </div>
+
+</ion-content>

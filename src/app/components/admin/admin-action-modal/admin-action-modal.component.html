@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar [color]="data.confirmColor">
+    <ion-title>{{ data.title }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="modal-content">
+    <ion-icon 
+      [name]="getIconName()" 
+      [color]="data.confirmColor"
+      class="modal-icon">
+    </ion-icon>
+    
+    <h2 class="modal-title">{{ data.message }}</h2>
+    
+    <p class="modal-subtitle" *ngIf="data.type === 'delete'">
+      This action cannot be undone. Please proceed with caution.
+    </p>
+
+    <ion-item *ngIf="data.showReasonField" class="reason-field">
+      <ion-label position="stacked">
+        {{ data.reasonPlaceholder || 'Reason' }}
+      </ion-label>
+      <ion-textarea 
+        [(ngModel)]="reason"
+        [placeholder]="data.reasonPlaceholder || 'Enter reason for this action'"
+        rows="3">
+      </ion-textarea>
+    </ion-item>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="cancel()">
+        {{ data.cancelText }}
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button 
+        [color]="data.confirmColor"
+        [disabled]="data.showReasonField && !reason.trim()"
+        (click)="confirm()">
+        {{ data.confirmText }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>
+

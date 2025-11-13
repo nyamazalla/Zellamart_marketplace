@@ -1,0 +1,114 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin/admin-dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Manage Users</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Search and Filter -->
+  <div class="search-filter-section">
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchChange($event)"
+      placeholder="Search users..."
+      show-clear-button="focus"
+      debounce="300">
+    </ion-searchbar>
+
+    <ion-segment
+      [(ngModel)]="filterRole"
+      (ionChange)="onFilterChange($event)">
+      <ion-segment-button value="all">
+        <ion-label>All</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="customer">
+        <ion-label>Customers</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="vendor">
+        <ion-label>Vendors</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="admin">
+        <ion-label>Admins</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading users...</p>
+  </div>
+
+  <!-- Users List -->
+  <ion-list *ngIf="!isLoading">
+    <ion-item-sliding *ngFor="let user of filteredUsers">
+      <ion-item>
+        <ion-avatar slot="start">
+          <img 
+            [src]="user.profileimageurl || 'https://i.pravatar.cc/150?img=12'" 
+            [alt]="(user.displayname || (user.firstname + ' ' + user.lastname) || user.email || 'User') + ' profile picture'" 
+            [attr.title]="user.displayname || (user.firstname + ' ' + user.lastname) || user.email || 'User'"
+            title="User profile picture"
+            loading="lazy">
+        </ion-avatar>
+        <ion-label>
+          <h2>
+            {{ user.displayname || (user.firstname + ' ' + user.lastname) || user.email }}
+            <ion-badge [color]="user.isactive ? 'success' : 'medium'" size="small">
+              {{ user.isactive ? 'Active' : 'Inactive' }}
+            </ion-badge>
+          </h2>
+          <p>{{ user.email }}</p>
+          <div class="user-stats">
+            <ion-chip [color]="getRoleColor(user.role)" size="small">
+              <ion-label>{{ user.role | titlecase }}</ion-label>
+            </ion-chip>
+            <ion-chip color="primary" size="small" *ngIf="user.totalOrders">
+              <ion-icon name="bag-outline"></ion-icon>
+              <ion-label>{{ user.totalOrders }} Orders</ion-label>
+            </ion-chip>
+            <ion-chip color="warning" size="small" *ngIf="user.totalSpent">
+              <ion-icon name="cash-outline"></ion-icon>
+              <ion-label>{{ formatCurrency(user.totalSpent) }}</ion-label>
+            </ion-chip>
+          </div>
+        </ion-label>
+        <div slot="end" class="swipe-indicator">
+          <ion-icon name="chevron-forward-outline" class="swipe-arrow"></ion-icon>
+          <span class="swipe-hint">Swipe for options</span>
+        </div>
+      </ion-item>
+      
+      <ion-item-options side="end">
+        <ion-item-option 
+          [color]="user.isactive ? 'danger' : 'success'"
+          (click)="toggleUserStatus(user)">
+          <ion-icon [name]="user.isactive ? 'ban-outline' : 'checkmark-circle-outline'" slot="icon-only"></ion-icon>
+          {{ user.isactive ? 'Deactivate' : 'Activate' }}
+        </ion-item-option>
+        <ion-item-option 
+          color="tertiary"
+          (click)="showRoleSelection(user)">
+          <ion-icon name="person-circle-outline" slot="icon-only"></ion-icon>
+          Change Role
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredUsers.length === 0" class="empty-state">
+    <ion-icon name="people-outline"></ion-icon>
+    <h3>No users found</h3>
+    <p *ngIf="searchTerm">Try adjusting your search</p>
+  </div>
+
+</ion-content>
+

@@ -1,0 +1,406 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Manage {{ data.userType === 'vendor' ? 'Vendor' : 'User' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="modal-content-wrapper">
+  <!-- User Profile Card -->
+  <ion-card class="profile-card" *ngIf="user">
+    <ion-card-content>
+      <div class="profile-header">
+        <ion-avatar class="profile-avatar">
+          <img 
+            [src]="user.profileimageurl || 'https://i.pravatar.cc/150?img=12'" 
+            [alt]="userName || 'User avatar'"
+            [title]="userName || 'User avatar'">
+        </ion-avatar>
+        <div class="profile-info">
+          <h2>{{ userName }}</h2>
+          <p>{{ userEmail }}</p>
+          <div class="status-badges">
+            <ion-chip [color]="isActive ? 'success' : 'medium'" size="small">
+              <ion-icon [name]="isActive ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+              <ion-label>{{ isActive ? 'Active' : 'Inactive' }}</ion-label>
+            </ion-chip>
+            <ion-chip [color]="currentRole === 'admin' ? 'danger' : (currentRole === 'vendor' ? 'success' : 'primary')" size="small">
+              <ion-icon [name]="currentRole === 'admin' ? 'shield-checkmark-outline' : (currentRole === 'vendor' ? 'storefront-outline' : 'person-outline')"></ion-icon>
+              <ion-label>{{ currentRole | titlecase }}</ion-label>
+            </ion-chip>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="quick-stats" *ngIf="userType === 'vendor'">
+        <div class="stat-item">
+          <ion-icon name="cube-outline" color="primary"></ion-icon>
+          <div>
+            <span class="stat-value">{{ user.totalProducts || 0 }}</span>
+            <span class="stat-label">Products</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <ion-icon name="bag-handle-outline" color="success"></ion-icon>
+          <div>
+            <span class="stat-value">{{ user.totalOrders || 0 }}</span>
+            <span class="stat-label">Orders</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <ion-icon name="cash-outline" color="warning"></ion-icon>
+          <div>
+            <span class="stat-value">{{ formatCurrency(user.totalRevenue || 0) }}</span>
+            <span class="stat-label">Revenue</span>
+          </div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Tabs -->
+  <ion-segment [(ngModel)]="activeTab" class="action-tabs">
+    <ion-segment-button value="actions">
+      <ion-label>Actions</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="details">
+      <ion-label>Details</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="activity">
+      <ion-label>Activity</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Actions Tab -->
+  <div class="tab-content" *ngIf="activeTab === 'actions'">
+          <!-- Status Actions -->
+    <ion-card class="action-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="power-outline"></ion-icon>
+          Account Status
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <!-- Show Unblock button if account is blocked -->
+        <ion-button 
+          *ngIf="isBlocked"
+          expand="block" 
+          color="success"
+          (click)="handleAction('unblock')">
+          <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+          Unblock this Account
+        </ion-button>
+
+        <!-- Show Reactivate button if account is deactivated -->
+        <ion-button 
+          *ngIf="isDeactivated"
+          expand="block" 
+          color="success"
+          (click)="handleAction('reactivate')">
+          <ion-icon name="refresh-circle-outline" slot="start"></ion-icon>
+          Reactivate Account
+        </ion-button>
+
+        <!-- Show Block and Deactivate buttons if account is active -->
+        <ng-container *ngIf="!isBlocked && !isDeactivated">
+          <ion-button 
+            expand="block" 
+            color="warning"
+            (click)="handleAction('block')">
+            <ion-icon name="ban-outline" slot="start"></ion-icon>
+            Block Account
+          </ion-button>
+
+          <ion-button 
+            expand="block" 
+            color="danger"
+            (click)="handleAction('deactivate')"
+            class="action-button-spacing">
+            <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+            Deactivate Account
+          </ion-button>
+        </ng-container>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Warning Section -->
+    <ion-card class="action-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="warning-outline" color="warning"></ion-icon>
+          Send Warning
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <form [formGroup]="warnForm" class="warn-form-section">
+          <ion-item>
+            <ion-label position="stacked">Warning Level <span class="required">*</span></ion-label>
+            <ion-select formControlName="level">
+              <ion-select-option *ngFor="let level of warningLevels" [value]="level.value">
+                <ion-icon [name]="level.icon" [color]="level.color"></ion-icon>
+                {{ level.label }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Warning Message <span class="required">*</span></ion-label>
+            <ion-textarea 
+              formControlName="message"
+              placeholder="Enter warning message..."
+              rows="4">
+            </ion-textarea>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>
+              <h3>Send Email Notification</h3>
+              <p>Notify user via email</p>
+            </ion-label>
+            <ion-toggle formControlName="notifyEmail"></ion-toggle>
+          </ion-item>
+
+          <ion-button 
+            expand="block" 
+            color="warning"
+            [disabled]="!warnForm.valid"
+            (click)="sendWarning()">
+            <ion-icon name="send-outline" slot="start"></ion-icon>
+            Send Warning
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Role Management -->
+    <ion-card class="action-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="people-outline" color="tertiary"></ion-icon>
+          Role Management
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <form [formGroup]="roleForm" class="role-change-section">
+          <ion-item>
+            <ion-label position="stacked">Change Role</ion-label>
+            <ion-select formControlName="newRole">
+              <ion-select-option *ngFor="let role of roles" [value]="role.value">
+                {{ role.label }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Reason (optional)</ion-label>
+            <ion-textarea 
+              formControlName="reason"
+              placeholder="Reason for role change..."
+              rows="2">
+            </ion-textarea>
+          </ion-item>
+
+          <ion-button 
+            expand="block" 
+            color="tertiary"
+            [disabled]="roleForm.invalid || roleForm.value.newRole === currentRole"
+            (click)="changeRole()">
+            <ion-icon name="swap-horizontal-outline" slot="start"></ion-icon>
+            Change Role
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Other Actions -->
+    <ion-card class="action-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="settings-outline"></ion-icon>
+          Other Actions
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-button 
+          expand="block" 
+          fill="outline"
+          color="primary"
+          (click)="handleAction('reset_password')">
+          <ion-icon name="key-outline" slot="start"></ion-icon>
+          Reset Password
+        </ion-button>
+
+        <ion-button 
+          expand="block" 
+          fill="outline"
+          color="medium"
+          (click)="handleAction('view_details')"
+          class="action-button-spacing">
+          <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+          View Full Details
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Details Tab -->
+  <div class="tab-content" *ngIf="activeTab === 'details'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Account Information</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item>
+            <ion-label>
+              <h3>Email</h3>
+              <p>{{ userEmail || 'N/A' }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item *ngIf="user.phone">
+            <ion-label>
+              <h3>Phone</h3>
+              <p>{{ user.phone }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item *ngIf="user.location">
+            <ion-label>
+              <h3>Location</h3>
+              <p>{{ user.location }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h3>Account Status</h3>
+              <p>
+                <ion-chip [color]="accountStatus === 'active' ? 'success' : (accountStatus === 'blocked' ? 'danger' : 'warning')" size="small">
+                  <ion-icon [name]="accountStatus === 'active' ? 'checkmark-circle' : (accountStatus === 'blocked' ? 'ban' : 'close-circle')"></ion-icon>
+                  <ion-label>{{ accountStatus | titlecase }}</ion-label>
+                </ion-chip>
+              </p>
+                             <p *ngIf="user.reason" class="account-reason">
+                 <ion-icon name="information-circle-outline" color="medium"></ion-icon>
+                 Reason: {{ user.reason }}
+               </p>
+              <p *ngIf="user.blockedat" class="account-date">
+                <ion-icon name="time-outline" color="medium"></ion-icon>
+                Blocked: {{ formatDate(user.blockedat) }}
+              </p>
+              <p *ngIf="user.deactivatedat" class="account-date">
+                <ion-icon name="time-outline" color="medium"></ion-icon>
+                Deactivated: {{ formatDate(user.deactivatedat) }}
+              </p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h3>Role</h3>
+              <p>{{ currentRole | titlecase }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h3>Member Since</h3>
+              <p>{{ formatDate(user.createdat || user.createdAt) }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item *ngIf="user.lastLogin">
+            <ion-label>
+              <h3>Last Login</h3>
+              <p>{{ formatDate(user.lastLogin) }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card *ngIf="userType === 'vendor'">
+      <ion-card-header>
+        <ion-card-title>Vendor Statistics</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item>
+            <ion-label>
+              <h3>Total Products</h3>
+              <p>{{ user.totalProducts || 0 }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h3>Total Orders</h3>
+              <p>{{ user.totalOrders || 0 }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h3>Total Revenue</h3>
+              <p>{{ formatCurrency(user.totalRevenue || 0) }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h3>Pending Orders</h3>
+              <p>{{ user.pendingOrders || 0 }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h3>Average Rating</h3>
+              <p>{{ user.averageRating || 'N/A' }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Activity Tab -->
+  <div class="tab-content" *ngIf="activeTab === 'activity'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Recent Activity</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="activity-list">
+          <div class="activity-item">
+            <ion-icon name="time-outline" color="medium"></ion-icon>
+            <div class="activity-content">
+              <p>Account created</p>
+              <span>{{ formatDate(user.createdat || user.createdAt) }}</span>
+            </div>
+          </div>
+          <div class="activity-item" *ngIf="user.lastLogin">
+            <ion-icon name="log-in-outline" color="success"></ion-icon>
+            <div class="activity-content">
+              <p>Last login</p>
+              <span>{{ formatDate(user.lastLogin) }}</span>
+            </div>
+          </div>
+          <div class="activity-item" *ngIf="user.lastActivity">
+            <ion-icon name="pulse-outline" color="primary"></ion-icon>
+            <div class="activity-content">
+              <p>Last activity</p>
+              <span>{{ formatDate(user.lastActivity) }}</span>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="cancel()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>
+

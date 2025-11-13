@@ -1,0 +1,20 @@
+ion-content {
+    --background: #f8f9fa;
+  }
+
+  ion-list {
+    background: transparent;
+  }
+
+  ion-item {
+    --background: #96c4c0af;
+  }
+
+  ion-toggle {
+    padding-left: 2px;
+  }
+  
+  .header-gradient {
+    --background: linear-gradient(to right, #007bff, #00c6ff);
+    color: #fff;
+  }

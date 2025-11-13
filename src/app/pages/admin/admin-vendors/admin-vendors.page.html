@@ -1,0 +1,101 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin/admin-dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Manage Vendors</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Search and Filter -->
+  <div class="search-filter-section">
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchChange($event)"
+      placeholder="Search vendors..."
+      show-clear-button="focus"
+      debounce="300">
+    </ion-searchbar>
+
+    <ion-segment
+      [(ngModel)]="filterStatus"
+      (ionChange)="onFilterChange($event)">
+      <ion-segment-button value="all">
+        <ion-label>All</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="active">
+        <ion-label>Active</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="inactive">
+        <ion-label>Inactive</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading vendors...</p>
+  </div>
+
+  <!-- Vendors List -->
+  <ion-list *ngIf="!isLoading">
+    <ion-item-sliding *ngFor="let vendor of filteredVendors">
+      <ion-item button (click)="viewVendorDetails(vendor)">
+        <ion-avatar slot="start">
+          <img 
+            [src]="vendor.profileimageurl || 'https://i.pravatar.cc/150?img=12'" 
+            [alt]="vendor.displayname || (vendor.firstname + ' ' + vendor.lastname) || 'Vendor'" 
+            [title]="vendor.displayname || (vendor.firstname + ' ' + vendor.lastname) || 'Vendor'">
+        </ion-avatar>
+        <ion-label>
+          <h2>{{ vendor.displayname || (vendor.firstname + ' ' + vendor.lastname) }}</h2>
+          <p>{{ vendor.email }}</p>
+          <div class="vendor-stats">
+            <ion-chip [color]="vendor.isactive ? 'success' : 'medium'" size="small">
+              <ion-icon name="checkmark-circle" *ngIf="vendor.isactive"></ion-icon>
+              <ion-icon name="close-circle" *ngIf="!vendor.isactive"></ion-icon>
+              <ion-label>{{ vendor.isactive ? 'Active' : 'Inactive' }}</ion-label>
+            </ion-chip>
+            <ion-chip color="primary" size="small">
+              <ion-icon name="cube-outline"></ion-icon>
+              <ion-label>{{ vendor.totalProducts || 0 }} Products</ion-label>
+            </ion-chip>
+            <ion-chip color="warning" size="small">
+              <ion-icon name="cash-outline"></ion-icon>
+              <ion-label>{{ formatCurrency(vendor.totalRevenue || 0) }}</ion-label>
+            </ion-chip>
+          </div>
+        </ion-label>
+        <ion-note slot="end">
+          <ion-badge [color]="vendor.pendingOrders > 0 ? 'danger' : 'success'">
+            {{ vendor.pendingOrders || 0 }} Pending
+          </ion-badge>
+        </ion-note>
+      </ion-item>
+      
+      <ion-item-options side="end">
+        <ion-item-option 
+          [color]="vendor.isactive ? 'danger' : 'success'"
+          (click)="toggleVendorStatus(vendor)">
+          <ion-icon [name]="vendor.isactive ? 'ban-outline' : 'checkmark-circle-outline'" slot="icon-only"></ion-icon>
+          {{ vendor.isactive ? 'Block' : 'Activate' }}
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredVendors.length === 0" class="empty-state">
+    <ion-icon name="storefront-outline"></ion-icon>
+    <h3>No vendors found</h3>
+    <p *ngIf="searchTerm">Try adjusting your search</p>
+  </div>
+
+</ion-content>
+

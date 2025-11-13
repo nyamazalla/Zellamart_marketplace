@@ -1,0 +1,92 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Add Product</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="submitProduct()">
+    <ion-item>
+      <ion-label position="floating">Product Name</ion-label>
+      <ion-input [(ngModel)]="product.name" name="name"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Description</ion-label>
+      <ion-textarea [(ngModel)]="product.description" name="description"></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Price</ion-label>
+      <ion-input type="number" [(ngModel)]="product.price" name="price"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Upload Image</ion-label>
+      <input type="file" (change)="onFileSelected($event)" />
+    </ion-item>
+
+    <ion-button expand="full" type="submit" color="success">Save Product</ion-button>
+  </form>
+
+  <ion-list *ngIf="products.length > 0">
+    <ion-item *ngFor="let p of products">
+      <ion-thumbnail slot="start">
+        <img [src]="p.image_url || 'assets/placeholder.png'" alt="{{ p.name }}" />
+      </ion-thumbnail>
+      <ion-label>
+        <h2>{{ p.name }}</h2>
+        <p>{{ p.description }}</p>
+        <p><strong>${{ p.price }}</strong></p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  
+  <ion-label *ngIf="products.length === 0">
+    No products available.
+  </ion-label>
+
+  <!-- <ion-list *ngIf="products.length > 0">
+    <ion-item *ngFor="let p of products">
+      <ion-thumbnail slot="start">
+        <img [src]="p.image_url" /> 
+      </ion-thumbnail>
+      <ion-label>
+        <h2>{{ p.name }}</h2>
+        <p>{{ p.description }}</p>
+        <p><strong>${{ p.price }}</strong></p>
+      </ion-label>
+    </ion-item>
+  </ion-list> -->
+</ion-content>
+
+
+<!-- cart.page.html
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Shopping Bag</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngFor="let item of cartItems" class="cart-item">
+    <img [src]="item.image" class="product-img" />
+    <div class="product-info">
+      <div class="product-name">{{ item.name }}</div>
+      <div class="product-options">{{ item.options }}</div>
+      <div class="cart-controls">
+        <span class="price">R{{ item.price }}</span>
+        <ion-button size="small" fill="outline">-</ion-button>
+        <span class="qty">{{ item.quantity }}</span>
+        <ion-button size="small" fill="outline">+</ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>
+<ion-footer>
+  <div class="cart-footer">
+    <span>Total:</span>
+    <span class="total-price">R199.99</span>
+    <ion-button color="primary">Checkout</ion-button>
+  </div>
+</ion-footer> -->

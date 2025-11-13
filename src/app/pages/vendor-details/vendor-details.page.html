@@ -1,0 +1,300 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/all-vendors"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Vendor Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="shareVendor()">
+        <ion-icon name="share-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="reportVendor()">
+        <ion-icon name="flag-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" *ngIf="!isLoading && vendor">
+  
+  <!-- Vendor Header -->
+  <div class="vendor-header">
+    <div class="cover-image" *ngIf="vendor.coverImage" [style.background-image]="'linear-gradient(135deg, #007bff 0%, #00c6ff 100%)'">
+      <img 
+        [src]="vendor.coverImage" 
+        [alt]="vendor.businessName + ' cover'" 
+        (error)="handleImageError($event, 'cover', vendor.businessName)"
+        loading="lazy">
+      <div class="vendor-overlay">
+        <div class="vendor-info">
+          <ion-avatar class="vendor-logo">
+            <img 
+              [src]="vendor.logo" 
+              [alt]="vendor.businessName" 
+              (error)="handleImageError($event, 'profile', vendor.businessName)"
+              loading="lazy">
+          </ion-avatar>
+          <div class="vendor-details">
+            <h1 class="business-name">{{ vendor.businessName }}</h1>
+            <div class="vendor-badges">
+              <ion-badge *ngIf="vendor.isVerified" color="success">
+                <ion-icon name="checkmark-circle" size="small"></ion-icon>
+                Verified
+              </ion-badge>
+              <ion-badge [color]="isVendorOpen() ? 'success' : 'warning'">
+                <ion-icon [name]="isVendorOpen() ? 'time' : 'time-outline'" size="small"></ion-icon>
+                {{ isVendorOpen() ? 'Open Now' : 'Closed' }}
+              </ion-badge>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Vendor Info Without Cover -->
+    <div class="vendor-info-simple" *ngIf="!vendor.coverImage">
+      <ion-avatar class="vendor-logo-simple">
+        <img 
+          [src]="vendor.logo" 
+          [alt]="vendor.businessName" 
+          (error)="handleImageError($event, 'profile', vendor.businessName)"
+          loading="lazy">
+      </ion-avatar>
+      <div class="vendor-details-simple">
+        <h1 class="business-name">{{ vendor.businessName }}</h1>
+        <div class="vendor-badges">
+          <ion-badge *ngIf="vendor.isVerified" color="success">
+            <ion-icon name="checkmark-circle" size="small"></ion-icon>
+            Verified
+          </ion-badge>
+          <ion-badge [color]="isVendorOpen() ? 'success' : 'warning'">
+            <ion-icon [name]="isVendorOpen() ? 'time' : 'time-outline'" size="small"></ion-icon>
+            {{ isVendorOpen() ? 'Open Now' : 'Closed' }}
+          </ion-badge>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vendor Stats -->
+  <ion-card class="vendor-stats">
+    <ion-card-content>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value">{{ vendor.rating }}</div>
+          <div class="stat-label">Rating</div>
+          <div class="stat-stars">
+            <ion-icon name="star" color="warning" *ngFor="let star of [1,2,3,4,5]"></ion-icon>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">{{ vendor.reviewCount }}</div>
+          <div class="stat-label">Reviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">{{ vendor.totalSales }}</div>
+          <div class="stat-label">Sales</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">{{ vendor.totalProducts }}</div>
+          <div class="stat-label">Products</div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Vendor Actions -->
+  <ion-card class="vendor-actions">
+    <ion-card-content>
+      <div class="action-buttons">
+        <ion-button expand="block" color="primary" (click)="startChatWithVendor()">
+          <ion-icon name="chatbubble-outline" slot="start"></ion-icon>
+          Chat with Vendor
+        </ion-button>
+        <ion-button expand="block" fill="outline" color="success" (click)="followVendor()">
+          <ion-icon name="heart-outline" slot="start"></ion-icon>
+          Follow
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Vendor Description -->
+  <ion-card class="vendor-description">
+    <ion-card-header>
+      <ion-card-title>About {{ vendor.businessName }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ vendor.description }}</p>
+      
+      <div class="vendor-meta">
+        <div class="meta-item">
+          <ion-icon name="mail-outline"></ion-icon>
+          <span>{{ vendor.email }}</span>
+        </div>
+        <div class="meta-item">
+          <ion-icon name="call-outline"></ion-icon>
+          <span>{{ vendor.phone }}</span>
+        </div>
+        <div class="meta-item" *ngIf="vendor.address.city">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>{{ vendor.address.city }}{{ vendor.address.street ? ', ' + vendor.address.street : '' }}, {{ vendor.address.country }}</span>
+        </div>
+        <div class="meta-item" *ngIf="vendor.socialMedia?.website">
+          <ion-icon name="globe-outline"></ion-icon>
+          <a [href]="vendor.socialMedia?.website" target="_blank">{{ vendor.socialMedia?.website }}</a>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Business Hours -->
+  <ion-card class="business-hours">
+    <ion-card-header>
+      <ion-card-title>Business Hours</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="hours-list">
+        <div class="hours-item" *ngFor="let day of ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']">
+          <span class="day-name">{{ day | titlecase }}</span>
+          <span class="day-hours" [class.closed]="!vendor.businessHours?.[day]?.isOpen">
+            {{ vendor.businessHours?.[day]?.isOpen ? (vendor.businessHours?.[day]?.open + ' - ' + vendor.businessHours?.[day]?.close) : 'Closed' }}
+          </span>
+        </div>
+      </div>
+      <div class="next-open" *ngIf="!isVendorOpen()">
+        <ion-icon name="time-outline"></ion-icon>
+        <span>Next open: {{ getNextOpenTime() }}</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Tabs -->
+  <ion-segment [(ngModel)]="selectedTab" class="vendor-tabs">
+    <ion-segment-button value="products">
+      <ion-label>Products ({{ vendorProducts.length }})</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="reviews">
+      <ion-label>Reviews ({{ vendorReviews.length }})</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="policies">
+      <ion-label>Policies</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Products Tab -->
+  <div *ngIf="selectedTab === 'products'" class="tab-content">
+    <ion-card *ngIf="vendorProducts.length === 0" class="empty-state">
+      <ion-card-content>
+        <ion-icon name="cube-outline" size="large"></ion-icon>
+        <h3>No Products Available</h3>
+        <p>This vendor hasn't added any products yet.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-grid *ngIf="vendorProducts.length > 0">
+      <ion-row>
+        <ion-col size="6" sizeMd="4" sizeLg="3" *ngFor="let product of vendorProducts">
+          <ion-card class="product-card" (click)="goToProduct(product.id)">
+            <img [src]="product.thumbnail" [alt]="product.name" [title]="product.name" title="Product image" class="product-image">
+            <ion-card-content>
+              <h3 class="product-name">{{ product.name }}</h3>
+              <p class="product-price">LSL {{ product.price | number:'1.2-2' }}</p>
+              <div class="product-rating">
+                <ion-icon name="star" color="warning" size="small"></ion-icon>
+                <span>{{ product.rating }}</span>
+                <span class="review-count">({{ product.reviewCount }})</span>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Reviews Tab -->
+  <div *ngIf="selectedTab === 'reviews'" class="tab-content">
+    <ion-card *ngIf="vendorReviews.length === 0" class="empty-state">
+      <ion-card-content>
+        <ion-icon name="star-outline" size="large"></ion-icon>
+        <h3>No Reviews Yet</h3>
+        <p>Be the first to review this vendor!</p>
+      </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="vendorReviews.length > 0" class="reviews-list">
+      <ion-card *ngFor="let review of vendorReviews" class="review-card">
+        <ion-card-content>
+          <div class="review-header">
+            <div class="reviewer-info">
+              <ion-avatar>
+                <img [src]="review.userAvatar" [alt]="review.userName" [title]="review.userName" title="User avatar">
+              </ion-avatar>
+              <div class="reviewer-details">
+                <h4>{{ review.userName }}</h4>
+                <div class="review-rating">
+                  <ion-icon name="star" color="warning" *ngFor="let star of [1,2,3,4,5]"></ion-icon>
+                </div>
+                <div class="review-meta">
+                  <span class="review-date">{{ review.createdAt | date:'short' }}</span>
+                  <ion-badge *ngIf="review.isVerified" color="success" size="small">Verified Purchase</ion-badge>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h5 class="review-title">{{ review.title }}</h5>
+          <p class="review-comment">{{ review.comment }}</p>
+          <div class="review-actions">
+            <ion-button fill="clear" size="small">
+              <ion-icon name="thumbs-up-outline" slot="start"></ion-icon>
+              Helpful ({{ review.helpful }})
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- Policies Tab -->
+  <div *ngIf="selectedTab === 'policies'" class="tab-content">
+    <ion-card class="policy-card">
+      <ion-card-header>
+        <ion-card-title>Shipping Policy</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ vendor.shippingPolicy }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="policy-card">
+      <ion-card-header>
+        <ion-card-title>Return Policy</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ vendor.returnPolicy }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="policy-card">
+      <ion-card-header>
+        <ion-card-title>Payment Methods</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="payment-methods">
+          <ion-chip *ngFor="let method of vendor.paymentMethods">
+            <ion-icon [name]="getPaymentIcon(method)"></ion-icon>
+            <ion-label>{{ method | titlecase }}</ion-label>
+          </ion-chip>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>
+
+<!-- Loading State -->
+<ion-content *ngIf="isLoading" class="loading-content">
+  <div class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading vendor details...</p>
+  </div>
+</ion-content>

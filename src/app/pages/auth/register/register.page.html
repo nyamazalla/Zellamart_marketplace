@@ -1,0 +1,70 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-title><strong>Register</strong></ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="onboarding-bg" [fullscreen]="true">
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+    <ion-icon name="person-add" class="register-icon"></ion-icon>
+
+    <ion-item lines="solid" class="custom-input">
+      <ion-icon name="person" slot="start"></ion-icon>
+      <ion-label position="stacked">Full Name</ion-label>
+      <ion-input formControlName="name" type="text"></ion-input>
+    </ion-item>
+    <p *ngIf="isFieldInvalid('name')" class="error-message">Valid name is required</p>
+
+    <ion-item lines="solid" class="custom-input">
+      <ion-icon name="mail" slot="start"></ion-icon>
+      <ion-label position="stacked">Email</ion-label>
+      <ion-input formControlName="email" type="email"></ion-input>
+    </ion-item>
+    <p *ngIf="isFieldInvalid('email')" class="error-message">Enter a valid email</p>
+    
+    <ion-item lines="solid" class="custom-input">
+      <ion-icon name="key" slot="start"></ion-icon>
+      <ion-label position="stacked">Password</ion-label>
+      <ion-input
+        formControlName="password"
+        [type]="showPassword ? 'text' : 'password'">
+      </ion-input>
+      <ion-icon 
+        [name]="showPassword ? 'eye-off' : 'eye'" 
+        slot="end" 
+        (click)="togglePasswordVisibility()">
+      </ion-icon>
+    </ion-item>
+    <p *ngIf="isFieldInvalid('password')" class="error-message">Valid Password is required</p>
+
+    <ion-item lines="solid" class="custom-input">
+      <ion-icon name="call" slot="start"></ion-icon>
+      <ion-label position="stacked">Contact Number</ion-label>
+      <ion-input formControlName="contact" type="tel"></ion-input>
+    </ion-item>
+    <p *ngIf="isFieldInvalid('contact')" class="error-message">Valid contact is required</p>
+
+    <ion-item lines="solid" class="custom-input">
+      <ion-icon name="location" slot="start"></ion-icon>
+      <ion-label position="stacked">Location</ion-label>
+      <ion-input formControlName="location" type="text"></ion-input>
+    </ion-item>
+    <p *ngIf="isFieldInvalid('location')" class="error-message">Valid location is required</p>
+
+    <ion-item class="custom-input">
+      <ion-label>Upload Profile Image</ion-label>
+      <ion-input type="file" (change)="onFileSelected($event)" />
+    </ion-item>
+  
+    <div *ngIf="imageUrl">
+      <ion-img [src]="imageUrl"></ion-img>
+    </div>
+
+    <ion-button expand="block" class="register-button" type="submit" [disabled]="registerForm.invalid">
+      Register
+    </ion-button>
+    
+    <br>
+    <p class="nav-message">Already have an account? <a [routerLink]="'/login'">Log in</a></p>
+  </form>
+</ion-content>

@@ -1,0 +1,727 @@
+ion-content {
+  --background: #f8f9fa;
+}
+
+.header-gradient {
+  --background: linear-gradient(to right, #007bff, #00c6ff);
+  color: #fff;
+}
+
+.search-toolbar {
+  --background: #f8f9fa;
+  padding: 8px 16px;
+  
+  ion-searchbar {
+    --background: #fff;
+    --border-radius: 12px;
+    --box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    --placeholder-color: #666;
+    --color: #333;
+  }
+}
+
+.category-segment {
+  --background: #f8f9fa;
+  padding: 8px 16px;
+  
+  ion-segment-button {
+    --color: #666;
+    --color-checked: #007bff;
+    --indicator-color: #007bff;
+    font-weight: 500;
+  }
+}
+
+.welcome-section {
+  padding: 20px 16px 12px;
+  text-align: center;
+  background: linear-gradient(135deg, #007bff 0%, #00c6ff 100%);
+  margin-bottom: 16px;
+  border-radius: 0 0 24px 24px;
+  color: white;
+  
+  .welcome-title {
+    margin: 0 0 8px 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+  }
+  
+  .welcome-subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.95;
+    color: white;
+  }
+}
+
+.stats-section {
+  display: flex;
+  gap: 12px;
+  padding: 0 16px 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  
+  .stat-card {
+    flex: 1;
+    min-width: 100px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin: 0;
+    
+    ion-card-content {
+      padding: 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      
+      .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        
+        ion-icon {
+          font-size: 24px;
+          color: white;
+        }
+      }
+      
+      .stat-info {
+        flex: 1;
+        min-width: 0;
+        
+        .stat-number {
+          font-size: 1.3rem;
+          font-weight: 700;
+          color: #333;
+          line-height: 1.2;
+        }
+        
+        .stat-label {
+          font-size: 0.75rem;
+          color: #666;
+          margin-top: 2px;
+        }
+      }
+    }
+  }
+}
+
+.quick-offers {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  
+  .offer-item {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 80px;
+    
+    &:active {
+      transform: scale(0.95);
+      background: #f8f9fa;
+    }
+    
+    ion-icon {
+      font-size: 28px;
+      color: #007bff;
+    }
+    
+    span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #333;
+      text-align: center;
+    }
+  }
+}
+
+
+.banner-container {
+  margin: 0 16px 20px 16px;
+  
+  .banner-swiper {
+    height: 180px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    
+    // Enhanced horizontal swiper styling - moves left
+    --swiper-pagination-color: #007bff;
+    --swiper-navigation-color: #007bff;
+    --swiper-navigation-size: 24px;
+    direction: ltr;
+    
+    .ad-card {
+      position: relative;
+      height: 180px;
+      border-radius: 16px;
+      overflow: hidden;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      .ad-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        padding: 16px;
+        
+        .ad-text {
+          color: white;
+          
+          h2 {
+            margin: 0 0 6px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+          }
+          
+          p {
+            margin: 0 0 10px 0;
+            font-size: 0.85rem;
+            opacity: 0.9;
+          }
+          
+          ion-button {
+            --height: 32px;
+            font-size: 0.8rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+.quick-actions-card {
+  margin: 0 16px 20px 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background: white;
+
+  .category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    
+    &:active {
+      transform: scale(0.95);
+    }
+    
+    .category-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      
+      ion-icon {
+        font-size: 24px;
+        color: white;
+      }
+    }
+    
+    .category-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #333;
+      text-align: center;
+    }
+  }
+}
+
+.recent-products-card {
+  margin: 0 16px 20px 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background: white;
+  
+  ion-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px 8px;
+    border-bottom: 1px solid #f0f0f0;
+    
+    ion-card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #333;
+      margin: 0;
+    }
+    
+    .see-all-link {
+      color: #007bff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      
+      ion-icon {
+        font-size: 1rem;
+      }
+    }
+  }
+  
+  ion-card-content {
+    padding: 16px 20px 20px;
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  
+  ion-spinner {
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: #666;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+}
+
+.product-card {
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  margin: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-color: rgba(0, 123, 255, 0.2);
+  }
+  
+  &:active {
+    transform: translateY(-2px);
+  }
+  
+  .product-image-container {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    overflow: hidden;
+    
+    .product-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 0;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    
+    &:hover .product-image {
+      transform: scale(1.05);
+    }
+    
+    .favorite-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      --background: rgba(255, 255, 255, 0.95);
+      --border-radius: 50%;
+      --box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      width: 38px;
+      height: 38px;
+      margin: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 10;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      
+      &:active {
+        transform: scale(0.9);
+      }
+      
+      ion-icon {
+        font-size: 20px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
+      }
+      
+      // Favorite state (filled heart) - RED when favorited
+      &.favorite-active {
+        --background: rgba(255, 255, 255, 1);
+        --box-shadow: 0 3px 15px rgba(220, 53, 69, 0.4);
+        
+        ion-icon {
+          animation: heartBeat 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+          --color: #dc3545 !important; // Explicit red color for favorited heart
+          color: #dc3545 !important; // Explicit red color for favorited heart
+        }
+      }
+      
+      // Non-favorite state - outlined (medium/gray color)
+      &:not(.favorite-active) {
+        ion-icon {
+          --color: var(--ion-color-medium) !important;
+          color: var(--ion-color-medium) !important;
+        }
+      }
+      
+      // Hover effect for non-touch devices
+      @media (hover: hover) {
+        &:hover {
+          --background: rgba(255, 255, 255, 1);
+          --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+          transform: scale(1.08);
+          
+          ion-icon {
+            transform: scale(1.15);
+          }
+        }
+      }
+    }
+  }
+  
+  ion-card-content {
+    padding: 14px 16px 16px;
+    background: #ffffff;
+    
+    .product-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+      color: #1a1a1a;
+      line-height: 1.4;
+      min-height: 2.8em;
+      max-height: 2.8em;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      text-overflow: ellipsis;
+    }
+    
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #007bff;
+      margin: 0 0 4px 0;
+      letter-spacing: -0.5px;
+    }
+    
+    .product-vendor {
+      font-size: 0.75rem;
+      color: #6c757d;
+      margin: 0 0 10px 0;
+      font-weight: 500;
+      text-transform: capitalize;
+    }
+    
+    .product-rating {
+      display: flex;
+      align-items: center;
+      margin: 0 0 12px 0;
+      font-size: 0.8rem;
+      gap: 4px;
+      
+      ion-icon {
+        margin-right: 2px;
+        font-size: 14px;
+        color: #ffc107;
+      }
+      
+      span:not(.review-count) {
+        font-weight: 600;
+        color: #333;
+      }
+      
+      .review-count {
+        color: #6c757d;
+        margin-left: 4px;
+        font-size: 0.75rem;
+      }
+    }
+    
+    ion-button {
+      --border-radius: 8px;
+      margin: 0;
+      height: 36px;
+      font-weight: 600;
+      text-transform: none;
+      font-size: 0.875rem;
+      box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+      
+      &[color="primary"] {
+        --background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+      }
+      
+      &[color="medium"] {
+        --background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+      }
+      
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+  }
+}
+
+.recent-products-swiper {
+  height: 200px;
+  padding-bottom: 20px;
+  
+  // Enhanced horizontal swiper styling - moves left
+  --swiper-pagination-color: #007bff;
+  --swiper-pagination-bottom: 0;
+  direction: ltr;
+  
+  .recent-product-card {
+    height: 180px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    margin: 0;
+    overflow: hidden;
+    
+    &:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    
+    .recent-product-image {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 12px 12px 0 0;
+    }
+    
+    .recent-product-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 8px 12px 4px;
+      color: #333;
+      line-height: 1.3;
+      height: 2.6em;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    
+    .recent-product-price {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #007bff;
+      margin: 0 12px 8px;
+    }
+  }
+}
+
+
+
+.cart-button {
+  position: relative;
+  
+  ion-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    font-size: 10px;
+    min-width: 18px;
+    height: 18px;
+  }
+}
+
+// Responsive design
+@media (max-width: 575px) {
+  .welcome-section {
+    padding: 16px 12px;
+    
+    .welcome-title {
+      font-size: 1.3rem;
+    }
+    
+    .welcome-subtitle {
+      font-size: 0.85rem;
+    }
+  }
+  
+  .stats-section {
+    gap: 8px;
+    padding: 0 12px 12px;
+    
+    .stat-card {
+      min-width: 90px;
+      
+      ion-card-content {
+        padding: 12px 8px;
+        
+        .stat-icon {
+          width: 40px;
+          height: 40px;
+          
+          ion-icon {
+            font-size: 20px;
+          }
+        }
+        
+        .stat-info {
+          .stat-number {
+            font-size: 1.1rem;
+          }
+          
+          .stat-label {
+            font-size: 0.7rem;
+          }
+        }
+      }
+    }
+  }
+  
+  .quick-offers {
+    gap: 6px;
+    padding: 0 12px 12px;
+    
+    .offer-item {
+      min-width: 70px;
+      padding: 12px 16px;
+      
+      ion-icon {
+        font-size: 24px;
+      }
+      
+      span {
+        font-size: 0.7rem;
+      }
+    }
+  }
+  
+  .banner-container {
+    margin: 0 12px 16px 12px;
+    
+    .banner-swiper {
+      height: 160px;
+    }
+  }
+  
+  .quick-actions-card,
+  .recent-products-card {
+    margin: 0 12px 16px 12px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991px) {
+  .stats-section {
+    .stat-card {
+      min-width: 120px;
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .stats-section {
+    justify-content: center;
+    max-width: 800px;
+    margin: 0 auto 16px;
+    
+    .stat-card {
+      max-width: 200px;
+    }
+  }
+  
+  .quick-offers {
+    justify-content: center;
+    max-width: 600px;
+    margin: 0 auto 16px;
+  }
+  
+  .banner-container,
+  .quick-actions-card,
+  .recent-products-card {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+// Animation classes
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+// Animation for favorite icon
+@keyframes heartBeat {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.3);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  75% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+  
+  

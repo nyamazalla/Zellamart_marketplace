@@ -1,0 +1,220 @@
+<ion-app>
+  <ion-menu contentId="main-content" side="start" menuId="first">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>ZellaMart</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <!-- Not Logged In - Show Sign In Only -->
+      <ion-list *ngIf="!isLoggedIn">
+        <ion-list-header>
+          <ion-label>Welcome</ion-label>
+        </ion-list-header>
+        <ion-item button (click)="navigateToLogin()">
+          <ion-icon name="log-in-outline" slot="start" color="primary"></ion-icon>
+          <ion-label>Sign In</ion-label>
+        </ion-item>
+        <ion-item button routerLink="/signup" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="person-add-outline" slot="start" color="success"></ion-icon>
+          <ion-label>Create Account</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <!-- Logged In - Show User Profile and Menus -->
+      <ng-container *ngIf="isLoggedIn">
+        <!-- Profile Header -->
+        <div class="menu-profile" *ngIf="user">
+          <ion-avatar>
+            <img [src]="(user.avatar || user.profileImageUrl || user.profileimageurl || 'https://i.pravatar.cc/150?img=12')" 
+                 [alt]="(user.displayName || user.full_name || user.email || 'User')" 
+                 [title]="(user.displayName || user.full_name || user.email || 'User')"
+                 title="User profile picture" />
+          </ion-avatar>
+          <h2>{{ user.displayName || user.full_name || (user.firstname && user.lastname ? (user.firstname + ' ' + user.lastname) : (user.firstName && user.lastName ? (user.firstName + ' ' + user.lastName) : (user.email || 'User'))) }}
+            <ion-icon *ngIf="user.isEmailVerified || user.isemailverified" name="checkmark-circle" class="verified-badge"></ion-icon>
+          </h2>
+          <p>{{ user.email }}</p>
+        </div>
+
+        <!-- Buyer Section -->
+      <ion-list *ngIf="user && user.role !== 'admin'">
+        <ion-list-header>
+          <ion-label>Buyer Menu</ion-label>
+        </ion-list-header>
+
+        <ion-item button routerLink="/dashboard" (click)="onMenuItemClick()">
+          <ion-icon name="home-outline" slot="start"></ion-icon>
+          <ion-label>Home</ion-label>
+        </ion-item>
+
+        <ion-item button routerLink="/cartlist" (click)="onMenuItemClick()">
+          <ion-icon name="cart-outline" slot="start" color="success"></ion-icon>
+          <ion-label>My Cart</ion-label>
+          <ion-badge slot="end" color="danger">{{ cartCount }}</ion-badge>
+        </ion-item>
+
+        <ion-item button routerLink="/orders-for-buyer" (click)="onMenuItemClick()">
+          <ion-icon name="bag-handle-outline" slot="start" color="tertiary"></ion-icon>
+          <ion-label>My Orders</ion-label>
+          <ion-badge slot="end" color="medium">{{ customerOrdersCount }}</ion-badge>
+        </ion-item>
+
+                <ion-item button routerLink="/all-products" (click)="onMenuItemClick()">
+                  <ion-icon name="list-outline" slot="start"></ion-icon>
+                  <ion-label>Browse Listings</ion-label>
+                </ion-item>
+
+                <ion-item button routerLink="/ai-chatbot" (click)="onMenuItemClick()">
+                  <ion-icon name="sparkles" slot="start" color="warning"></ion-icon>
+                  <ion-label>AI Assistant</ion-label>
+                </ion-item>
+              </ion-list>
+
+      <!-- Seller Section -->
+      <ion-list *ngIf="user && user.role !== 'admin'">
+        <ion-list-header>
+          <ion-label>Seller Menu</ion-label>
+        </ion-list-header>
+
+        <ion-item button routerLink="/sales" (click)="onMenuItemClick()">
+          <ion-icon name="cash-outline" slot="start" color="warning"></ion-icon>
+          <ion-label>My Sales</ion-label>
+          <ion-badge slot="end" color="primary">{{ salesCount }}</ion-badge>
+        </ion-item>
+
+        <ion-item button routerLink="/manage-products" (click)="onMenuItemClick()">
+          <ion-icon name="list-outline" slot="start" color="success"></ion-icon>
+          <ion-label>Manage Products</ion-label>
+        </ion-item>
+
+        <ion-item button routerLink="/orders" (click)="onMenuItemClick()">
+          <ion-icon name="bag-handle-outline" slot="start" color="tertiary"></ion-icon>
+          <ion-label>Manage Orders</ion-label>
+          <ion-badge slot="end" color="medium">{{ sellerOrdersCount }}</ion-badge>
+        </ion-item>
+
+        <ion-item button routerLink="/transactions" (click)="onMenuItemClick()">
+          <ion-icon name="wallet-outline" slot="start" color="secondary"></ion-icon>
+          <ion-label>Transactions</ion-label>
+        </ion-item>
+
+        <ion-item button routerLink="/all-vendors" (click)="onMenuItemClick()">
+          <ion-icon name="people-outline" slot="start" color="dark"></ion-icon>
+          <ion-label>Vendors</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <!-- Admin Section -->
+      <ion-list *ngIf="user && user.role === 'admin'">
+        <ion-list-header>
+          <ion-label class="admin-header">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            Admin Panel
+          </ion-label>
+        </ion-list-header>
+
+        <ion-item button routerLink="/admin/admin-dashboard" class="admin-menu-item animate-slide-in" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="grid-outline" slot="start" color="primary"></ion-icon>
+          <ion-label>Overview</ion-label>
+        </ion-item>
+
+        <!-- <ion-item button routerLink="/admin/admin-vendors" class="admin-menu-item animate-slide-in" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="storefront-outline" slot="start" color="success"></ion-icon>
+          <ion-label>Vendors</ion-label>
+        </ion-item> -->
+
+        <ion-item button routerLink="/admin/admin-products" class="admin-menu-item animate-slide-in" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="cube-outline" slot="start" color="warning"></ion-icon>
+          <ion-label>Products</ion-label>
+        </ion-item>
+
+        <ion-item button routerLink="/admin/admin-orders" class="admin-menu-item animate-slide-in" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="bag-handle-outline" slot="start" color="secondary"></ion-icon>
+          <ion-label>Orders</ion-label>
+        </ion-item>
+
+        <ion-item button routerLink="/admin/admin-users" class="admin-menu-item animate-slide-in" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="people-outline" slot="start" color="tertiary"></ion-icon>
+          <ion-label>Users</ion-label>
+        </ion-item>
+
+        <ion-item button routerLink="/admin/admin-alerted-users" class="admin-menu-item animate-slide-in" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="warning-outline" slot="start" color="danger"></ion-icon>
+          <ion-label>Alerted Users</ion-label>
+        </ion-item>
+
+        <ion-item button routerLink="/admin/admin-feedback" class="admin-menu-item animate-slide-in" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="chatbubbles-outline" slot="start" color="primary"></ion-icon>
+          <ion-label>Feedback/Reports</ion-label>
+        </ion-item>
+
+        <ion-item button routerLink="/admin/admin-reports" class="admin-menu-item animate-slide-in" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="analytics-outline" slot="start" color="danger"></ion-icon>
+          <ion-label>Analytics</ion-label>
+        </ion-item>
+
+        <ion-item button routerLink="/admin/admin-settings" class="admin-menu-item animate-slide-in" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="settings-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>Settings</ion-label>
+        </ion-item>
+
+        <ion-item button routerLink="/admin/admin-security" class="admin-menu-item animate-slide-in" routerDirection="forward" (click)="onMenuItemClick()">
+          <ion-icon name="shield-outline" slot="start" color="warning"></ion-icon>
+          <ion-label>Security</ion-label>
+        </ion-item>
+      </ion-list>
+
+        <!-- General Section -->
+        <ion-list>
+          <ion-list-header>
+            <ion-label>General</ion-label>
+          </ion-list-header>
+
+          <ion-item button routerLink="/account" (click)="onMenuItemClick()">
+            <ion-icon name="person-outline" slot="start"></ion-icon>
+            <ion-label>Account</ion-label>
+          </ion-item>
+
+          <ion-item button routerLink="/messages" (click)="onMenuItemClick()">
+            <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Messages</ion-label>
+            <ion-badge slot="end" color="danger">{{ messagesCount }}</ion-badge>
+          </ion-item>
+
+          <ion-item button routerLink="/notifications" (click)="onMenuItemClick()">
+            <ion-icon name="notifications-outline" slot="start" color="warning"></ion-icon>
+            <ion-label>Notifications</ion-label>
+            <ion-badge slot="end" color="danger" *ngIf="notificationsCount > 0">{{ notificationsCount }}</ion-badge>
+          </ion-item>
+
+          <ion-item button routerLink="/community-chat" (click)="onMenuItemClick()">
+            <ion-icon name="chatbubbles-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Community Chat</ion-label>
+            <ion-badge slot="end" color="danger">{{ messagesCount }}</ion-badge>
+          </ion-item>
+
+          <ion-item button routerLink="/feedback" (click)="onMenuItemClick()" *ngIf="user && user.role !== 'admin'">
+            <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Give Feadback</ion-label>
+            <!-- <ion-badge slot="end" color="danger">{{ messagesCount }}</ion-badge> -->
+          </ion-item>
+
+          <ion-item button routerLink="/settings" (click)="onMenuItemClick()" *ngIf="user && user.role !== 'admin'">
+            <ion-icon name="settings-outline" slot="start"></ion-icon>
+            <ion-label>Settings</ion-label>
+          </ion-item>
+
+          <ion-item button (click)="logout()">
+            <ion-icon name="log-out-outline" slot="start" color="medium"></ion-icon>
+            <ion-label>Logout</ion-label>
+          </ion-item>
+        </ion-list>
+      </ng-container>
+    </ion-content>
+  </ion-menu>
+
+  <!-- Main Content -->
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+</ion-app>

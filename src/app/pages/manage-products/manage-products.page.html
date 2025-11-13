@@ -1,0 +1,307 @@
+<ion-header class="main-header" [translucent]="true">
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>My Listings</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToDashboard()">
+        <ion-icon name="home-outline" (click)="goToDashboard()"></ion-icon>
+        Dashboard
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+    <!-- Segment Switcher -->
+    <ion-segment [(ngModel)]="activeSegment" class="segment-switcher">
+      <ion-segment-button value="add">
+        <ion-label>Add Product</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="view">
+        <ion-label>View Products</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+
+
+  <!-- ADD PRODUCT -->
+  <div *ngIf="activeSegment === 'add'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>{{isEditing ? 'Edit Product' : 'Add Product'}}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="productForm" (ngSubmit)="submitProduct()">
+          <!-- Basic Information -->
+          <div class="form-section">
+            <h3>Basic Information</h3>
+            
+            <ion-item>
+              <ion-label position="floating">Brand (Optional)</ion-label>
+              <ion-input formControlName="brand"></ion-input>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label position="floating">Product Name *</ion-label>
+              <ion-input formControlName="name" required></ion-input>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label>Product Category *</ion-label>
+              <ion-select formControlName="category" placeholder="Select Category" required>
+                <ion-select-option value="Fashion">Fashion</ion-select-option>
+                <ion-select-option value="Food">Food</ion-select-option>
+                <ion-select-option value="Vehicles">Vehicles</ion-select-option>
+                <ion-select-option value="Electronics">Electronics</ion-select-option>
+                <ion-select-option value="Home">Home</ion-select-option>
+                <ion-select-option value="Toys">Toys</ion-select-option>
+                <ion-select-option value="Entertainment">Entertainment</ion-select-option>
+                <ion-select-option value="Other">Other</ion-select-option>
+              </ion-select>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label position="floating">Description *</ion-label>
+              <ion-textarea formControlName="description" rows="3" required></ion-textarea>
+            </ion-item>
+          </div>
+
+          <!-- Pricing -->
+          <div class="form-section">
+            <h3>Pricing</h3>
+            
+            <ion-item>
+              <ion-label position="floating">Price (LSL) *</ion-label>
+              <ion-input formControlName="price" type="number" min="0" step="0.01" required></ion-input>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label position="floating">Original Price (LSL) - Optional</ion-label>
+              <ion-input formControlName="originalprice" type="number" min="0" step="0.01"></ion-input>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label position="floating">Quantity Available *</ion-label>
+              <ion-input formControlName="quantity" type="number" min="1" required></ion-input>
+            </ion-item>
+          </div>
+
+          <!-- Quality and Condition -->
+          <div class="form-section">
+            <h3>Quality & Condition</h3>
+            
+            <ion-item>
+              <ion-label>Quality *</ion-label>
+              <ion-select formControlName="quality" placeholder="Select Quality" required>
+                <ion-select-option value="new">New</ion-select-option>
+                <ion-select-option value="preowned">Pre-owned</ion-select-option>
+                <ion-select-option value="old">Old</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+
+          <!-- Fashion Specific Options -->
+          <div class="form-section" *ngIf="productForm.get('category')?.value === 'Fashion'">
+            <h3>Fashion Options</h3>
+            
+            <ion-item>
+              <ion-label>Available Colors</ion-label>
+              <ion-select formControlName="colors" multiple placeholder="Select Colors">
+                <ion-select-option value="Red">Red</ion-select-option>
+                <ion-select-option value="Blue">Blue</ion-select-option>
+                <ion-select-option value="Green">Green</ion-select-option>
+                <ion-select-option value="Black">Black</ion-select-option>
+                <ion-select-option value="White">White</ion-select-option>
+                <ion-select-option value="Yellow">Yellow</ion-select-option>
+                <ion-select-option value="Purple">Purple</ion-select-option>
+                <ion-select-option value="Orange">Orange</ion-select-option>
+                <ion-select-option value="Pink">Pink</ion-select-option>
+                <ion-select-option value="Brown">Brown</ion-select-option>
+                <ion-select-option value="Gray">Gray</ion-select-option>
+                <ion-select-option value="Navy">Navy</ion-select-option>
+              </ion-select>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label>Available Sizes</ion-label>
+              <ion-select formControlName="sizes" multiple placeholder="Select Sizes">
+                <ion-select-option value="XS">XS</ion-select-option>
+                <ion-select-option value="S">S</ion-select-option>
+                <ion-select-option value="M">M</ion-select-option>
+                <ion-select-option value="L">L</ion-select-option>
+                <ion-select-option value="XL">XL</ion-select-option>
+                <ion-select-option value="XXL">XXL</ion-select-option>
+                <ion-select-option value="28">28</ion-select-option>
+                <ion-select-option value="30">30</ion-select-option>
+                <ion-select-option value="32">32</ion-select-option>
+                <ion-select-option value="34">34</ion-select-option>
+                <ion-select-option value="36">36</ion-select-option>
+                <ion-select-option value="38">38</ion-select-option>
+                <ion-select-option value="40">40</ion-select-option>
+                <ion-select-option value="42">42</ion-select-option>
+                <ion-select-option value="44">44</ion-select-option>
+              </ion-select>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label position="floating">Size Guide (Optional)</ion-label>
+              <ion-textarea formControlName="sizeGuide" rows="2" placeholder="e.g., Chest: 40-42 inches, Length: 28-30 inches"></ion-textarea>
+            </ion-item>
+          </div>
+
+          <!-- Delivery Options -->
+          <div class="form-section">
+            <h3>Delivery Options</h3>
+            
+            <ion-item>
+              <ion-label>Do you deliver?</ion-label>
+              <ion-select formControlName="delivers" placeholder="Select Option">
+                <ion-select-option value="true">Yes</ion-select-option>
+                <ion-select-option value="false">No</ion-select-option>
+              </ion-select>
+            </ion-item>
+            
+            <ion-item *ngIf="productForm.get('delivers')?.value === 'true'">
+              <ion-label position="floating">Delivery Amount (LSL)</ion-label>
+              <ion-input formControlName="deliveryAmount" type="number" min="0" step="0.01"></ion-input>
+            </ion-item>
+            
+            <ion-item *ngIf="productForm.get('delivers')?.value === 'true'">
+              <ion-label position="floating">Delivery Time</ion-label>
+              <ion-input formControlName="deliveryTime" placeholder="e.g., 2-3 days"></ion-input>
+            </ion-item>
+          </div>
+
+          <!-- Custom Fields -->
+          <div class="form-section">
+            <h3>Additional Information</h3>
+            
+            <div class="custom-fields">
+              <div class="custom-field" *ngFor="let field of customFields; let i = index">
+                <ion-item>
+                  <ion-label position="floating">Field Name</ion-label>
+                  <ion-input [(ngModel)]="field.name" [ngModelOptions]="{standalone: true}"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Field Value</ion-label>
+                  <ion-input [(ngModel)]="field.value" [ngModelOptions]="{standalone: true}"></ion-input>
+                </ion-item>
+                <ion-button fill="clear" color="danger" (click)="removeCustomField(i)">
+                  <ion-icon name="trash-outline"></ion-icon>
+                  Remove Field
+                </ion-button>
+              </div>
+              
+              <ion-button fill="outline" (click)="addCustomField()">
+                <ion-icon name="add-outline" slot="start"></ion-icon>
+                Add Custom Field
+              </ion-button>
+            </div>
+          </div>
+
+          <!-- Product Images -->
+          <div class="form-section">
+            <h3>Product Images (At least 1 required)</h3>
+            
+            <div class="image-upload-area">
+              <input type="file" #fileInput (change)="onFileSelected($event)" multiple accept="image/*" style="display: none;">
+              <ion-button fill="outline" expand="block" (click)="fileInput.click()" class="upload-button">
+                <ion-icon name="camera-outline" slot="start"></ion-icon>
+                Choose Images (Max 5, 5MB each)
+              </ion-button>
+              <p class="upload-hint">Supported formats: JPG, PNG, GIF. Maximum 5MB per image.</p>
+            </div>
+            
+            <div class="image-preview" *ngIf="selectedImages.length > 0">
+              <div class="preview-item" *ngFor="let image of selectedImages; let i = index">
+                <img [src]="image.url" [alt]="'Preview ' + (i + 1)">
+                <div class="image-info">
+                  <span class="image-name">{{ image.file.name }}</span>
+                  <span class="image-size">{{ (image.file.size / 1024 / 1024).toFixed(2) }}MB</span>
+                </div>
+                <ion-button fill="clear" color="danger" (click)="removeImage(i)" class="remove-button">
+                  <ion-icon name="close-outline"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+          </div>
+
+          <ion-button expand="block" type="submit" [disabled]="productForm.invalid || selectedImages.length === 0">
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            {{isEditing ? 'Update Product' : 'Add Product'}}
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- VIEW PRODUCTS -->
+  <div *ngIf="activeSegment === 'view'">
+    <ion-searchbar [(ngModel)]="searchQuery" placeholder="Search products"></ion-searchbar>
+    
+    <ion-segment [(ngModel)]="viewMode">
+      <ion-segment-button value="grid">
+        <ion-label>Grid</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="list">
+        <ion-label>List</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Grid View -->
+    <ion-grid *ngIf="viewMode === 'grid'">
+      <ion-row>
+        <ion-col size="6" *ngFor="let product of filteredProducts()">
+          <ion-card class="product-card">
+            <img [src]="product.images[0]" *ngIf="product.images.length > 0">
+            <ion-card-header>
+              <ion-card-title>{{product.name}}</ion-card-title>
+              <ion-card-subtitle>{{product.category}} - LSL {{product.price | number:'1.2-2'}}</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              <p>Quality: {{product.quality | titlecase}}</p>
+              <p>Quantity: {{product.quantity}}</p>
+              <p *ngIf="product.originalPrice">Original: LSL {{product.originalPrice | number:'1.2-2'}}</p>
+              <p *ngIf="product.deliveryOptions?.delivers">Delivery: LSL {{product.deliveryOptions?.deliveryAmount | number:'1.2-2'}}</p>
+            </ion-card-content>
+            <div class="hover-actions">
+              <ion-button size="small" (click)="editProduct(product)">Edit</ion-button>
+              <ion-button color="danger" size="small" (click)="confirmDeleteProduct(product.id, product.images)">Delete</ion-button>
+            </div>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- List View -->
+    <ion-list *ngIf="viewMode === 'list'">
+      <ion-item *ngFor="let product of filteredProducts()" class="product-list-item">
+        <ion-thumbnail slot="start">
+          <img [src]="product.images[0]" *ngIf="product.images.length > 0">
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{product.name}}</h2>
+          <p>{{product.category}} - LSL {{product.price | number:'1.2-2'}}</p>
+          <p>Quality: {{product.quality | titlecase}}</p>
+          <p>Quantity: {{product.quantity}}</p>
+          <p *ngIf="product.originalPrice">Original: LSL {{product.originalPrice | number:'1.2-2'}}</p>
+          <p *ngIf="product.deliveryOptions?.delivers">Delivery: LSL {{product.deliveryOptions?.deliveryAmount | number:'1.2-2'}}</p>
+        </ion-label>
+        <div class="hover-actions">
+          <ion-button slot="end" size="small" (click)="editProduct(product)">Edit</ion-button>
+          <!-- <ion-button slot="end" color="danger" size="small" (click)="deleteProduct(product.id)">Delete</ion-button> -->
+          <!-- <ion-button color="danger" size="small" (click)="deleteProduct(product.id, product.images)">Delete</ion-button> -->
+          <ion-button color="danger" size="small" (click)="confirmDeleteProduct(product.id, product.images)">Delete</ion-button>
+        </div>
+      </ion-item>
+    </ion-list>
+
+    <div *ngIf="filteredProducts().length == 0">
+  <h2 color="medium">No products found. Add one to get started.</h2>
+</div>
+  </div>
+</ion-content>

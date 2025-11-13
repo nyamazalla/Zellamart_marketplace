@@ -1,0 +1,237 @@
+// Content Background - Soft, professional gradient
+ion-content {
+  --background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
+  color: var(--ion-text-color, #1a1a1a);
+}
+
+// List Styling
+ion-list {
+  background: transparent;
+  padding: 0;
+}
+
+// List Headers
+ion-list-header {
+  background: #ffffff;
+  margin: 20px 16px 12px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+
+  ion-label {
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    p {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin: 0;
+      line-height: 1.4;
+    }
+  }
+}
+
+// List Items
+ion-item {
+  --background: #ffffff;
+  --padding-start: 20px;
+  --inner-padding-end: 20px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  margin: 0 16px 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+  }
+
+  ion-label {
+    color: #1f2937;
+    font-weight: 500;
+
+    &[position="stacked"] {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+  }
+
+  ion-input {
+    --color: #1f2937;
+    --placeholder-color: #9ca3af;
+    font-size: 0.9375rem;
+  }
+
+  ion-button {
+    --color: #667eea;
+    margin: 0;
+  }
+}
+
+// Item Sliding
+ion-item-sliding {
+  margin: 0 16px 12px;
+  border-radius: 12px;
+  overflow: hidden;
+
+  ion-item {
+    margin: 0;
+    border-radius: 12px;
+  }
+
+  ion-item-options {
+    border-radius: 12px;
+    overflow: hidden;
+
+    ion-item-option {
+      --background: #fee2e2;
+      --color: #dc2626;
+      font-weight: 600;
+      min-width: 60px;
+
+      ion-icon {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+// Toggle Styling
+ion-toggle {
+  --background: #e5e7eb;
+  --background-checked: #667eea;
+  --handle-background: #ffffff;
+  --handle-background-checked: #ffffff;
+  --handle-box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+// Save Button
+.save-button {
+  margin: 24px 16px;
+  --border-radius: 12px;
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --background-activated: linear-gradient(135deg, #5568d3 0%, #6a3d8f 100%);
+  --color: #ffffff;
+  --box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  height: 48px;
+  font-weight: 600;
+  text-transform: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    --box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px);
+  }
+
+  &[disabled] {
+    --background: #e5e7eb;
+    --color: #9ca3af;
+    --box-shadow: none;
+    opacity: 0.6;
+  }
+
+  ion-icon {
+    font-size: 20px;
+    margin-right: 8px;
+  }
+}
+
+// Dark Mode Support - Soft, professional dark theme with excellent contrast
+@media (prefers-color-scheme: dark) {
+  ion-content {
+    --background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    color: #f1f5f9;
+  }
+
+  // List Headers
+  ion-list-header {
+    background: #1e293b;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+
+    ion-label {
+      h2 {
+        color: #f1f5f9;
+      }
+      p {
+        color: #94a3b8;
+      }
+    }
+  }
+
+  // List Items
+  ion-item {
+    --background: #1e293b;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      background: #334155;
+    }
+
+    ion-label {
+      color: #f1f5f9;
+
+      &[position="stacked"] {
+        color: #cbd5e1;
+      }
+    }
+
+    ion-input {
+      --color: #f1f5f9;
+      --placeholder-color: #64748b;
+    }
+
+    ion-button {
+      --color: #818cf8;
+    }
+  }
+
+  // Item Sliding
+  ion-item-sliding {
+    ion-item {
+      --background: #1e293b;
+    }
+
+    ion-item-options {
+      ion-item-option {
+        --background: rgba(239, 68, 68, 0.2);
+        --color: #fca5a5;
+      }
+    }
+  }
+
+  // Toggle Styling
+  ion-toggle {
+    --background: #334155;
+    --background-checked: #818cf8;
+    --handle-background: #ffffff;
+    --handle-background-checked: #ffffff;
+  }
+
+  // Save Button
+  .save-button {
+    --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --background-activated: linear-gradient(135deg, #5568d3 0%, #6a3d8f 100%);
+    --box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+
+    &[disabled] {
+      --background: #334155;
+      --color: #64748b;
+    }
+  }
+}
+

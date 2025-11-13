@@ -1,0 +1,148 @@
+.menu-profile {
+    text-align: center;
+    padding: 24px 12px;
+    background: linear-gradient(135deg, #1a73e8, #0f9d58);
+    color: #fff;
+  }
+  
+  .menu-profile ion-avatar {
+    margin: 0 auto 12px;
+    width: 80px;
+    height: 80px;
+    border: 3px solid #fff;
+  }
+  
+  .menu-profile h2 {
+    font-size: 1.2rem;
+    margin: 4px 0;
+    font-weight: bold;
+  }
+  
+  .menu-profile p {
+    font-size: 0.9rem;
+    color: #e0e0e0;
+    margin: 0;
+  }
+
+  ion-list {
+    background: #aee7cc;
+  }
+
+  ion-list-header {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+    padding-left: 12px;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+  
+  ion-item {
+    --border-radius: 8px;
+    margin: 4px 8px;
+    --background: transparent;
+    color: black;
+  }
+
+  ion-icon {
+    color: #555;
+  }
+
+  .menu-profile {
+    text-align: center;
+    padding: 20px 10px;
+    border-bottom: 1px solid #ddd;
+  
+    ion-avatar {
+      margin: 0 auto 10px;
+      width: 80px;
+      height: 80px;
+    }
+  
+    h2 {
+      margin: 5px 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #222;
+    }
+
+    p {
+      margin: 0;
+      color: #fcfbfb;
+      font-size: 0.9rem;
+    }
+  }
+  
+  ion-badge {
+    font-size: 0.75rem;
+    border-radius: 12px;
+    min-width: 20px;
+  }
+
+  .verified-badge {
+    color: #034e13;
+    font-size: 1.1rem;
+    vertical-align: middle;
+    animation: pulse 2s infinite ease-in-out;
+  }
+
+  // Admin Section Styles
+  .admin-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #667eea;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+
+    ion-icon {
+      font-size: 18px;
+      color: #667eea;
+    }
+  }
+
+  .admin-menu-item {
+    --background: linear-gradient(90deg, rgba(102, 126, 234, 0.05) 0%, transparent 100%);
+    --border-radius: 8px;
+    margin: 4px 8px;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+
+    &:hover {
+      --background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, transparent 100%);
+      border-left-color: var(--ion-color-primary);
+      transform: translateX(4px);
+    }
+
+    &.active {
+      --background: linear-gradient(90deg, rgba(102, 126, 234, 0.15) 0%, transparent 100%);
+      border-left-color: var(--ion-color-primary);
+    }
+  }
+
+  // Animations
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.4s ease-out;
+    animation-fill-mode: both;
+  }
+
+  .admin-menu-item:nth-child(1) { animation-delay: 0.1s; }
+  .admin-menu-item:nth-child(2) { animation-delay: 0.15s; }
+  .admin-menu-item:nth-child(3) { animation-delay: 0.2s; }
+  .admin-menu-item:nth-child(4) { animation-delay: 0.25s; }
+  .admin-menu-item:nth-child(5) { animation-delay: 0.3s; }
+  .admin-menu-item:nth-child(6) { animation-delay: 0.35s; }
+  

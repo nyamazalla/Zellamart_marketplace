@@ -1,0 +1,332 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/all-products"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Product Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="shareProduct()">
+        <ion-icon name="share-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="reportProduct()">
+        <ion-icon name="flag-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" *ngIf="!isLoading && product">
+  
+  <!-- Product Images -->
+  <div class="product-images">
+    <div class="main-image">
+      <img 
+        *ngIf="product.images && product.images.length > 0"
+        [src]="product.images[selectedImageIndex]" 
+        [alt]="product.name"
+        [title]="product.name"
+        (error)="onImageError($event)"
+        loading="lazy" />
+      <div 
+        *ngIf="!product.images || product.images.length === 0"
+        class="image-placeholder">
+        <ion-icon name="image-outline" size="large"></ion-icon>
+        <p>No image available</p>
+      </div>
+      
+      <!-- Discount Badge -->
+      <!-- <ion-badge 
+        color="danger" 
+        class="discount-badge"
+        [class.no-discount]="!hasDiscount()">
+        {{ getDiscountPercentage() !== null ? '-' + getDiscountPercentage() + '%' : '0%' }}
+      </ion-badge>
+       -->
+      <ion-button 
+        fill="clear" 
+        class="favorite-btn" 
+        [color]="isFavorite ? 'danger' : 'medium'"
+        (click)="toggleFavorite()">
+        <ion-icon [name]="isFavorite ? 'heart' : 'heart-outline'"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <div class="thumbnail-images" *ngIf="product.images && product.images.length > 1">
+      <div 
+        *ngFor="let image of product.images; let i = index"
+        class="thumbnail"
+        [class.active]="i === selectedImageIndex"
+        (click)="selectImage(i)">
+        <img 
+          [src]="image" 
+          [alt]="product.name + ' image ' + (i + 1)"
+          [title]="product.name + ' image ' + (i + 1)"
+          (error)="onImageError($event)"
+          loading="lazy" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Info -->
+  <div class="product-info">
+    <div class="product-header">
+      <h1 class="product-name">{{ product.name }}</h1>
+      <div class="product-rating">
+        <ion-icon name="star" color="warning"></ion-icon>
+        <span class="rating-value">{{ avgRating }}</span>
+        <span class="review-count">({{ totalReviews }} reviews)</span>
+      </div>
+    </div>
+
+    <div class="price-section">
+      <div class="price-row">
+        <div class="current-price">LSL {{ product.price | number:'1.2-2' }}</div>
+        <div class="original-price" *ngIf="hasDiscount() && product.originalPrice">
+          LSL {{ product.originalPrice | number:'1.2-2' }}
+        </div>
+      </div>
+      <div class="discount-badge-text" [class.no-discount]="!hasDiscount()">
+        {{ getDiscountPercentage() !== null ? getDiscountPercentage() + '% OFF' : '0% OFF' }}
+      </div>
+      <div class="delivery-info" *ngIf="product.deliveryOptions && product.deliveryOptions.delivers">
+        <ion-icon name="truck-outline" color="success"></ion-icon>
+        <span>Delivery: LSL {{ product.deliveryOptions.deliveryAmount | number:'1.2-2' }}</span>
+      </div>
+      <!-- <div class="delivery-info" *ngIf="product.deliveryOptions && !product.deliveryOptions.delivers">
+        <ion-icon name="location-outline" color="warning"></ion-icon>
+        <span>Pickup only</span>
+      </div> -->
+    </div>
+
+    <div class="product-meta">
+      <div class="meta-item">
+        <ion-icon name="storefront-outline"></ion-icon>
+        <span (click)="goToVendor()" class="vendor-link">{{ product.vendorName || 'Unknown Vendor' }}</span>
+        <ion-icon name="star" color="warning" size="small" *ngIf="product.vendorRating > 0"></ion-icon>
+        <span *ngIf="product.vendorRating > 0">{{ product.vendorRating }}</span>
+      </div>
+      <div class="meta-item">
+        <ion-icon name="cube-outline"></ion-icon>
+        <span>{{ product.stock }} in stock</span>
+      </div>
+      <div class="meta-item">
+        <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+        <span>{{ product.quality | titlecase }}</span>
+      </div>
+      <div class="meta-item" *ngIf="product.category === 'Fashion'">
+        <ion-icon name="shirt-outline"></ion-icon>
+        <span>{{ product.category }}</span>
+      </div>
+    </div>
+
+    <!-- Color Selection for Fashion Items -->
+    <div class="color-selection" *ngIf="product.category === 'Fashion' && product.colors && product.colors.length > 0">
+      <h3>Color</h3>
+      <div class="color-options">
+        <div 
+          *ngFor="let color of product.colors" 
+          class="color-option"
+          [class.selected]="selectedColor === color"
+          (click)="selectColor(color)"
+          [style.background-color]="getColorValue(color)">
+          <span class="color-name">{{ color }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Size Selection for Fashion Items -->
+    <div class="size-selection" *ngIf="product.category === 'Fashion' && product.sizes && product.sizes.length > 0">
+      <h3>Size</h3>
+      <div class="size-options">
+        <div 
+          *ngFor="let size of product.sizes" 
+          class="size-option"
+          [class.selected]="selectedSize === size"
+          [class.unavailable]="!isSizeAvailable(size)"
+          (click)="selectSize(size)">
+          {{ size }}
+        </div>
+      </div>
+      <div class="size-guide" *ngIf="product.sizeGuide">
+        <ion-button fill="clear" size="small" (click)="showSizeGuide()">
+          <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+          Size Guide
+        </ion-button>
+      </div>
+    </div>
+
+    <div class="product-description">
+      <h3>Description</h3>
+      <p>{{ product.description }}</p>
+    </div>
+
+    <!-- Specifications -->
+    <div class="specifications" *ngIf="product.specifications">
+      <h3>Specifications</h3>
+      <div class="spec-list">
+        <div class="spec-item" *ngFor="let spec of product.specifications | keyvalue">
+          <span class="spec-label">{{ spec.key }}</span>
+          <span class="spec-value">{{ spec.value }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delivery Information -->
+    <div class="delivery-info-section" *ngIf="product.deliveryOptions">
+      <h3>Delivery Information</h3>
+      <div class="delivery-details">
+        <div class="delivery-item">
+          <ion-icon name="truck-outline" color="success" *ngIf="product.deliveryOptions.delivers"></ion-icon>
+          <ion-icon name="location-outline" color="warning" *ngIf="!product.deliveryOptions.delivers"></ion-icon>
+          <span *ngIf="product.deliveryOptions.delivers">Delivery available - LSL {{ product.deliveryOptions.deliveryAmount | number:'1.2-2' }}</span>
+          <span *ngIf="!product.deliveryOptions.delivers">Pickup only - No delivery</span>
+        </div>
+        <div class="delivery-item" *ngIf="product.deliveryOptions.deliveryTime">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>Estimated {{ product.deliveryOptions.deliveryTime }} delivery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Write a Review (only for logged-in users) -->
+  <div class="write-review" *ngIf="currentUserId">
+    <h3>Comment about this product(Optional)</h3>
+    <label class="field-label" aria-required="true">Rate <span class="required-asterisk">*</span></label>
+    <div class="rating-picker">
+      <ion-icon 
+        *ngFor="let star of [1,2,3,4,5]"
+        [name]="star <= newRating ? 'star' : 'star-outline'"
+        [color]="star <= newRating ? 'warning' : 'medium'"
+        (click)="setNewRating(star)"></ion-icon>
+    </div>
+    <ion-textarea
+      auto-grow="true"
+      placeholder="Share your thoughts (optional)"
+      [(ngModel)]="newComment">
+    </ion-textarea>
+    <ion-button 
+      color="primary" 
+      expand="block"
+      [disabled]="submittingReview || newRating < 1"
+      (click)="submitReview()">
+      {{ submittingReview ? 'Submitting...' : 'Submit Review' }}
+    </ion-button>
+  </div>
+
+  <!-- Reviews Section -->
+  <div class="reviews-section" *ngIf="reviews.length > 0">
+    <h3>Customer Reviews</h3>
+    <div class="review-summary">
+      <div class="average-rating">
+        <span class="rating-number">{{ product.rating }}</span>
+        <div class="stars">
+          <ion-icon name="star" color="warning" *ngFor="let star of [1,2,3,4,5]"></ion-icon>
+        </div>
+        <span class="total-reviews">{{ product.reviewCount }} reviews</span>
+      </div>
+    </div>
+    
+    <div class="reviews-list">
+      <div class="review-item" *ngFor="let review of reviews">
+        <div class="review-header">
+          <div class="reviewer-info">
+            <ion-avatar>
+              <img [src]="review.userAvatar || 'https://i.pravatar.cc/150?img=1'" [alt]="review.userName" [title]="review.userName">
+            </ion-avatar>
+            <div class="reviewer-details">
+              <h4>{{ review.userName }}</h4>
+              <div class="review-rating">
+                <ion-icon 
+                  *ngFor="let star of [1,2,3,4,5]"
+                  [name]="star <= review.rating ? 'star' : 'star-outline'"
+                  [color]="star <= review.rating ? 'warning' : 'medium'">
+                </ion-icon>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">{{ review.createdAt | date:'short' }}</div>
+        </div>
+        <h5 class="review-title">{{ review.title }}</h5>
+        <p class="review-comment">{{ review.comment }}</p>
+        <div class="review-actions">
+          <ion-button 
+            *ngIf="currentUserId"
+            fill="clear" 
+            size="small"
+            (click)="toggleLike(review)">
+            <ion-icon [name]="review.isLiked ? 'thumbs-up' : 'thumbs-up-outline'" [color]="review.isLiked ? 'primary' : 'medium'"></ion-icon>
+            <span>{{ review.helpful }}</span>
+          </ion-button>
+          <div *ngIf="!currentUserId" class="like-readonly">
+            <ion-icon name="thumbs-up-outline" color="medium"></ion-icon>
+            <span>{{ review.helpful }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- Related Products -->
+  <div class="related-products" *ngIf="relatedProducts.length > 0">
+    <h3>Related Products</h3>
+    <div class="related-grid">
+      <div class="related-item" *ngFor="let relatedProduct of relatedProducts" (click)="goToRelatedProduct(relatedProduct.id)">
+        <img 
+        [src]="relatedProduct.thumbnail || relatedProduct.images[0] || 'assets/images/placeholder-product.svg'" 
+          [alt]="relatedProduct.name"
+          [title]="relatedProduct.name"
+          (error)="onImageError($event)">
+        <h4>{{ relatedProduct.name }}</h4>
+        <p class="related-price">LSL {{ relatedProduct.price | number:'1.2-2' }}</p>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
+
+<!-- Loading State -->
+<ion-content *ngIf="isLoading" class="loading-content">
+  <div class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading product details...</p>
+  </div>
+</ion-content>
+
+<!-- Error State -->
+<ion-content *ngIf="!isLoading && !product" class="error-content">
+  <div class="error-container">
+    <ion-icon name="alert-circle-outline" size="large" color="danger"></ion-icon>
+    <h2>Product Not Found</h2>
+    <p>Sorry, we couldn't find the product you're looking for.</p>
+    <ion-button fill="outline" color="primary" (click)="goBack()">
+      <ion-icon name="arrow-back" slot="start"></ion-icon>
+      Go Back
+    </ion-button>
+  </div>
+</ion-content>
+
+<!-- Fixed Bottom Actions -->
+<ion-footer *ngIf="!isLoading && product">
+  <div class="bottom-actions">
+    <div class="action-buttons">
+      <ion-button 
+        fill="outline" 
+        color="primary" 
+        (click)="addToCart()"
+        [disabled]="isInCart">
+        <ion-icon name="cart-outline" slot="start"></ion-icon>
+        {{ isInCart ? 'In Cart' : 'Add to Cart' }}
+      </ion-button>
+      <ion-button 
+        expand="block" 
+        color="success" 
+        (click)="buyNow()">
+        <ion-icon name="flash-outline" slot="start"></ion-icon>
+        Buy Now
+      </ion-button>
+    </div>
+  </div>
+</ion-footer>

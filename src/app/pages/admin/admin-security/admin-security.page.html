@@ -1,0 +1,192 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin/admin-dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Security & Logs</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refreshLogs($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading security logs...</p>
+  </div>
+
+  <!-- Security Stats -->
+  <div class="stats-grid" *ngIf="!isLoading">
+    <ion-card class="stat-card suspicious" [class.has-alerts]="securityStats.suspiciousUsers > 0">
+      <ion-card-content>
+        <div class="stat-icon-wrapper">
+          <ion-icon name="shield-outline" color="warning"></ion-icon>
+          <ion-badge *ngIf="securityStats.suspiciousUsers > 0" color="warning" class="stat-badge">{{ securityStats.suspiciousUsers }}</ion-badge>
+        </div>
+        <div class="stat-value">{{ securityStats.suspiciousUsers }}</div>
+        <div class="stat-label">Suspicious Users</div>
+        <div class="stat-subtitle">Unverified accounts</div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card blocked" [class.has-alerts]="securityStats.blockedAccounts > 0">
+      <ion-card-content>
+        <div class="stat-icon-wrapper">
+          <ion-icon name="ban-outline" color="danger"></ion-icon>
+          <ion-badge *ngIf="securityStats.blockedAccounts > 0" color="danger" class="stat-badge">{{ securityStats.blockedAccounts }}</ion-badge>
+        </div>
+        <div class="stat-value">{{ securityStats.blockedAccounts }}</div>
+        <div class="stat-label">Blocked Accounts</div>
+        <div class="stat-subtitle">Inactive users</div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card logins">
+      <ion-card-content>
+        <div class="stat-icon-wrapper">
+          <ion-icon name="log-in-outline" color="primary"></ion-icon>
+          <ion-badge *ngIf="securityStats.recentLogins > 0" color="primary" class="stat-badge">{{ securityStats.recentLogins }}</ion-badge>
+        </div>
+        <div class="stat-value">{{ securityStats.recentLogins }}</div>
+        <div class="stat-label">Recent Signups</div>
+        <div class="stat-subtitle">Last 7 days</div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card failures" [class.has-alerts]="securityStats.failedAttempts > 0">
+      <ion-card-content>
+        <div class="stat-icon-wrapper">
+          <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+          <ion-badge *ngIf="securityStats.failedAttempts > 0" color="danger" class="stat-badge">{{ securityStats.failedAttempts }}</ion-badge>
+        </div>
+        <div class="stat-value">{{ securityStats.failedAttempts }}</div>
+        <div class="stat-label">Failed Attempts</div>
+        <div class="stat-subtitle">Security events</div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Fraud Alerts -->
+  <ion-card class="alerts-card" *ngIf="!isLoading">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="warning-outline" color="warning"></ion-icon>
+        Security Alerts
+        <ion-badge *ngIf="fraudAlerts.length > 0" color="warning" class="header-badge">{{ fraudAlerts.length }}</ion-badge>
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list *ngIf="fraudAlerts.length > 0" class="alerts-list">
+        <ion-item *ngFor="let alert of fraudAlerts" [class]="'alert-item severity-' + alert.severity">
+          <ion-avatar slot="start" class="alert-avatar">
+            <ion-icon 
+              [name]="alert.severity === 'high' ? 'alert-circle' : (alert.severity === 'medium' ? 'warning' : 'information-circle')"
+              [color]="getSeverityColor(alert.severity)">
+            </ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <div class="alert-header">
+              <h3>{{ alert.type }}</h3>
+              <ion-chip [color]="getSeverityColor(alert.severity)" size="small" class="severity-chip">
+                {{ alert.severity | titlecase }}
+              </ion-chip>
+            </div>
+            <p class="alert-description">{{ alert.description }}</p>
+            <div class="alert-footer">
+              <span class="timestamp">
+                <ion-icon name="time-outline"></ion-icon>
+                {{ formatDate(alert.timestamp) }}
+              </span>
+              <ion-button 
+                fill="clear" 
+                size="small" 
+                [color]="getSeverityColor(alert.severity)"
+                class="alert-action">
+                {{ alert.action || 'Review' }}
+                <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+      <div *ngIf="fraudAlerts.length === 0" class="empty-state success-state">
+        <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+        <h3>All Clear</h3>
+        <p>No active security alerts detected</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Access Logs -->
+  <ion-card class="logs-card" *ngIf="!isLoading">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="list-outline"></ion-icon>
+        Recent Access Logs (Latest 6)
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list *ngIf="accessLogs.length > 0">
+        <ion-item *ngFor="let log of accessLogs" class="log-item">
+          <ion-icon 
+            [name]="log.status === 'success' ? 'checkmark-circle' : 'close-circle'"
+            [color]="getStatusColor(log.status)"
+            slot="start">
+          </ion-icon>
+          <ion-label>
+            <h3>{{ log.user }}</h3>
+            <p class="action-text">
+              <ion-icon name="log-in-outline" *ngIf="log.action.toLowerCase().includes('login')"></ion-icon>
+              <ion-icon name="person-add-outline" *ngIf="log.action.toLowerCase().includes('signup')"></ion-icon>
+              <ion-icon name="key-outline" *ngIf="log.action.toLowerCase().includes('password')"></ion-icon>
+              <ion-icon name="refresh-outline" *ngIf="log.action.toLowerCase().includes('token')"></ion-icon>
+              <ion-icon name="mail-outline" *ngIf="log.action.toLowerCase().includes('email')"></ion-icon>
+              <ion-icon name="settings-outline" *ngIf="log.action.toLowerCase().includes('update')"></ion-icon>
+              {{ log.action }}
+            </p>
+            <p class="ip-text">
+              <ion-icon name="globe-outline"></ion-icon>
+              {{ log.ip }}
+            </p>
+            <p class="timestamp">{{ formatDate(log.timestamp) }}</p>
+          </ion-label>
+          <ion-badge [color]="getStatusColor(log.status)" slot="end" class="status-badge">
+            {{ log.status }}
+          </ion-badge>
+        </ion-item>
+      </ion-list>
+      <div *ngIf="accessLogs.length === 0" class="empty-state">
+        <ion-icon name="document-outline" color="medium"></ion-icon>
+        <p>No access logs available</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Coming Soon Features -->
+  <ion-card class="coming-soon-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="settings-outline"></ion-icon>
+        Advanced Features
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button fill="outline" disabled>
+        <ion-icon name="download-outline" slot="start"></ion-icon>
+        Export Logs
+      </ion-button>
+      <ion-button fill="outline" disabled>
+        <ion-icon name="cloud-download-outline" slot="start"></ion-icon>
+        Backup Data
+      </ion-button>
+      <ion-button fill="outline" disabled>
+        <ion-icon name="key-outline" slot="start"></ion-icon>
+        API Credentials
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+

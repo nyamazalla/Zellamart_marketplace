@@ -1,0 +1,128 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Confirm Payment</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelPayment()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="payment-modal-content">
+    <!-- Payment Icon -->
+    <div class="payment-icon-container">
+      <ion-icon name="card-outline" class="payment-icon"></ion-icon>
+    </div>
+
+    <!-- Payment Details -->
+    <div class="payment-details">
+      <h2 class="payment-title">Complete Your Payment</h2>
+      <p class="payment-subtitle">Please confirm your payment details below</p>
+
+      <!-- Vendor Info -->
+      <ion-card class="vendor-info-card">
+        <ion-card-content>
+          <div class="vendor-info">
+            <ion-icon name="storefront-outline" class="vendor-icon"></ion-icon>
+            <div class="vendor-details">
+              <h3>{{ data.vendorName }}</h3>
+              <p class="vendor-number">{{ data.vendorNumber }}</p>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Order Summary -->
+      <ion-card class="order-summary-card">
+        <ion-card-header>
+          <ion-card-title>Order Summary</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="summary-info">
+            <div class="summary-row">
+              <span>Number of Items:</span>
+              <strong>{{ itemCount }}</strong>
+            </div>
+          </div>
+
+          <!-- Items List -->
+          <div class="items-list">
+            <div class="items-header">
+              <strong>Items:</strong>
+            </div>
+            <ion-list>
+              <ion-item *ngFor="let item of itemsList" class="order-item">
+                <ion-thumbnail slot="start">
+                  <img [src]="item.productImage" [alt]="item.productName" [title]="item.productName">
+                </ion-thumbnail>
+                <ion-label>
+                  <h3>{{ item.productName }}</h3>
+                  <p>Qty: {{ item.quantity }} × LSL {{ item.price | number:'1.2-2' }}</p>
+                </ion-label>
+                <ion-text slot="end" color="primary">
+                  <strong>LSL {{ (item.price * item.quantity) | number:'1.2-2' }}</strong>
+                </ion-text>
+              </ion-item>
+            </ion-list>
+          </div>
+
+          <!-- Total -->
+          <div class="total-section">
+            <div class="total-row">
+              <span class="total-label">Total Amount:</span>
+              <strong class="total-amount">LSL {{ data.total | number:'1.2-2' }}</strong>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- PIN Input -->
+      <ion-card class="pin-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            Enter PIN to Complete Payment
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <form [formGroup]="pinForm">
+            <ion-item class="pin-input-item">
+              <ion-label position="stacked">4-Digit PIN</ion-label>
+              <ion-input
+                type="tel"
+                formControlName="pin"
+                placeholder="0000"
+                maxlength="4"
+                (ionInput)="onPinInput($event)"
+                autocomplete="off">
+              </ion-input>
+            </ion-item>
+            <p class="pin-hint">Enter any 4-digit PIN to confirm payment</p>
+          </form>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" color="medium" (click)="cancelPayment()">
+        Cancel
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button 
+        color="success"
+        [disabled]="!isFormValid"
+        (click)="confirmPayment()">
+        <ion-icon name="checkmark-circle" slot="start"></ion-icon>
+        Confirm Payment
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>
+

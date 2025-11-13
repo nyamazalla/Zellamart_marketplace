@@ -1,0 +1,103 @@
+<ion-content class="onboarding-bg" fullscreen>
+  <div class="onboarding-container">
+    <!-- Header with Skip Button -->
+    <div class="header">
+      <ion-button fill="clear" class="skip-btn" size="small">
+        <!-- Skip -->
+        <!-- <ion-icon slot="end" name="chevron-forward-outline"></ion-icon> -->
+      </ion-button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <!-- Animated Logo -->
+      <div class="logo-container">
+        <div class="logo-circle">
+          <img
+            src="assets/images/market_logo.png"
+            alt="Marketplace"
+            class="onboarding-img"
+          />
+          <img
+          src="assets/images/logo1.png"
+          alt="Marketplace"
+          class="onboarding-img"
+        />
+        </div>
+        <div class="logo-glow"></div>
+      </div>
+
+      <!-- Title & Description -->
+      <div class="text-content">
+        <h1 class="onboarding-title">Seamless Shopping Experience</h1>
+        <p class="onboarding-desc">
+          Connecting local sellers with global buyers in our vibrant marketplace community
+        </p>
+      </div>
+
+      <!-- Feature Highlights -->
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <ion-icon name="globe-outline"></ion-icon>
+          </div>
+          <span class="feature-text">Global Reach</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+          </div>
+          <span class="feature-text">Secure Payments</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <ion-icon name="rocket-outline"></ion-icon>
+          </div>
+          <span class="feature-text">Fast Delivery</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer">
+      <!-- Progress Dots -->
+      <div class="onboarding-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <ion-button 
+          expand="block" 
+          class="primary-btn" 
+          shape="round" 
+          [routerLink]="'/signup'"
+        >
+          <ion-icon slot="start" name="person-add-outline"></ion-icon>
+          Create Account
+        </ion-button>
+        
+        <ion-button 
+          expand="block" 
+          class="secondary-btn" 
+          fill="outline" 
+          shape="round" 
+          [routerLink]="'/login'"
+        >
+          <ion-icon slot="start" name="log-in-outline"></ion-icon>
+          Sign In
+        </ion-button>
+      </div>
+
+      <!-- Footer Text -->
+      <p class="footer-text">
+        By continuing, you agree to our 
+        <a href="#" class="footer-link">Terms</a> and 
+        <a href="#" class="footer-link">Privacy Policy</a>
+      </p>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,81 @@
+// @import '../home.page.scss';
+
+.onboarding-bg {
+  --background: linear-gradient(to bottom right, #a8edea, #fed6e3);
+  // --background: linear-gradient(135deg, #f8fafc 0%, #e8eaf6 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 0;
+}
+  
+  .register-form {
+    background: #c3c7c759;
+    color: black;
+    padding: 2rem;
+    margin: 16px;
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border: 0.01px solid rgb(51, 54, 51);
+    text-align: center;
+  }
+  
+  .register-icon {
+    font-size: 4rem;
+    color: rgb(133, 178, 219);
+    margin-bottom: 1rem;
+  }
+  
+  .custom-input {
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    --background: #f1f1f1;
+    --border-radius: 12px;
+    --padding-start: 12px;
+  }
+  
+  ion-item.custom-input ion-label {
+    color: #050505;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  
+  ion-item.custom-input ion-input {
+    color: #131212;
+  }
+  
+  .error-message {
+    color: #ff4d4d;
+    font-size: 0.8rem;
+    margin-top: -0.5rem;
+    margin-bottom: 0.8rem;
+    text-align: left;
+  }
+  
+  .register-button {
+    margin-top: 1rem;
+    border-radius: 12px;
+    background: linear-gradient(to left, #1a1d1b, #132718, #1b221d);
+    color: white;
+    font-weight: bold;
+  }
+  
+  .register-button:disabled {
+    opacity: 0.6;
+  }
+  
+  .nav-message {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .nav-message a {
+    color: green;
+    text-decoration: underline;
+  }
+
+  ion-icon {
+    color: rgb(18, 20, 18);
+  }
+  

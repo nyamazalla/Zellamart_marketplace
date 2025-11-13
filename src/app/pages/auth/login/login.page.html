@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar class="header-gradient">
+    <ion-title class="ion-text-center">Sign In</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <div class="welcome-section">
+      <h2>Sign In to ZellaMart Marketplace</h2>
+      <p>Access your account and continue shopping</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="login-form">
+      <!-- Email -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('email')">
+        <ion-label position="stacked">Email Address *</ion-label>
+        <ion-input 
+          type="email" 
+          formControlName="email" 
+          placeholder="Enter your email address"
+          [class.error]="isFieldInvalid('email')">
+        </ion-input>
+        <ion-icon name="mail-outline" slot="start" color="medium"></ion-icon>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('email')" class="error-message">
+        {{ getErrorMessage('email') }}
+      </ion-text>
+
+      <!-- Password -->
+      <ion-item class="form-item" [class.error]="isFieldInvalid('password')">
+        <ion-label position="stacked">Password *</ion-label>
+        <ion-input 
+          [type]="showPassword ? 'text' : 'password'" 
+          formControlName="password" 
+          placeholder="Enter your password"
+          [class.error]="isFieldInvalid('password')">
+        </ion-input>
+        <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
+        <ion-button fill="clear" slot="end" (click)="togglePasswordVisibility()">
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <ion-text color="danger" *ngIf="isFieldInvalid('password')" class="error-message">
+        {{ getErrorMessage('password') }}
+      </ion-text>
+
+      <!-- Forgot Password Link -->
+      <div class="forgot-password">
+        <a href="#" (click)="forgotPassword($event)">Forgot Password?</a>
+      </div>
+
+      <!-- Login Button -->
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        color="success" 
+        size="large"
+        [disabled]="loginForm.invalid"
+        class="submit-button">
+        <ion-icon name="log-in-outline" slot="start"></ion-icon>
+        Sign In
+      </ion-button>
+
+      <!-- Quick Access Button
+      <ion-button 
+        expand="block" 
+        fill="outline" 
+        color="primary" 
+        size="large"
+        (click)="goToDashWithoutValidation()"
+        class="quick-access-button">
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Quick Access to Admin Dashboard
+      </ion-button> -->
+    </form>
+
+    <!-- Footer Links -->
+    <div class="footer-links">
+      <p>Don't have an account? <a routerLink="/signup">Create Account</a></p>
+    </div>
+  </div>
+</ion-content>

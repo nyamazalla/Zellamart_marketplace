@@ -1,0 +1,212 @@
+<ion-header [translucent]="true" class="main-header">
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>ZellaMart Marketplace</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToCart()" class="cart-button">
+        <ion-icon name="cart-outline"></ion-icon>
+        <ion-badge *ngIf="cartCount > 0" color="danger">{{ cartCount }}</ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Search Bar -->
+  <ion-toolbar class="search-toolbar">
+    <ion-searchbar 
+      [(ngModel)]="searchTerm" 
+      placeholder="Search products, sellers..."
+      (ionInput)="searchProducts()"
+      show-clear-button="focus"
+      debounce="500">
+    </ion-searchbar>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content id="main-content" [fullscreen]="true">
+
+  <!-- Welcome Section -->
+  <div class="welcome-section" *ngIf="user">
+    <h2 class="welcome-title">Welcome back, {{ user.firstName || 'User' }}! 👋</h2>
+    <p class="welcome-subtitle">Discover amazing products in Lesotho's premier marketplace</p>
+  </div>
+
+  <!-- Stats Section -->
+  <div class="stats-section">
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-icon">
+          <ion-icon name="cube-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-number">{{ totalProducts || '0' }}</div>
+          <div class="stat-label">Products</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-icon">
+          <ion-icon name="storefront-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-number">{{ totalVendors || '0' }}</div>
+          <div class="stat-label">Vendors</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-icon">
+          <ion-icon name="bag-check-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-number">{{ totalOrders || '0' }}</div>
+          <div class="stat-label">Orders</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+
+
+  <!-- Banner Swiper -->
+  <!-- <div class="banner-container">
+    <swiper-container
+      slides-per-view="1.2"
+      pagination="true"
+      navigation="true"
+      autoplay='{"delay": 4000, "disableOnInteraction": false, "reverseDirection": false}'
+      loop="true"
+      space-between="15"
+      centered-slides="true"
+      direction="horizontal"
+      class="banner-swiper">
+      <swiper-slide *ngFor="let advert of adverts" (click)="goToAdvert(advert.link)">
+        <div class="ad-card">
+          <img [src]="advert.image" [alt]="advert.title" [title]="advert.title" title="Advertisement image" loading="lazy" />
+          <div class="ad-overlay">
+            <div class="ad-text">
+              <h2>{{ advert.title }}</h2>
+              <p>{{ advert.description }}</p>
+              <ion-button fill="outline" color="light" size="small">
+                Shop Now
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div> -->
+
+  <!-- Quick Offers -->
+  <div class="quick-offers">
+    <div class="offer-item" (click)="goToAllProducts()">
+      <ion-icon name="gift-outline"></ion-icon>
+      <span>Free Delivery</span>
+    </div>
+    <div class="offer-item" (click)="goToAllProducts()">
+      <ion-icon name="pricetag-outline"></ion-icon>
+      <span>Deals</span>
+    </div>
+    <div class="offer-item" (click)="goToAllProducts()">
+      <ion-icon name="star-outline"></ion-icon>
+      <span>New</span>
+    </div>
+    <div class="offer-item" (click)="goToAllProducts()">
+      <ion-icon name="trending-up-outline"></ion-icon>
+      <span>Popular</span>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <ion-card class="quick-actions-card">
+    <ion-card-header>
+      <ion-card-title>Shop by Category</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="3" *ngFor="let category of categories">
+            <div class="category-item" (click)="goToCategory(category.category)">
+              <div class="category-icon" [style.background-color]="'var(--ion-color-' + category.color + ')'">
+                <ion-icon [name]="category.icon" color="light"></ion-icon>
+              </div>
+              <span class="category-name">{{ category.name }}</span>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Recently Added Products -->
+  <ion-card class="recent-products-card" *ngIf="recentProducts.length > 0">
+    <ion-card-header>
+      <ion-card-title>Recently Added</ion-card-title>
+      <ion-button fill="clear" (click)="goToAllProducts()" class="see-all-link">
+        See All
+        <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-button>
+    </ion-card-header>
+    <ion-card-content>
+      <div *ngIf="isLoading" class="loading-container">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Loading products...</p>
+      </div>
+      
+      <ion-grid *ngIf="!isLoading">
+        <ion-row>
+          <ion-col size="6" *ngFor="let product of recentProducts">
+            <ion-card class="product-card" (click)="goToDetails(product.id)">
+              <div class="product-image-container">
+                <img [src]="product.images[0] || 'assets/images/placeholder.png'" [alt]="product.name" [title]="product.name" title="Product image" class="product-image" loading="lazy" />
+                <ion-button 
+                  fill="clear" 
+                  class="favorite-btn"
+                  [class.favorite-active]="isFavorite(product.id)"
+                  (click)="addToFavorites(product); $event.stopPropagation()">
+                  <ion-icon 
+                    slot="icon-only" 
+                    [name]="isFavorite(product.id) ? 'heart' : 'heart-outline'"
+                    [color]="isFavorite(product.id) ? 'danger' : 'medium'">
+                  </ion-icon>
+                </ion-button>
+              </div>
+              <ion-card-content>
+                <h3 class="product-title">{{ product.name }}</h3>
+                <p class="product-price">{{ formatPrice(product.price) }}</p>
+                <p class="product-vendor">{{ product.vendorName }}</p>
+                <div class="product-rating" *ngIf="product.rating > 0">
+                  <ion-icon name="star" color="warning"></ion-icon>
+                  <span>{{ product.rating }}</span>
+                  <span class="review-count">({{ product.reviewCount }})</span>
+                </div>
+                <ion-button 
+                  size="small" 
+                  fill="solid" 
+                  [color]="isProductInCart(product.id) ? 'medium' : 'primary'"
+                  expand="block"
+                  (click)="addToCart(product); $event.stopPropagation()">
+                  <ion-icon [name]="isProductInCart(product.id) ? 'checkmark-circle' : 'cart'" slot="start"></ion-icon>
+                  {{ isProductInCart(product.id) ? 'In Cart' : 'Add to Cart' }}
+                </ion-button>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+
+</ion-content>
+
+<!-- Floating AI Button -->
+<ion-fab vertical="bottom" horizontal="end" slot="fixed">
+  <ion-fab-button (click)="openAIChatbot()" color="warning">
+    <ion-icon name="sparkles"></ion-icon>
+  </ion-fab-button>
+</ion-fab>

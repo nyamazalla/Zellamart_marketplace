@@ -1,0 +1,129 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin/admin-dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Manage Products</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Search and Filter -->
+  <div class="search-filter-section">
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchChange($event)"
+      placeholder="Search products..."
+      show-clear-button="focus"
+      debounce="300">
+    </ion-searchbar>
+
+    <ion-segment
+      [(ngModel)]="filterStatus"
+      (ionChange)="onFilterChange($event)">
+      <ion-segment-button value="all">
+        <ion-label>All</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="in-stock">
+        <ion-label>In Stock</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="out-of-stock">
+        <ion-label>Out of Stock</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading products...</p>
+  </div>
+
+  <!-- Products List -->
+  <ion-list *ngIf="!isLoading && filteredProducts.length > 0" class="products-list">
+    <ion-item-sliding *ngFor="let product of filteredProducts">
+      <ion-item button (click)="viewProduct(product)" class="product-item">
+        <ion-thumbnail slot="start" class="product-thumbnail">
+          <img 
+            [src]="product.images?.[0] || product.thumbnail || 'assets/images/placeholder-product.svg'" 
+            [alt]="product.name"
+            [title]="product.name"
+            (error)="$event.target.src='assets/images/placeholder-product.svg'">
+        </ion-thumbnail>
+        <ion-label class="product-label">
+          <h2>{{ product.name }}</h2>
+          <p class="vendor-name">
+            <ion-icon name="storefront-outline"></ion-icon>
+            {{ product.vendorName || 'Unknown Vendor' }}
+          </p>
+          <div class="product-meta">
+            <div class="price-section">
+              <span class="price">{{ formatCurrency(product.price) }}</span>
+              <span class="original-price" *ngIf="product.originalprice && product.originalprice > product.price">
+                {{ formatCurrency(product.originalprice) }}
+              </span>
+            </div>
+            <div class="product-stats">
+              <ion-chip [color]="product.instock ? 'success' : 'danger'" size="small">
+                <ion-icon [name]="product.instock ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+                <ion-label>{{ product.instock ? 'In Stock' : 'Out of Stock' }}</ion-label>
+              </ion-chip>
+              <ion-chip color="primary" size="small" *ngIf="product.totalSales > 0">
+                <ion-icon name="bag-outline"></ion-icon>
+                <ion-label>{{ product.totalSales }} sales</ion-label>
+              </ion-chip>
+              <ion-chip color="warning" size="small" *ngIf="product.avgRating > 0">
+                <ion-icon name="star"></ion-icon>
+                <ion-label>{{ product.avgRating }}</ion-label>
+                <ion-label class="review-count" *ngIf="product.reviewCount > 0">({{ product.reviewCount }})</ion-label>
+              </ion-chip>
+            </div>
+          </div>
+        </ion-label>
+        <ion-note slot="end" class="quick-actions">
+          <ion-button 
+            fill="clear" 
+            size="small" 
+            color="primary"
+            (click)="viewProduct(product); $event.stopPropagation()">
+            <ion-icon name="eye-outline"></ion-icon>
+          </ion-button>
+        </ion-note>
+      </ion-item>
+      
+      <ion-item-options side="end">
+        <ion-item-option 
+          color="primary" 
+          (click)="viewProduct(product)">
+          <ion-icon name="eye-outline" slot="icon-only"></ion-icon>
+          <span class="action-label">View</span>
+        </ion-item-option>
+        <ion-item-option 
+          [color]="product.instock ? 'warning' : 'success'"
+          (click)="toggleProductStatus(product)">
+          <ion-icon [name]="product.instock ? 'archive-outline' : 'checkmark-circle-outline'" slot="icon-only"></ion-icon>
+          <span class="action-label">{{ product.instock ? 'Out Stock' : 'In Stock' }}</span>
+        </ion-item-option>
+        <ion-item-option 
+          color="danger" 
+          (click)="deleteProduct(product)">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          <span class="action-label">Delete</span>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredProducts.length === 0" class="empty-state">
+    <ion-icon name="cube-outline"></ion-icon>
+    <h3>No products found</h3>
+    <p *ngIf="searchTerm">Try adjusting your search</p>
+  </div>
+
+</ion-content>
+

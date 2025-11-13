@@ -1,0 +1,314 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My Orders</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadOrders()">
+        <ion-icon name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Status Filter -->
+  <ion-segment [(ngModel)]="selectedStatus" (ionChange)="onStatusChange()" class="status-filter">
+    <ion-segment-button *ngFor="let option of statusOptions" [value]="option.value">
+      <ion-label>{{ option.label }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading orders...</p>
+  </div>
+
+  <!-- Orders List -->
+  <div *ngIf="!isLoading && filteredOrders.length > 0" class="orders-container" #ordersContainer>
+    <ion-accordion-group expand="inset">
+      <ion-accordion 
+        *ngFor="let order of filteredOrders; trackBy: trackByOrderId" 
+        [value]="order.id" 
+        [attr.data-status]="order.status" 
+        [id]="'order-' + order.id"
+        [class.order-highlighted]="highlightedOrderId === order.id || highlightedOrderId === order.orderNumber"
+        class="order-accordion">
+        
+        <!-- Accordion Header -->
+        <ion-item slot="header" class="accordion-header">
+          <div class="order-header-content">
+            <!-- Status Badge -->
+            <div class="order-status-badge">
+              <ion-badge [color]="getStatusColor(order.status)" class="status-badge">
+                {{ getStatusLabel(order.status) }}
+              </ion-badge>
+            </div>
+            
+            <!-- Main Info -->
+            <div class="order-main-info">
+              <div class="order-number-row">
+                <ion-icon name="receipt-outline" class="order-icon"></ion-icon>
+                <span class="order-number">Order #{{ order.orderNumber }}</span>
+              </div>
+              <div class="order-date-row">
+                <ion-icon name="calendar-outline" class="date-icon"></ion-icon>
+                <span class="order-date">{{ formatDate(order.createdAt) }}</span>
+              </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="order-progress-mini">
+              <div class="progress-label">{{ getOrderProgress(order) }}%</div>
+              <ion-progress-bar 
+                [value]="getOrderProgress(order) / 100" 
+                [color]="getStatusColor(order.status)"
+                class="mini-progress">
+              </ion-progress-bar>
+            </div>
+
+            <!-- Expand Indicator -->
+            <div class="expand-indicator">
+              <ion-icon name="chevron-down-outline" class="chevron-icon"></ion-icon>
+              <span class="expand-text">View Details</span>
+            </div>
+          </div>
+        </ion-item>
+
+        <!-- Accordion Content -->
+        <div slot="content" class="accordion-content">
+          <!-- Buyer Status Message -->
+          <div class="status-message" [ngClass]="'status-' + order.status">
+            <ion-icon [name]="getStatusIcon(order.status)"></ion-icon>
+            <p>{{ getBuyerStatusMessage(order) }}</p>
+          </div>
+
+          <!-- Order Summary Section -->
+          <div class="order-summary-section">
+            <h4 class="section-title">Order Summary</h4>
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span class="summary-label">Items</span>
+                <span class="summary-value">{{ getTotalItems(order) }} item{{ getTotalItems(order) > 1 ? 's' : '' }}</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Subtotal</span>
+                <span class="summary-value">LSL{{ order.subtotal | number:'1.2-2' }}</span>
+              </div>
+              <div class="summary-item" *ngIf="order.shippingCost > 0">
+                <span class="summary-label">Shipping</span>
+                <span class="summary-value">LSL{{ order.shippingCost | number:'1.2-2' }}</span>
+              </div>
+              <div class="summary-item" *ngIf="order.discount > 0">
+                <span class="summary-label">Discount</span>
+                <span class="summary-value discount">-LSL{{ order.discount | number:'1.2-2' }}</span>
+              </div>
+              <div class="summary-item total">
+                <span class="summary-label">Total</span>
+                <span class="summary-value">LSL{{ order.total | number:'1.2-2' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Items -->
+          <div class="order-items-section" *ngIf="order.items && order.items.length > 0">
+            <h4 class="section-title">Order Items ({{ order.items.length }})</h4>
+            <div class="items-list">
+              <div class="item-card" *ngFor="let item of order.items; let i = index">
+                <img 
+                  [src]="item.productImage || '/assets/images/placeholder.png'" 
+                  [alt]="item.productName || 'Product image'"
+                  class="item-image"
+                  (error)="$event.target.src='/assets/images/placeholder.png'">
+                <div class="item-info">
+                  <h5 class="item-name">{{ item.productName || 'Unknown Product' }}</h5>
+                  <div class="item-meta">
+                    <span class="item-quantity">
+                      <ion-icon name="cube-outline"></ion-icon>
+                      Quantity: {{ item.quantity || 0 }}
+                    </span>
+                    <span class="item-price">
+                      <ion-icon name="cash-outline"></ion-icon>
+                      LSL{{ item.price | number:'1.2-2' }} each
+                    </span>
+                  </div>
+                  <div class="item-subtotal">
+                    <strong>Subtotal: LSL{{ (item.price * item.quantity) | number:'1.2-2' }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- No Items Message -->
+          <div class="no-items-message" *ngIf="!order.items || order.items.length === 0">
+            <ion-icon name="cube-outline"></ion-icon>
+            <p>No items found in this order.</p>
+          </div>
+
+          <!-- Order Details Section -->
+          <div class="order-details-section">
+            <h4 class="section-title">Order Details</h4>
+            <div class="details-list">
+              <div class="detail-row">
+                <div class="detail-label">
+                  <ion-icon name="storefront-outline"></ion-icon>
+                  <span>Vendor</span>
+                </div>
+                <div class="detail-value">{{ order.vendorName }}</div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-label">
+                  <ion-icon name="card-outline"></ion-icon>
+                  <span>Payment Method</span>
+                </div>
+                <div class="detail-value">{{ getPaymentMethodDisplay(order) }}</div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-label">
+                  <ion-icon name="checkmark-circle-outline"></ion-icon>
+                  <span>Payment Status</span>
+                </div>
+                <div class="detail-value" [ngClass]="'payment-' + order.paymentStatus">
+                  {{ getPaymentStatusDisplay(order) }}
+                </div>
+              </div>
+
+              <div class="detail-row" *ngIf="order.shippingAddress && (order.shippingAddress.street || order.shippingAddress.city)">
+                <div class="detail-label">
+                  <ion-icon name="location-outline"></ion-icon>
+                  <span>Shipping Address</span>
+                </div>
+                <div class="detail-value address-value">
+                  <div class="address-line" *ngIf="order.shippingAddress.firstName || order.shippingAddress.lastName">
+                    <strong>{{ order.shippingAddress.firstName }} {{ order.shippingAddress.lastName }}</strong>
+                  </div>
+                  <div *ngIf="order.shippingAddress.company" class="address-line">
+                    {{ order.shippingAddress.company }}
+                  </div>
+                  <div class="address-line" *ngIf="order.shippingAddress.street">
+                    {{ order.shippingAddress.street }}
+                  </div>
+                  <div *ngIf="order.shippingAddress.apartment" class="address-line">
+                    {{ order.shippingAddress.apartment }}
+                  </div>
+                  <div class="address-line" *ngIf="order.shippingAddress.city">
+                    {{ order.shippingAddress.city }}{{ order.shippingAddress.state ? ', ' + order.shippingAddress.state : '' }}{{ order.shippingAddress.zipCode ? ' ' + order.shippingAddress.zipCode : '' }}
+                  </div>
+                  <div class="address-line" *ngIf="order.shippingAddress.country">
+                    {{ order.shippingAddress.country }}
+                  </div>
+                  <div *ngIf="order.shippingAddress.phone" class="address-line phone-line">
+                    <ion-icon name="call-outline"></ion-icon>
+                    {{ order.shippingAddress.phone }}
+                  </div>
+                  <div *ngIf="order.shippingAddress.coordinates" class="coordinates">
+                    <ion-icon name="map-outline"></ion-icon>
+                    {{ order.shippingAddress.coordinates }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-row" *ngIf="order.estimatedDelivery">
+                <div class="detail-label">
+                  <ion-icon name="time-outline"></ion-icon>
+                  <span>Expected Delivery</span>
+                </div>
+                <div class="detail-value">{{ formatDate(order.estimatedDelivery) }}</div>
+              </div>
+
+              <div class="detail-row" *ngIf="order.trackingNumber">
+                <div class="detail-label">
+                  <ion-icon name="car-outline"></ion-icon>
+                  <span>Tracking Number</span>
+                </div>
+                <div class="detail-value tracking-value">
+                  <code>{{ order.trackingNumber }}</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Actions -->
+          <div class="order-actions" (click)="$event.stopPropagation()">
+            <ion-button 
+              expand="block"
+              fill="outline" 
+              color="primary"
+              (click)="contactVendor(order)">
+              <ion-icon name="chatbubble-outline" slot="start"></ion-icon>
+              Contact Seller
+            </ion-button>
+
+            <div class="action-row">
+              <ion-button 
+                *ngIf="order.trackingNumber" 
+                expand="block"
+                fill="outline" 
+                size="default"
+                (click)="trackOrder(order)">
+                <ion-icon name="location-outline" slot="start"></ion-icon>
+                Track Order
+              </ion-button>
+
+              <ion-button 
+                *ngIf="order.status === 'delivered' || order.status === 'collected'" 
+                expand="block"
+                fill="outline" 
+                size="default"
+                color="success"
+                (click)="reorder(order)">
+                <ion-icon name="refresh-outline" slot="start"></ion-icon>
+                Reorder
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredOrders.length === 0" class="empty-state">
+    <div class="empty-state-content">
+      <ion-icon name="receipt-outline" size="large" class="empty-icon"></ion-icon>
+      <h2>No orders found</h2>
+      <p *ngIf="selectedStatus === 'all'" class="empty-message">
+        You haven't placed any orders yet. Start shopping to see your orders here!
+      </p>
+      <p *ngIf="selectedStatus !== 'all'" class="empty-message">
+        No {{ getStatusLabel(selectedStatus).toLowerCase() }} orders found. Try changing the filter to see other orders.
+      </p>
+      
+      <div class="empty-actions">
+        <ion-button 
+          *ngIf="selectedStatus === 'all'" 
+          expand="block" 
+          color="primary" 
+          routerLink="/all-products"
+          class="shopping-button">
+          <ion-icon name="storefront-outline" slot="start"></ion-icon>
+          Start Shopping
+        </ion-button>
+        
+        <ion-button 
+          *ngIf="selectedStatus !== 'all'" 
+          expand="block" 
+          fill="outline" 
+          color="medium"
+          (click)="selectedStatus = 'all'; onStatusChange()"
+          class="view-all-button">
+          <ion-icon name="list-outline" slot="start"></ion-icon>
+          View All Orders
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
+

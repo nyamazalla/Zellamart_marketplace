@@ -1,0 +1,113 @@
+.modal-content {
+  text-align: center;
+  padding: 32px 24px;
+  background: #f8f9fa;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+  .modal-icon {
+    font-size: 72px;
+    margin-bottom: 24px;
+    animation: pulse 2s infinite;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  }
+  
+  .modal-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+    line-height: 1.4;
+    padding: 0 16px;
+  }
+  
+  .modal-subtitle {
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: 12px;
+    line-height: 1.5;
+    padding: 0 16px;
+  }
+  
+  .reason-field {
+    margin-top: 32px;
+    --background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e9ecef;
+    padding: 16px;
+    
+    ion-label {
+      font-weight: 600;
+      color: #495057;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    
+    ion-textarea {
+      --padding-start: 12px;
+      --padding-end: 12px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+      border-radius: 8px;
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      font-size: 0.95rem;
+      min-height: 100px;
+    }
+  }
+}
+
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(to right, #007bff, #00c6ff);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    ion-title {
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      font-size: 1.25rem;
+    }
+    
+    ion-button {
+      --color: #fff;
+      --color-activated: rgba(255, 255, 255, 0.7);
+    }
+  }
+}
+
+ion-footer {
+  ion-toolbar {
+    --background: #ffffff;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+    padding: 8px 16px;
+    
+    ion-button {
+      --border-radius: 8px;
+      font-weight: 600;
+      text-transform: none;
+      height: 44px;
+      margin: 0 4px;
+      
+      &[fill="clear"] {
+        --color: #6c757d;
+        --color-activated: #495057;
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+

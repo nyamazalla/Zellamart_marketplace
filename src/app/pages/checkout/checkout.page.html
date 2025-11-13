@@ -1,0 +1,180 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/cartlist"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Checkout</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding" [scrollEvents]="true">
+
+  <!-- Order Items -->
+  <ion-card *ngIf="cartItems.length > 0">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="bag-outline" style="font-size: 1.3rem;"></ion-icon>
+        Order Items
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let item of cartItems">
+          <ion-thumbnail slot="start">
+            <img [src]="item.productImage" [alt]="item.productName || 'Product image'" [title]="item.productName || 'Product image'">
+          </ion-thumbnail>
+          <ion-label>
+            <h3>{{ item.productName }}</h3>
+            <p>Qty: {{ item.quantity }}</p>
+            <p>{{ item.vendorName }}</p>
+          </ion-label>
+          <ion-text slot="end" color="primary">
+                    <strong>LSL {{ (item.price * item.quantity) | number:'1.2-2' }}</strong>
+          </ion-text>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+
+
+  <!-- Delivery Toggle -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="car-outline" style="font-size: 1.3rem;"></ion-icon>
+        Delivery Option
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-label>Do you want delivery?</ion-label>
+        <ion-toggle slot="end" [(ngModel)]="deliveryEnabled" (ionChange)="updateDeliveryFee()"></ion-toggle>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+    <!-- Shipping Address -->
+    <ion-card *ngIf="deliveryEnabled">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="location-outline" style="font-size: 1.3rem;"></ion-icon>
+          Shipping Address
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="12" size-md="6">
+              <ion-item>
+                <ion-label position="floating">First Name *</ion-label>
+                <ion-input [(ngModel)]="shippingAddress.firstName" [required]="deliveryEnabled"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size="12" size-md="6">
+              <ion-item>
+                <ion-label position="floating">Last Name *</ion-label>
+                <ion-input [(ngModel)]="shippingAddress.lastName" [required]="deliveryEnabled"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12">
+              <ion-item>
+                <ion-label position="floating">Street Address *</ion-label>
+                <ion-input [(ngModel)]="shippingAddress.street" [required]="deliveryEnabled"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12" size-md="6">
+              <ion-item>
+                <ion-label position="floating">City *</ion-label>
+                <ion-input [(ngModel)]="shippingAddress.city" [required]="deliveryEnabled"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size="12" size-md="6">
+              <ion-item>
+                <ion-label position="floating">Coordinates (optional)</ion-label>
+                <ion-input [(ngModel)]="shippingAddress.coordinates" placeholder="e.g. -26.2041, 28.0473"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12" size-md="6">
+              <ion-item>
+                <ion-label position="floating">Phone *</ion-label>
+                <ion-input [(ngModel)]="shippingAddress.phone" type="tel" [required]="deliveryEnabled"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+
+  <!-- Payment Method -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="card-outline" style="font-size: 1.3rem;"></ion-icon>
+        Payment Method
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-radio-group [(ngModel)]="paymentMethod">
+        <ion-item>
+          <ion-label>Mobile Money (Econet / Mpesa )</ion-label>
+          <ion-radio slot="end" value="mobile_money"></ion-radio>
+        </ion-item>
+        <ion-item>
+          <ion-label>Cash on Collection</ion-label>
+          <ion-radio slot="end" value="cash"></ion-radio>
+        </ion-item>
+
+      </ion-radio-group>
+
+      <!-- Phone field only for Mobile Money -->
+      <ion-item *ngIf="paymentMethod === 'mobile_money'" class="payment-phone-field">
+        <ion-label position="floating">Your Mobile Number *</ion-label>
+        <ion-input [(ngModel)]="mobileNumber" type="tel" placeholder="e.g. 51234567" required></ion-input>
+      </ion-item>
+  
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Spacer to ensure content can scroll above footer -->
+  <div class="content-spacer"></div>
+
+</ion-content>
+
+<footer>
+    <!-- Order Summary -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="receipt-outline" style="font-size: 1.3rem;"></ion-icon>
+          Order Summary
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span>LSL {{ subtotal | number:'1.2-2' }}</span>
+                </div>
+                <div class="summary-row" *ngIf="deliveryEnabled">
+                  <span>Delivery</span>
+                  <span>LSL {{ deliveryFee | number:'1.2-2' }}</span>
+                </div>
+                <div class="summary-row total">
+                  <strong>Total</strong>
+                  <strong>LSL {{ getTotal() | number:'1.2-2' }}</strong>
+                </div>
+  
+        <ion-button expand="block" color="success" (click)="placeOrder()">
+          <ion-icon name="lock-closed" slot="start"></ion-icon>
+          Confirm Payment / Place Order
+          <ion-icon name="arrow-forward" slot="end"></ion-icon>
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+</footer>

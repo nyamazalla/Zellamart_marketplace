@@ -1,0 +1,635 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+// Swiper styles
+@import "swiper/swiper-bundle.css";
+
+// Payment Confirmation Alert Styles
+.payment-confirmation-alert {
+  --min-width: 90%;
+  --max-width: 500px;
+  
+  .alert-wrapper {
+    border-radius: 16px;
+  }
+  
+  .alert-head {
+    background: linear-gradient(to right, #007bff, #00c6ff);
+    padding: 16px;
+    border-radius: 16px 16px 0 0;
+    
+    .alert-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+  }
+  
+  .alert-message {
+    padding: 20px;
+    white-space: pre-line;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #2d3748;
+    
+    @media (max-width: 480px) {
+      font-size: 0.85rem;
+      padding: 16px;
+    }
+  }
+  
+  .alert-input-group {
+    padding: 16px 20px;
+    
+    .alert-input {
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 1.2rem;
+      text-align: center;
+      letter-spacing: 8px;
+      font-weight: 700;
+      
+      &:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+      }
+    }
+  }
+  
+  .alert-button-group {
+    padding: 16px 20px;
+    
+    .alert-button {
+      border-radius: 12px;
+      font-weight: 600;
+      text-transform: none;
+      
+      &.alert-button-role-cancel {
+        color: #718096;
+      }
+      
+      &.alert-button-confirm {
+        --background: linear-gradient(to right, #28a745, #20c997);
+        --color: #fff;
+      }
+    }
+  }
+}
+
+// Professional Account Status Alert - Global Styles
+.account-status-alert {
+  --width: 92%;
+  --max-width: 520px;
+  --backdrop-opacity: 0.75;
+  
+  .alert-wrapper {
+    border-radius: 16px !important;
+    box-shadow: 
+      0 25px 50px -12px rgba(0, 0, 0, 0.25),
+      0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+    overflow: hidden !important;
+    animation: alertSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    background: #ffffff !important;
+    border: none !important;
+  }
+  
+  .alert-head {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%) !important;
+    padding: 28px 24px 24px !important;
+    border-radius: 16px 16px 0 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.1) !important;
+    
+    &::before {
+      content: '' !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%) !important;
+      pointer-events: none !important;
+      z-index: 0 !important;
+    }
+    
+    &::after {
+      content: '' !important;
+      position: absolute !important;
+      top: -50% !important;
+      left: -50% !important;
+      width: 200% !important;
+      height: 200% !important;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 70%
+      ) !important;
+      animation: shine 8s infinite !important;
+      pointer-events: none !important;
+      z-index: 0 !important;
+    }
+  }
+  
+  .alert-title {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 1.5rem !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    position: relative !important;
+    z-index: 1 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .alert-sub-title {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-weight: 500 !important;
+    font-size: 1rem !important;
+    margin-top: 8px !important;
+    position: relative !important;
+    z-index: 1 !important;
+    line-height: 1.5 !important;
+    opacity: 0.98 !important;
+    letter-spacing: -0.01em !important;
+    padding: 0 !important;
+  }
+  
+  .alert-message {
+    padding: 28px 24px !important;
+    font-size: 0.9375rem !important;
+    line-height: 1.75 !important;
+    color: #1f2937 !important;
+    max-height: 60vh !important;
+    overflow-y: auto !important;
+    white-space: pre-line !important;
+    background: #ffffff !important;
+    font-family: 
+      -apple-system, 
+      BlinkMacSystemFont, 
+      'Segoe UI', 
+      'Roboto', 
+      'Oxygen', 
+      'Ubuntu', 
+      'Cantarell', 
+      'Fira Sans', 
+      'Droid Sans', 
+      'Helvetica Neue', 
+      sans-serif !important;
+    font-feature-settings: 'kern' 1, 'liga' 1 !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    letter-spacing: -0.01em !important;
+    text-align: left !important;
+    margin: 0 !important;
+    
+    &::-webkit-scrollbar {
+      width: 8px !important;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: #f3f4f6 !important;
+      border-radius: 4px !important;
+      margin: 8px 0 !important;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d1d5db 0%, #9ca3af 100%) !important;
+      border-radius: 4px !important;
+      border: 2px solid #f3f4f6 !important;
+      
+      &:hover {
+        background: linear-gradient(180deg, #9ca3af 0%, #6b7280 100%) !important;
+      }
+      
+      &:active {
+        background: linear-gradient(180deg, #6b7280 0%, #4b5563 100%) !important;
+      }
+    }
+  }
+  
+  .alert-button-group {
+    padding: 20px 24px 24px !important;
+    background: linear-gradient(to bottom, #f9fafb 0%, #f3f4f6 100%) !important;
+    border-top: 1px solid #e5e7eb !important;
+    display: flex !important;
+    gap: 12px !important;
+    flex-direction: row !important;
+    
+    .alert-button {
+      flex: 1 !important;
+      border-radius: 10px !important;
+      font-weight: 600 !important;
+      text-transform: none !important;
+      font-size: 0.9375rem !important;
+      letter-spacing: -0.01em !important;
+      --background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      --color: #ffffff !important;
+      --padding-top: 14px !important;
+      --padding-bottom: 14px !important;
+      --padding-start: 20px !important;
+      --padding-end: 20px !important;
+      --box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2), 0 2px 4px -1px rgba(37, 99, 235, 0.1) !important;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      position: relative !important;
+      overflow: hidden !important;
+      border: none !important;
+      margin: 0 !important;
+      min-height: 48px !important;
+      
+      &::before {
+        content: '' !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: -100% !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        ) !important;
+        transition: left 0.5s !important;
+        z-index: 0 !important;
+      }
+      
+      .button-inner {
+        position: relative !important;
+        z-index: 1 !important;
+      }
+      
+      &:hover {
+        --background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+        transform: translateY(-1px) !important;
+        --box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3), 0 4px 6px -2px rgba(37, 99, 235, 0.2) !important;
+        
+        &::before {
+          left: 100% !important;
+        }
+      }
+      
+      &:active {
+        transform: translateY(0) !important;
+        --box-shadow: 0 2px 4px -1px rgba(37, 99, 235, 0.2), 0 1px 2px -1px rgba(37, 99, 235, 0.1) !important;
+      }
+      
+      &:focus {
+        outline: 2px solid rgba(37, 99, 235, 0.5) !important;
+        outline-offset: 2px !important;
+      }
+    }
+  }
+  
+  @media (max-width: 640px) {
+    --width: 94% !important;
+    --max-width: 94% !important;
+    
+    .alert-wrapper {
+      border-radius: 14px !important;
+    }
+    
+    .alert-head {
+      padding: 24px 20px 20px !important;
+      border-radius: 14px 14px 0 0 !important;
+    }
+    
+    .alert-title {
+      font-size: 1.3rem !important;
+      letter-spacing: -0.015em !important;
+    }
+    
+    .alert-sub-title {
+      font-size: 0.9375rem !important;
+      margin-top: 6px !important;
+    }
+    
+    .alert-message {
+      padding: 24px 20px !important;
+      font-size: 0.875rem !important;
+      line-height: 1.7 !important;
+      max-height: 55vh !important;
+    }
+    
+    .alert-button-group {
+      padding: 18px 20px 20px !important;
+      flex-direction: column !important;
+      
+      .alert-button {
+        width: 100% !important;
+        font-size: 0.9375rem !important;
+        --padding-top: 13px !important;
+        --padding-bottom: 13px !important;
+      }
+    }
+  }
+  
+  @media (max-width: 380px) {
+    --width: 96% !important;
+    --max-width: 96% !important;
+    
+    .alert-head {
+      padding: 20px 16px 18px !important;
+    }
+    
+    .alert-title {
+      font-size: 1.2rem !important;
+    }
+    
+    .alert-sub-title {
+      font-size: 0.875rem !important;
+    }
+    
+    .alert-message {
+      padding: 20px 16px !important;
+      font-size: 0.8125rem !important;
+      line-height: 1.65 !important;
+    }
+    
+    .alert-button-group {
+      padding: 16px !important;
+      
+      .alert-button {
+        --padding-top: 12px !important;
+        --padding-bottom: 12px !important;
+        font-size: 0.875rem !important;
+      }
+    }
+  }
+}
+
+@keyframes alertSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+// Role Selection Alert - Global Styles
+.role-selection-alert {
+  --width: 90%;
+  --max-width: 400px;
+  --backdrop-opacity: 0.75;
+  
+  .alert-wrapper {
+    border-radius: 16px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+    overflow: hidden !important;
+    animation: alertSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  
+  .alert-head {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    padding: 24px !important;
+    border-radius: 16px 16px 0 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    
+    .alert-title {
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      font-size: 1.25rem !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+      position: relative !important;
+      z-index: 1 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    .alert-sub-title {
+      color: rgba(255, 255, 255, 0.95) !important;
+      font-weight: 500 !important;
+      font-size: 0.9375rem !important;
+      margin-top: 8px !important;
+      position: relative !important;
+      z-index: 1 !important;
+      padding: 0 !important;
+    }
+    
+    .alert-message {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-size: 0.875rem !important;
+      margin-top: 8px !important;
+      position: relative !important;
+      z-index: 1 !important;
+      padding: 0 !important;
+    }
+  }
+  
+  .alert-button-group {
+    padding: 16px !important;
+    background: #ffffff !important;
+    
+    .alert-button {
+      margin: 8px 0 !important;
+      border-radius: 12px !important;
+      font-weight: 600 !important;
+      text-transform: none !important;
+      font-size: 0.9375rem !important;
+      --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      --color: #ffffff !important;
+      --padding-top: 14px !important;
+      --padding-bottom: 14px !important;
+      --padding-start: 20px !important;
+      --padding-end: 20px !important;
+      box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3) !important;
+      transition: all 0.3s ease !important;
+      min-height: 48px !important;
+      
+      &:hover {
+        --background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4) !important;
+      }
+      
+      &:active {
+        transform: translateY(0) !important;
+      }
+      
+      &[role="cancel"],
+      &.alert-button-cancel {
+        --background: #f1f5f9 !important;
+        --color: #64748b !important;
+        box-shadow: none !important;
+        
+        &:hover {
+          --background: #e2e8f0 !important;
+          transform: translateY(-1px) !important;
+        }
+      }
+    }
+  }
+  
+  @media (max-width: 640px) {
+    --width: 92% !important;
+    --max-width: 92% !important;
+    
+    .alert-head {
+      padding: 20px !important;
+    }
+    
+    .alert-button-group {
+      padding: 12px !important;
+      
+      .alert-button {
+        --padding-top: 12px !important;
+        --padding-bottom: 12px !important;
+        font-size: 0.875rem !important;
+      }
+    }
+  }
+}
+
+// Notification Toast Popup Styles
+.notification-toast-popup {
+  --width: 90%;
+  --max-width: 400px;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  margin-top: 20px;
+  z-index: 10000 !important;
+  
+  .toast-wrapper {
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .toast-container {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    background: var(--ion-color-primary);
+    color: white;
+  }
+
+  .toast-message {
+    color: white;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .notification-toast-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    span {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.4;
+    }
+  }
+
+  .toast-button {
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: none;
+    --background: rgba(255, 255, 255, 0.2);
+    --background-activated: rgba(255, 255, 255, 0.3);
+    --background-hover: rgba(255, 255, 255, 0.25);
+    --border-radius: 6px;
+    margin: 0 4px;
+    padding: 8px 16px;
+    height: 36px;
+  }
+
+  .toast-button-container {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    justify-content: flex-end;
+  }
+}
+
+// Animation for notification toast
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Ensure notification appears on top of everything
+ion-toast.notification-toast-popup {
+  z-index: 10000 !important;
+  position: fixed !important;
+  top: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+// Dark mode support for notification toast
+@media (prefers-color-scheme: dark) {
+  .notification-toast-popup {
+    .toast-container {
+      background: var(--ion-color-primary-shade);
+    }
+  }
+}

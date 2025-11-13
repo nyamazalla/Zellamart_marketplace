@@ -1,0 +1,218 @@
+<ion-header>
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sales Analytics</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="exportReport()">
+        <ion-icon name="download-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Period Selector -->
+  <ion-segment [(ngModel)]="period" (ionChange)="setPeriod(period)" class="period-selector">
+    <ion-segment-button value="today">
+      <ion-label>Today</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="yesterday">
+      <ion-label>Yesterday</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="week">
+      <ion-label>Last 7d</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="month">
+      <ion-label>Month</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="year">
+      <ion-label>Year</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && !hasData" class="empty-state">
+    <ion-icon name="bar-chart-outline" size="large" color="medium"></ion-icon>
+    <h2>No Sales Data</h2>
+    <p>No sales data available for the selected period. Start selling to see your analytics here!</p>
+    <ion-button fill="outline" routerLink="/manage-products">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Add Products
+    </ion-button>
+  </div>
+
+  <!-- Sales Data -->
+  <div *ngIf="!isLoading && hasData">
+    <!-- Overview Cards -->
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-card class="metric-card primary">
+            <ion-card-content>
+              <div class="metric-icon">
+                <ion-icon name="receipt-outline"></ion-icon>
+              </div>
+              <div class="metric-value">{{ totalOrders }}</div>
+              <div class="metric-label">Total Orders</div>
+              <div class="metric-change" [class]="getChangeColorClass(previousPeriodComparison.totalOrdersChangePercent)">
+                <ion-icon [name]="previousPeriodComparison.totalOrdersChangePercent >= 0 ? 'trending-up' : 'trending-down'"></ion-icon>
+                {{ formatPercentage(previousPeriodComparison.totalOrdersChangePercent) }}
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card class="metric-card success">
+            <ion-card-content>
+              <div class="metric-icon">
+                <ion-icon name="cash-outline"></ion-icon>
+              </div>
+              <div class="metric-value">{{ formatCurrency(totalAmount) }}</div>
+              <div class="metric-label">Total Revenue</div>
+              <div class="metric-change" [class]="getChangeColorClass(previousPeriodComparison.totalAmountChangePercent)">
+                <ion-icon [name]="previousPeriodComparison.totalAmountChangePercent >= 0 ? 'trending-up' : 'trending-down'"></ion-icon>
+                {{ formatPercentage(previousPeriodComparison.totalAmountChangePercent) }}
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6">
+          <ion-card class="metric-card warning">
+            <ion-card-content>
+              <div class="metric-icon">
+                <ion-icon name="calculator-outline"></ion-icon>
+              </div>
+              <div class="metric-value">{{ formatCurrency(averageOrderValue) }}</div>
+              <div class="metric-label">Avg Order Value</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card class="metric-card info">
+            <ion-card-content>
+              <div class="metric-icon">
+                <ion-icon name="cube-outline"></ion-icon>
+              </div>
+              <div class="metric-value">{{ analytics.totalItemsSold || 0 }}</div>
+              <div class="metric-label">Items Sold</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  <!-- Sales Chart -->
+  <ion-card class="chart-card">
+    <ion-card-header>
+      <ion-card-title>Sales Trend</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="chart-container">
+        <div class="chart-wrapper">
+          <svg class="chart-svg" viewBox="0 0 400 200" preserveAspectRatio="none">
+            <!-- Grid lines -->
+            <defs>
+              <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#4facfe" stop-opacity="0.8" />
+                <stop offset="100%" stop-color="#4facfe" stop-opacity="0.1" />
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="40" x2="400" y2="40" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+            <line x1="0" y1="80" x2="400" y2="80" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+            <line x1="0" y1="120" x2="400" y2="120" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+            <line x1="0" y1="160" x2="400" y2="160" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+            <!-- Area fill -->
+            <polyline 
+              [attr.points]="getChartAreaPoints()" 
+              fill="url(#chartGradient)" 
+              stroke="none" 
+              opacity="0.6" />
+            <!-- Chart line -->
+            <polyline 
+              [attr.points]="getChartPoints()" 
+              fill="none" 
+              stroke="#ffffff" 
+              stroke-width="4" 
+              stroke-linecap="round" 
+              stroke-linejoin="round" />
+            <!-- Data points -->
+            <g [innerHTML]="getChartDataPoints()"></g>
+          </svg>
+        </div>
+        <div class="chart-info" *ngIf="revenueByDay.length > 0 || salesByDay.length > 0">
+          <div class="chart-legend">
+            <span class="legend-item">
+              <span class="legend-color legend-white"></span>
+              <span *ngIf="revenueByDay.length > 0">Revenue Trend</span>
+              <span *ngIf="revenueByDay.length === 0">Orders: {{ totalOrders }}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Top Products -->
+  <ion-card *ngIf="topProducts.length > 0">
+    <ion-card-header>
+      <ion-card-title>Top Products</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let product of topProducts; let i = index">
+          <ion-label>
+            <h3>{{ i + 1 }}. {{ product.name }}</h3>
+            <p>Quantity: {{ product.count }} | Revenue: {{ formatCurrency(product.revenue) }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Sales by Category -->
+  <ion-card *ngIf="salesByCategory.length > 0">
+    <ion-card-header>
+      <ion-card-title>Sales by Category</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let category of salesByCategory">
+          <ion-label>
+            <h3>{{ category.category }}</h3>
+            <p>{{ formatCurrency(category.sales) }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+    <!-- Recent Orders -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Recent Orders</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let order of sales.slice(0, 10)" class="order-item">
+            <ion-label>
+              <h2>Order #{{ order.orderNumber || order.id }}</h2>
+              <p>{{ order.createdAt?.toDate?.() || order.createdAt | date:'short' }}</p>
+              <p>{{ order.items?.length || 0 }} items</p>
+            </ion-label>
+            <ion-badge [color]="getStatusColor(order.status)">{{ formatCurrency(order.total) }}</ion-badge>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <ion-loading [isOpen]="isLoading" message="Loading analytics..."></ion-loading>
+</ion-content>
+
+

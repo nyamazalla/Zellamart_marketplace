@@ -1,0 +1,167 @@
+<ion-header>
+  <ion-toolbar [color]="reportTypeColor">
+    <ion-title>Report Product</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="modal-content-wrapper">
+  <div class="modal-content">
+    <!-- Icon Header -->
+    <div class="icon-header">
+      <ion-icon 
+        [name]="reportTypeIcon" 
+        [color]="reportTypeColor"
+        class="report-icon">
+      </ion-icon>
+      <h2 class="modal-title">
+        {{ data.productName ? `Report "${data.productName}"` : 'Report Product' }}
+      </h2>
+      <p class="modal-subtitle">
+        Help us maintain a safe marketplace by reporting inappropriate content or behavior
+      </p>
+    </div>
+
+    <!-- Report Type Selection -->
+    <div class="form-section">
+      <ion-label class="section-label">
+        <ion-icon name="list-outline"></ion-icon>
+        Report Type
+      </ion-label>
+      <!-- Show segment if admin, otherwise show simple display -->
+      <ion-segment *ngIf="canCreateWarning" [formControl]="typeControl" class="type-segment">
+        <ion-segment-button value="report">
+          <ion-icon name="flag-outline"></ion-icon>
+          <ion-label>Report</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="warning">
+          <ion-icon name="warning-outline"></ion-icon>
+          <ion-label>Warning</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+      <!-- Show read-only display for non-admin users -->
+      <div *ngIf="!canCreateWarning" class="report-type-display">
+        <ion-chip color="danger">
+          <ion-icon name="flag-outline"></ion-icon>
+          <ion-label>Report</ion-label>
+        </ion-chip>
+        <p class="type-display-note">Only administrators can issue warnings.</p>
+      </div>
+      <p class="section-hint" *ngIf="canCreateWarning">
+        <strong>Report:</strong> For serious violations requiring immediate action<br>
+        <strong>Warning:</strong> For issues that need attention but aren't critical
+      </p>
+      <p class="section-hint" *ngIf="!canCreateWarning">
+        <strong>Report:</strong> For serious violations requiring immediate action
+      </p>
+    </div>
+
+    <!-- Reason Selection -->
+    <div class="form-section">
+      <ion-label class="section-label">
+        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+        Reason
+      </ion-label>
+
+      <!-- Reason Type Toggle -->
+      <ion-segment [(ngModel)]="selectedReasonType" class="reason-type-segment">
+        <ion-segment-button value="suggested">
+          <ion-icon name="list-outline"></ion-icon>
+          <ion-label>Suggested</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="custom">
+          <ion-icon name="create-outline"></ion-icon>
+          <ion-label>Custom</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <!-- Suggested Reasons -->
+      <div *ngIf="selectedReasonType === 'suggested'" class="suggested-reasons">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="12" size-md="6" *ngFor="let reason of currentSuggestedReasons">
+              <ion-button 
+                expand="block" 
+                fill="outline"
+                [color]="reportForm.get('reason')?.value === reason.value ? reason.color : 'medium'"
+                [class.selected]="reportForm.get('reason')?.value === reason.value"
+                (click)="selectSuggestedReason(reason.value)"
+                class="reason-button">
+                <ion-icon [name]="reason.icon" slot="start"></ion-icon>
+                <ion-label>{{ reason.value }}</ion-label>
+                <ion-icon 
+                  *ngIf="reportForm.get('reason')?.value === reason.value" 
+                  name="checkmark-circle" 
+                  slot="end"
+                  [color]="reason.color">
+                </ion-icon>
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <!-- Custom Reason Input -->
+      <div *ngIf="selectedReasonType === 'custom'" class="custom-reason">
+        <ion-item class="custom-reason-item">
+          <ion-label position="stacked">
+            Describe the issue in detail
+          </ion-label>
+          <ion-textarea 
+            [formControl]="reasonControl"
+            placeholder="Please provide specific details about why you are reporting this product..."
+            rows="6"
+            [counter]="true"
+            maxlength="500">
+          </ion-textarea>
+        </ion-item>
+        <p class="section-hint">
+          Be as specific as possible. This helps us investigate and take appropriate action.
+        </p>
+      </div>
+
+      <!-- Selected Reason Display (when suggested is selected) -->
+      <div *ngIf="selectedReasonType === 'suggested' && reportForm.get('reason')?.value" class="selected-reason-display">
+        <ion-chip [color]="reportTypeColor">
+          <ion-icon [name]="reportTypeIcon"></ion-icon>
+          <ion-label>Selected: {{ reportForm.get('reason')?.value }}</ion-label>
+        </ion-chip>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <ion-card class="info-card">
+      <ion-card-content>
+        <ion-icon name="information-circle-outline" color="primary"></ion-icon>
+        <p>
+          <strong>Privacy Note:</strong> Your report is confidential. The seller will not be notified about who reported them.
+          Our team will review your report and take appropriate action.
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="cancel()" color="medium">
+        Cancel
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button 
+        [color]="reportTypeColor"
+        [disabled]="!isFormValid"
+        (click)="submitReport()"
+        class="submit-button">
+        <ion-icon name="send-outline" slot="start"></ion-icon>
+        Submit Report
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

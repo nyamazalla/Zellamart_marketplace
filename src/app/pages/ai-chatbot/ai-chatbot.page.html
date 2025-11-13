@@ -1,0 +1,93 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="sparkles" color="warning" style="margin-right: 8px;"></ion-icon>
+      AI Assistant
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="clearChat()">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="chat-content">
+  
+  <!-- Messages List -->
+  <div #messageContainer class="messages-container">
+    <div *ngFor="let message of messages" class="message-wrapper">
+      
+      <!-- AI Message -->
+      <div *ngIf="message.role === 'assistant'" class="message ai-message">
+        <div class="message-avatar">
+          <ion-icon name="sparkles" color="warning"></ion-icon>
+        </div>
+        <div class="message-bubble ai-bubble">
+          <div *ngIf="message.isLoading" class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div *ngIf="!message.isLoading" class="message-content" [innerHTML]="formatMessage(message.content)"></div>
+          <div class="message-time">{{ formatMessageTime(message.timestamp) }}</div>
+        </div>
+      </div>
+
+      <!-- User Message -->
+      <div *ngIf="message.role === 'user'" class="message user-message">
+        <div class="message-bubble user-bubble">
+          <div class="message-content">{{ message.content }}</div>
+          <div class="message-time">{{ formatMessageTime(message.timestamp) }}</div>
+        </div>
+        <div class="message-avatar">
+          <ion-icon name="person-circle" color="primary"></ion-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
+
+<!-- Message Input -->
+<ion-footer class="message-input-container">
+  <ion-toolbar class="input-toolbar">
+    <div class="input-wrapper">
+      <ion-textarea
+        [(ngModel)]="newMessage"
+        (keypress)="onKeyPress($event)"
+        placeholder="Ask me anything about ZellaMart..."
+        class="message-input"
+        rows="1"
+        autoGrow="true"
+        maxlength="500">
+      </ion-textarea>
+      
+      <ion-button 
+        fill="solid" 
+        color="primary" 
+        class="send-button"
+        (click)="sendMessage()"
+        [disabled]="!newMessage.trim()">
+        <ion-icon name="send"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <ion-chip (click)="sendSuggestion('Show me electronics')">
+        <ion-label>Electronics</ion-label>
+      </ion-chip>
+      <ion-chip (click)="sendSuggestion('Find fashion items')">
+        <ion-label>Fashion</ion-label>
+      </ion-chip>
+      <ion-chip (click)="sendSuggestion('How do I add to cart?')">
+        <ion-label>Cart Help</ion-label>
+      </ion-chip>
+    </div>
+  </ion-toolbar>
+</ion-footer>
+

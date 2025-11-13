@@ -1,0 +1,738 @@
+================================================================================
+ZELLAMART MARKETPLACE - ACADEMIC DOCUMENTATION CHECKLIST
+Screenshots, Diagrams, and Code Snippets for Academic Report
+================================================================================
+
+This checklist outlines what screenshots, diagrams, and documentation you should 
+capture for your academic report on ZellaMart Marketplace.
+
+================================================================================
+1. USER INTERFACE SCREENSHOTS
+================================================================================
+
+1.1 Authentication Pages
+------------------------
+✓ Login Page
+  - Screenshot of login interface
+  - Show email/password fields
+  - Show "Login" button
+  
+✓ Registration Page
+  - Screenshot of registration form
+  - Show all required fields
+  - Show validation messages
+
+✓ Profile Page
+  - Screenshot of user profile
+  - Show user information display
+  - Show edit functionality
+
+1.2 Product Pages
+-----------------
+✓ Product Listing Page
+  - Screenshot of product catalog
+  - Show product cards with images
+  - Show product information (name, price, rating)
+  - Show search and filter options
+
+✓ Product Details Page
+  - Screenshot of product detail view
+  - Show product images, description, price
+  - Show vendor information
+  - Show reviews and ratings
+  - Show "Add to Cart" button
+
+✓ Product Search Results
+  - Screenshot of search results
+  - Show search query and results
+  - Show filtering options
+  - Show sorting options
+
+✓ Product Filtering
+  - Screenshot of filtered products
+  - Show applied filters
+  - Show filtered results
+
+1.3 Shopping Cart and Checkout
+-------------------------------
+✓ Shopping Cart Page
+  - Screenshot of cart with items
+  - Show cart items, quantities, prices
+  - Show subtotal and total
+  - Show "Checkout" button
+
+✓ Checkout Page
+  - Screenshot of checkout form
+  - Show shipping address form
+  - Show payment method selection
+  - Show order summary
+  - Show "Place Order" button
+
+✓ Order Confirmation Page
+  - Screenshot of order confirmation
+  - Show order number
+  - Show order details
+  - Show order status
+
+1.4 Order Management
+--------------------
+✓ My Orders Page (Buyer)
+  - Screenshot of orders list
+  - Show order status, date, total
+  - Show order details
+  - Show order tracking
+
+✓ Orders Page (Vendor)
+  - Screenshot of vendor orders
+  - Show order list with status
+  - Show order details
+  - Show status update options
+
+✓ Order Details Page
+  - Screenshot of order details
+  - Show order items
+  - Show customer information
+  - Show shipping address
+  - Show payment information
+  - Show order status
+  - Show tracking number
+
+1.5 Messaging System
+--------------------
+✓ Messages List Page
+  - Screenshot of conversations list
+  - Show conversation previews
+  - Show unread message indicators
+
+✓ Conversation Page
+  - Screenshot of chat interface
+  - Show message history
+  - Show message input field
+  - Show send button
+
+✓ Community Chat
+  - Screenshot of community chat
+  - Show public messages
+  - Show message input
+
+1.6 Notifications
+-----------------
+✓ Notifications Page
+  - Screenshot of notifications list
+  - Show notification items
+  - Show unread indicators
+  - Show filter options
+
+✓ Notification Popup
+  - Screenshot of notification popup
+  - Show notification message
+  - Show "View Order" button
+  - Show "Dismiss" button
+
+1.7 Admin Panel
+---------------
+✓ Admin Dashboard
+  - Screenshot of admin dashboard
+  - Show statistics (users, products, orders)
+  - Show charts and graphs
+  - Show navigation menu
+
+✓ User Management
+  - Screenshot of user list
+  - Show user details
+  - Show action buttons (block, delete)
+
+✓ Product Management
+  - Screenshot of product list
+  - Show product details
+  - Show action buttons (approve, reject, delete)
+
+✓ Order Management
+  - Screenshot of orders list
+  - Show order details
+  - Show status update options
+
+✓ Analytics and Reports
+  - Screenshot of analytics dashboard
+  - Show charts and graphs
+  - Show reports
+
+1.8 AI Chatbot
+--------------
+✓ AI Chatbot Interface
+  - Screenshot of chatbot interface
+  - Show chat messages
+  - Show input field
+  - Show send button
+
+✓ Chatbot Responses
+  - Screenshot of chatbot responses
+  - Show product recommendations
+  - Show help messages
+
+================================================================================
+2. CODE SNIPPETS AND ARCHITECTURE
+================================================================================
+
+2.1 Key Code Snippets
+---------------------
+✓ Product Service
+  - Code snippet of ProductService class
+  - Show getProducts() method
+  - Show filterProducts() method
+  - Show searchProducts() method
+
+✓ Order Service
+  - Code snippet of OrderService class
+  - Show createOrderFromCart() method
+  - Show updateOrderStatus() method
+  - Show updatePaymentStatus() method
+
+✓ Cart Service
+  - Code snippet of CartService class
+  - Show addToCart() method
+  - Show removeFromCart() method
+  - Show getCartItems() method
+
+✓ Notification Service
+  - Code snippet of NotificationService class
+  - Show subscribeToNotifications() method
+  - Show markAsRead() method
+  - Show loadNotifications() method
+
+✓ AI Chatbot Service
+  - Code snippet of AIChatbotService class
+  - Show getAIResponse() method
+  - Show getProductRecommendation() method
+
+✓ Supabase Service
+  - Code snippet of SupabaseService class
+  - Show database connection
+  - Show key methods (getProducts, getOrders, etc.)
+
+2.2 Model Definitions
+---------------------
+✓ User Model
+  - Code snippet of User interface
+  - Show key attributes
+  - Show relationships
+
+✓ Product Model
+  - Code snippet of Product interface
+  - Show key attributes
+  - Show relationships
+
+✓ Order Model
+  - Code snippet of Order interface
+  - Show key attributes
+  - Show relationships
+
+✓ Notification Model
+  - Code snippet of Notification interface
+  - Show key attributes
+  - Show relationships
+
+2.3 Database Schema
+-------------------
+✓ Database Schema Diagram
+  - Screenshot or diagram of database schema
+  - Show all tables (users, products, orders, notifications, messages)
+  - Show relationships between tables
+  - Show primary keys and foreign keys
+
+✓ Database Tables
+  - Screenshot of database tables
+  - Show table structure
+  - Show sample data
+  - Show relationships
+
+✓ SQL Queries
+  - Code snippet of key SQL queries
+  - Show SELECT queries
+  - Show INSERT queries
+  - Show UPDATE queries
+  - Show DELETE queries
+
+✓ Database Triggers
+  - Code snippet of database triggers
+  - Show notify_order_status_change() function
+  - Show trigger definition
+
+2.4 API Endpoints
+-----------------
+✓ API Documentation
+  - Screenshot of API endpoints
+  - Show REST API endpoints
+  - Show request/response examples
+  - Show authentication methods
+
+✓ Supabase Realtime
+  - Code snippet of realtime subscriptions
+  - Show notification subscription
+  - Show message subscription
+
+================================================================================
+3. DIAGRAMS AND ARCHITECTURE
+================================================================================
+
+3.1 System Architecture
+-----------------------
+✓ System Architecture Diagram
+  - Diagram showing system components
+  - Show frontend (Angular/Ionic)
+  - Show backend (Supabase)
+  - Show database (PostgreSQL)
+  - Show real-time subscriptions
+  - Show data flow
+
+✓ Component Architecture
+  - Diagram showing Angular components
+  - Show component hierarchy
+  - Show component relationships
+  - Show service dependencies
+
+✓ Service Architecture
+  - Diagram showing services
+  - Show service relationships
+  - Show service dependencies
+  - Show data flow
+
+3.2 Database Diagrams
+---------------------
+✓ Entity Relationship Diagram (ERD)
+  - Diagram showing database entities
+  - Show entity relationships
+  - Show primary keys and foreign keys
+  - Show cardinality
+
+✓ Database Schema Diagram
+  - Diagram showing database schema
+  - Show all tables
+  - Show relationships
+  - Show indexes
+
+3.3 Process Flow Diagrams
+-------------------------
+✓ User Registration Flow
+  - Flowchart showing registration process
+  - Show steps from registration to login
+  - Show validation steps
+
+✓ Product Shopping Flow
+  - Flowchart showing shopping process
+  - Show steps from browsing to checkout
+  - Show cart management
+  - Show payment processing
+
+✓ Order Processing Flow
+  - Flowchart showing order processing
+  - Show steps from order creation to delivery
+  - Show status updates
+  - Show notification triggers
+
+✓ Notification Flow
+  - Flowchart showing notification process
+  - Show steps from order status update to notification
+  - Show real-time delivery
+  - Show user interaction
+
+3.4 UML Diagrams
+----------------
+✓ Use Case Diagram
+  - Diagram showing use cases
+  - Show actors (Customer, Vendor, Admin)
+  - Show use cases
+  - Show relationships
+
+✓ Class Diagram
+  - Diagram showing class structure
+  - Show models (User, Product, Order)
+  - Show services (ProductService, OrderService)
+  - Show relationships
+
+✓ Sequence Diagram
+  - Diagram showing sequence of operations
+  - Show order creation sequence
+  - Show notification sequence
+  - Show message sequence
+
+================================================================================
+4. ALGORITHM DOCUMENTATION
+================================================================================
+
+4.1 Product Filtering Algorithm
+--------------------------------
+✓ Algorithm Flowchart
+  - Flowchart showing filtering algorithm
+  - Show filtering steps
+  - Show decision points
+  - Show sorting steps
+
+✓ Algorithm Pseudocode
+  - Pseudocode of filtering algorithm
+  - Show step-by-step process
+  - Show conditions and logic
+
+✓ Algorithm Performance
+  - Screenshot of performance metrics
+  - Show response time
+  - Show search accuracy
+  - Show user satisfaction
+
+4.2 Product Ranking Algorithm
+------------------------------
+✓ Ranking Algorithm
+  - Code snippet of ranking algorithm
+  - Show sorting logic
+  - Show ranking criteria
+
+✓ Ranking Performance
+  - Screenshot of ranking results
+  - Show ranked products
+  - Show ranking metrics
+
+4.3 AI Chatbot Algorithm
+------------------------
+✓ Chatbot Algorithm
+  - Flowchart showing chatbot logic
+  - Show keyword matching
+  - Show response generation
+
+✓ Chatbot Pseudocode
+  - Pseudocode of chatbot algorithm
+  - Show pattern matching
+  - Show response selection
+
+================================================================================
+5. TESTING AND EVALUATION
+================================================================================
+
+5.1 Test Results
+----------------
+✓ Unit Test Results
+  - Screenshot of unit test results
+  - Show test coverage
+  - Show test pass/fail rates
+
+✓ Integration Test Results
+  - Screenshot of integration tests
+  - Show test scenarios
+  - Show test results
+
+✓ System Test Results
+  - Screenshot of system tests
+  - Show test cases
+  - Show test results
+
+5.2 Performance Metrics
+-----------------------
+✓ Response Time Metrics
+  - Screenshot of response time measurements
+  - Show average response time
+  - Show response time distribution
+
+✓ Search Performance
+  - Screenshot of search performance
+  - Show search accuracy
+  - Show search speed
+
+✓ System Performance
+  - Screenshot of system performance
+  - Show CPU usage
+  - Show memory usage
+  - Show database performance
+
+5.3 User Testing
+----------------
+✓ User Testing Results
+  - Screenshot of user testing results
+  - Show user feedback
+  - Show usability metrics
+
+✓ User Satisfaction
+  - Screenshot of user satisfaction metrics
+  - Show user ratings
+  - Show user comments
+
+================================================================================
+6. DEPLOYMENT AND CONFIGURATION
+================================================================================
+
+6.1 Deployment Configuration
+----------------------------
+✓ Environment Configuration
+  - Screenshot of environment variables
+  - Show API keys (masked)
+  - Show configuration settings
+
+✓ Build Configuration
+  - Screenshot of build configuration
+  - Show build scripts
+  - Show build output
+
+✓ Deployment Process
+  - Screenshot of deployment process
+  - Show deployment steps
+  - Show deployment logs
+
+6.2 System Configuration
+------------------------
+✓ Supabase Configuration
+  - Screenshot of Supabase configuration
+  - Show database settings
+  - Show authentication settings
+  - Show storage settings
+
+✓ Real-time Configuration
+  - Screenshot of real-time configuration
+  - Show subscription settings
+  - Show channel configuration
+
+================================================================================
+7. DOCUMENTATION STRUCTURE
+================================================================================
+
+7.1 Report Sections
+-------------------
+✓ Title Page
+✓ Abstract
+✓ Table of Contents
+✓ Introduction
+✓ Literature Review
+✓ System Design
+✓ Implementation
+✓ Testing and Evaluation
+✓ Results and Discussion
+✓ Conclusion
+✓ References
+✓ Appendices
+
+7.2 Appendix Sections
+---------------------
+✓ Appendix A: Screenshots
+  - All UI screenshots
+  - Organized by feature
+
+✓ Appendix B: Code Snippets
+  - Key code snippets
+  - Organized by component
+
+✓ Appendix C: Diagrams
+  - All diagrams
+  - Architecture diagrams
+  - Flowcharts
+  - UML diagrams
+
+✓ Appendix D: Database Schema
+  - Database schema diagram
+  - Table structures
+  - SQL queries
+
+✓ Appendix E: Test Results
+  - Test results
+  - Performance metrics
+  - User testing results
+
+================================================================================
+8. SCREENSHOT CAPTURE GUIDELINES
+================================================================================
+
+8.1 Screenshot Quality
+----------------------
+✓ High Resolution
+  - Use high-resolution screenshots (1920x1080 or higher)
+  - Ensure text is readable
+  - Ensure images are clear
+
+✓ Consistent Format
+  - Use consistent screenshot format (PNG or JPG)
+  - Use consistent naming convention
+  - Use consistent sizing
+
+✓ Clean Screenshots
+  - Remove sensitive information (emails, passwords, API keys)
+  - Remove personal data
+  - Remove unnecessary UI elements
+
+8.2 Screenshot Organization
+---------------------------
+✓ Organized by Feature
+  - Group screenshots by feature
+  - Use descriptive file names
+  - Use folders for organization
+
+✓ Labeled Screenshots
+  - Add labels to screenshots
+  - Add captions
+  - Add figure numbers
+
+✓ Referenced in Report
+  - Reference screenshots in report text
+  - Add figure captions
+  - Add figure numbers
+
+================================================================================
+9. CODE SNIPPET GUIDELINES
+================================================================================
+
+9.1 Code Snippet Format
+-----------------------
+✓ Syntax Highlighting
+  - Use syntax highlighting
+  - Use appropriate language tags
+  - Use consistent formatting
+
+✓ Clean Code
+  - Remove unnecessary code
+  - Remove comments (unless relevant)
+  - Remove debug code
+
+✓ Annotated Code
+  - Add comments to explain code
+  - Add line numbers
+  - Add explanations
+
+9.2 Code Snippet Organization
+------------------------------
+✓ Organized by Component
+  - Group code snippets by component
+  - Use descriptive file names
+  - Use folders for organization
+
+✓ Referenced in Report
+  - Reference code snippets in report text
+  - Add code captions
+  - Add code numbers
+
+================================================================================
+10. DIAGRAM GUIDELINES
+================================================================================
+
+10.1 Diagram Quality
+--------------------
+✓ Professional Appearance
+  - Use professional diagramming tools
+  - Use consistent styling
+  - Use clear labels
+
+✓ Clear Labels
+  - Add clear labels to all elements
+  - Add legends
+  - Add explanations
+
+✓ Consistent Format
+  - Use consistent diagram format
+  - Use consistent colors
+  - Use consistent sizing
+
+10.2 Diagram Organization
+--------------------------
+✓ Organized by Type
+  - Group diagrams by type
+  - Use descriptive file names
+  - Use folders for organization
+
+✓ Referenced in Report
+  - Reference diagrams in report text
+  - Add figure captions
+  - Add figure numbers
+
+================================================================================
+11. PRIORITY CHECKLIST
+================================================================================
+
+HIGH PRIORITY (Must Have):
+---------------------------
+✓ Login/Registration screenshots
+✓ Product listing and details screenshots
+✓ Shopping cart and checkout screenshots
+✓ Order management screenshots
+✓ Notification popup screenshot
+✓ Database schema diagram
+✓ System architecture diagram
+✓ Key code snippets (ProductService, OrderService, NotificationService)
+✓ Algorithm flowcharts
+✓ Test results screenshots
+
+MEDIUM PRIORITY (Should Have):
+-------------------------------
+✓ Messaging system screenshots
+✓ Admin panel screenshots
+✓ AI chatbot screenshots
+✓ Component architecture diagram
+✓ Service architecture diagram
+✓ UML diagrams (use case, class, sequence)
+✓ Performance metrics screenshots
+✓ User testing results
+
+LOW PRIORITY (Nice to Have):
+-----------------------------
+✓ Deployment configuration screenshots
+✓ System configuration screenshots
+✓ Additional code snippets
+✓ Additional diagrams
+✓ Additional test results
+
+================================================================================
+12. SCREENSHOT CAPTURE TOOLS
+================================================================================
+
+Recommended Tools:
+------------------
+✓ Windows Snipping Tool (Built-in)
+✓ ShareX (Free, Windows)
+✓ Greenshot (Free, Windows)
+✓ Lightshot (Free, Cross-platform)
+✓ Snagit (Paid, Professional)
+✓ Screenshot tools in browsers
+
+Tips:
+-----
+✓ Use full-screen mode for clean screenshots
+✓ Use browser developer tools to remove unnecessary elements
+✓ Use annotation tools to highlight important areas
+✓ Use consistent browser and screen resolution
+✓ Use incognito mode to avoid personal data
+
+================================================================================
+13. DOCUMENTATION TOOLS
+================================================================================
+
+Recommended Tools:
+------------------
+✓ Microsoft Word (Report writing)
+✓ LaTeX (Academic writing)
+✓ Draw.io (Diagrams)
+✓ Lucidchart (Diagrams)
+✓ PlantUML (UML diagrams)
+✓ Mermaid (Diagrams)
+✓ Visual Studio Code (Code snippets)
+✓ GitHub (Code repository)
+
+================================================================================
+14. FINAL CHECKLIST
+================================================================================
+
+Before Submitting Report:
+--------------------------
+✓ All screenshots are high quality and clear
+✓ All code snippets are properly formatted
+✓ All diagrams are professional and clear
+✓ All figures are referenced in report text
+✓ All figures have captions and numbers
+✓ All sensitive information is removed
+✓ All personal data is removed
+✓ All API keys are masked
+✓ All screenshots are organized and labeled
+✓ All code snippets are organized and labeled
+✓ All diagrams are organized and labeled
+✓ All test results are included
+✓ All performance metrics are included
+✓ All user testing results are included
+
+================================================================================
+END OF CHECKLIST
+================================================================================
+
+
+

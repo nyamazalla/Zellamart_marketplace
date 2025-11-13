@@ -1,0 +1,107 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin/admin-dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Reports & Analytics</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Period Selector -->
+  <div class="period-selector">
+    <ion-segment
+      [(ngModel)]="selectedPeriod"
+      (ionChange)="onPeriodChange($event)">
+      <ion-segment-button value="day">
+        <ion-label>Today</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="week">
+        <ion-label>Week</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="month">
+        <ion-label>Month</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="year">
+        <ion-label>Year</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading analytics...</p>
+  </div>
+
+  <!-- Analytics Cards -->
+  <div *ngIf="!isLoading && analytics" class="analytics-section">
+    <ion-card class="metric-card">
+      <ion-card-header>
+        <ion-card-title>Orders</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="metric-value">{{ analytics.orders.length }}</div>
+        <div class="metric-details">
+          <p>Total orders in selected period</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="metric-card">
+      <ion-card-header>
+        <ion-card-title>Revenue</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="metric-value">
+          {{ formatCurrency(totalRevenue) }}
+        </div>
+        <div class="metric-details">
+          <p>Total revenue from paid orders</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="metric-card">
+      <ion-card-header>
+        <ion-card-title>New Users</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="metric-value">{{ analytics.users.length }}</div>
+        <div class="metric-details">
+          <p>Users registered in period</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="metric-card">
+      <ion-card-header>
+        <ion-card-title>New Products</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="metric-value">{{ analytics.products.length }}</div>
+        <div class="metric-details">
+          <p>Products added in period</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Coming Soon -->
+  <ion-card class="coming-soon-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="analytics-outline"></ion-icon>
+        Advanced Analytics
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Charts, graphs, and detailed reports coming soon!</p>
+      <ion-button fill="outline" disabled>
+        Export CSV
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+

@@ -1,0 +1,238 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin/admin-dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="header-content">
+        <ion-icon name="chatbubbles-outline" class="header-icon"></ion-icon>
+        <span>Feedback & Reviews</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refresh()" fill="clear">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="feedback-content">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Statistics Cards -->
+  <div class="stats-container" *ngIf="!isLoading && reviews.length > 0">
+    <div class="stat-card">
+      <div class="stat-icon total">
+        <ion-icon name="document-text-outline"></ion-icon>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value">{{ reviews.length }}</div>
+        <div class="stat-label">Total Reviews</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon positive">
+        <ion-icon name="thumbs-up-outline"></ion-icon>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value">{{ getPositiveReviewsCount() }}</div>
+        <div class="stat-label">Positive (4-5★)</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon negative">
+        <ion-icon name="thumbs-down-outline"></ion-icon>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value">{{ getNegativeReviewsCount() }}</div>
+        <div class="stat-label">Negative (1-2★)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search and Filters Section -->
+  <div class="search-filter-section">
+    <div class="search-container">
+      <ion-searchbar
+        [(ngModel)]="searchTerm"
+        (ionInput)="onSearchChange($event)"
+        placeholder="Search by user, product, or comment..."
+        show-clear-button="focus"
+        debounce="300"
+        class="custom-searchbar">
+      </ion-searchbar>
+    </div>
+
+    <div class="filters-container">
+      <div class="filter-group">
+        <label class="filter-label">Filter by Rating</label>
+        <ion-segment
+          [(ngModel)]="filterRating"
+          (ionChange)="onFilterChange()"
+          class="rating-segment">
+          <ion-segment-button value="all" class="segment-btn">
+            <ion-label>All</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="5" class="segment-btn">
+            <ion-label>
+              <ion-icon name="star"></ion-icon>
+              <span>5</span>
+            </ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="4" class="segment-btn">
+            <ion-label>
+              <ion-icon name="star"></ion-icon>
+              <span>4</span>
+            </ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="3" class="segment-btn">
+            <ion-label>
+              <ion-icon name="star"></ion-icon>
+              <span>3</span>
+            </ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="2" class="segment-btn">
+            <ion-label>
+              <ion-icon name="star"></ion-icon>
+              <span>2</span>
+            </ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="1" class="segment-btn">
+            <ion-label>
+              <ion-icon name="star"></ion-icon>
+              <span>1</span>
+            </ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Sort By</label>
+        <ion-select
+          [(ngModel)]="sortBy"
+          (ionChange)="onFilterChange()"
+          placeholder="Sort by"
+          interface="popover"
+          class="sort-select">
+          <ion-select-option value="newest">
+            <ion-icon name="time-outline"></ion-icon>
+            Newest First
+          </ion-select-option>
+          <ion-select-option value="oldest">
+            <ion-icon name="time-outline"></ion-icon>
+            Oldest First
+          </ion-select-option>
+          <ion-select-option value="rating-high">
+            <ion-icon name="trending-up-outline"></ion-icon>
+            Highest Rating
+          </ion-select-option>
+          <ion-select-option value="rating-low">
+            <ion-icon name="trending-down-outline"></ion-icon>
+            Lowest Rating
+          </ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+
+    <!-- Results Count -->
+    <div class="results-count" *ngIf="!isLoading">
+      <ion-icon name="list-outline"></ion-icon>
+      <span>{{ filteredReviews.length }} review{{ filteredReviews.length !== 1 ? 's' : '' }} found</span>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-content">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p class="loading-text">Loading reviews...</p>
+    </div>
+  </div>
+
+  <!-- Reviews List -->
+  <div class="reviews-container" *ngIf="!isLoading && filteredReviews.length > 0">
+    <div class="review-card" *ngFor="let review of filteredReviews">
+      <div class="review-header">
+        <div class="user-info">
+          <ion-avatar class="user-avatar" *ngIf="review.user?.profileimageurl">
+            <img 
+              [src]="review.user.profileimageurl" 
+              [alt]="(review.userName || 'User') + ' profile picture'" 
+              [title]="review.userName || 'User'"
+              loading="lazy">
+          </ion-avatar>
+          <div class="avatar-placeholder" *ngIf="!review.user?.profileimageurl">
+            <ion-icon name="person-outline"></ion-icon>
+          </div>
+          <div class="user-details">
+            <h3 class="user-name">{{ review.userName || 'Anonymous User' }}</h3>
+            <p class="review-date">
+              <ion-icon name="time-outline"></ion-icon>
+              {{ formatDate(review.created_at) }}
+            </p>
+          </div>
+        </div>
+        <div class="rating-badge" [ngClass]="'rating-' + getRatingColor(review.rating)">
+          <div class="rating-value">{{ review.rating }}</div>
+          <div class="rating-stars">
+            <ion-icon 
+              *ngFor="let star of getRatingStars(review.rating)" 
+              [name]="star" 
+              class="star-icon">
+            </ion-icon>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-body">
+        <div class="product-info">
+          <ion-icon name="cube-outline" class="product-icon"></ion-icon>
+          <span class="product-name">{{ review.productName || 'Unknown Product' }}</span>
+        </div>
+        <div class="review-comment">
+          <p>{{ review.comment || 'No comment provided' }}</p>
+        </div>
+      </div>
+
+      <div class="review-actions">
+        <ion-button 
+          fill="clear" 
+          color="danger" 
+          size="small"
+          (click)="deleteReview(review)"
+          class="action-button">
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Delete Review
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredReviews.length === 0" class="empty-state">
+    <div class="empty-icon">
+      <ion-icon name="chatbubbles-outline"></ion-icon>
+    </div>
+    <h3 class="empty-title">No Reviews Found</h3>
+    <p class="empty-message" *ngIf="searchTerm || filterRating !== 'all'">
+      Try adjusting your search criteria or filters
+    </p>
+    <p class="empty-message" *ngIf="!searchTerm && filterRating === 'all'">
+      There are no reviews in the system yet
+    </p>
+    <ion-button 
+      *ngIf="searchTerm || filterRating !== 'all'"
+      fill="outline" 
+      color="primary"
+      (click)="clearFilters()"
+      class="clear-filters-btn">
+      <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+      Clear Filters
+    </ion-button>
+  </div>
+
+</ion-content>
+

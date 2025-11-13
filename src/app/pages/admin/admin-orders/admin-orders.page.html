@@ -1,0 +1,121 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin/admin-dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Manage Orders</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Search and Filter -->
+  <div class="search-filter-section">
+    <div class="header-stats">
+      <h2>Orders</h2>
+      <span class="total-count">{{ filteredOrders.length }} {{ filteredOrders.length === 1 ? 'order' : 'orders' }}</span>
+    </div>
+
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchChange($event)"
+      placeholder="Search by order number, customer or vendor..."
+      show-clear-button="focus"
+      debounce="300">
+    </ion-searchbar>
+
+    <ion-segment
+      [(ngModel)]="filterStatus"
+      (ionChange)="onFilterChange($event)"
+      scrollable="true">
+      <ion-segment-button value="all">
+        <ion-label>All</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="confirmed">
+        <ion-label>Confirmed</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="processing">
+        <ion-label>Processing</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="collected">
+        <ion-label>Collected</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="delivered">
+        <ion-label>Delivered</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="refunded">
+        <ion-label>Refunded</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading orders...</p>
+  </div>
+
+  <!-- Orders List -->
+  <ion-list *ngIf="!isLoading">
+    <ion-item-sliding *ngFor="let order of filteredOrders">
+      <ion-item button (click)="viewOrderDetails(order)">
+        <ion-label>
+          <h2>
+            <span class="order-number">Order #{{ order.order_number }}</span>
+            <ion-badge [color]="getStatusColor(order.status)">
+              {{ order.status | titlecase }}
+            </ion-badge>
+          </h2>
+          <p>
+            <ion-icon name="person-outline"></ion-icon>
+            Customer: {{ order.customer?.firstname || '' }} {{ order.customer?.lastname || '' }} ({{ order.customer?.email || 'N/A' }})
+          </p>
+          <p>
+            <ion-icon name="storefront-outline"></ion-icon>
+            Vendor: {{ order.vendor?.displayname || (order.vendor?.firstname + ' ' + order.vendor?.lastname) || 'N/A' }}
+          </p>
+          <div class="order-details">
+            <p class="amount">
+              <ion-icon name="cash-outline"></ion-icon>
+              {{ formatCurrency(order.total || 0) }}
+            </p>
+            <p class="date">
+              <ion-icon name="calendar-outline"></ion-icon>
+              {{ formatDate(order.created_at) }}
+            </p>
+          </div>
+        </ion-label>
+        <ion-button 
+          slot="end" 
+          fill="clear" 
+          size="small" 
+          (click)="showStatusUpdateOptions(order); $event.stopPropagation()"
+          class="status-update-button">
+          <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+        </ion-button>
+      </ion-item>
+      
+      <ion-item-options side="end">
+        <!-- Quick Actions - Opens the full action sheet -->
+        <ion-item-option 
+          color="primary"
+          (click)="showStatusUpdateOptions(order)">
+          <ion-icon name="ellipsis-horizontal-outline" slot="icon-only"></ion-icon>
+          Actions
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredOrders.length === 0" class="empty-state">
+    <ion-icon name="bag-handle-outline"></ion-icon>
+    <h3>No orders found</h3>
+    <p *ngIf="searchTerm">Try adjusting your search</p>
+  </div>
+
+</ion-content>
+

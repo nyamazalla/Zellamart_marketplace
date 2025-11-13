@@ -1,0 +1,221 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <div class="header-content">
+        <ion-icon name="people-outline" class="header-icon"></ion-icon>
+        <span>Community Chat</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadMessages()">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="community-chat-content">
+  <ion-refresher slot="fixed" (ionRefresh)="refreshMessages($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Loading community messages...</p>
+  </div>
+
+  <!-- Messages Container -->
+  <div class="messages-container" *ngIf="!isLoading">
+    <!-- Empty State -->
+    <div *ngIf="messages.length === 0" class="empty-state">
+      <ion-icon name="chatbubbles-outline" class="empty-icon"></ion-icon>
+      <h2>No messages yet</h2>
+      <p>Be the first to start the conversation!</p>
+    </div>
+
+    <!-- Messages List -->
+    <div *ngFor="let message of messages" class="message-card" [class.my-message]="isMyMessage(message)">
+      <!-- Main Message -->
+      <div class="main-message">
+        <ion-avatar class="message-avatar">
+          <img 
+            [src]="getUserAvatar(message)" 
+            [alt]="getDisplayName(message)"
+            [title]="getDisplayName(message)"
+            (error)="onImageError($event)"
+            title="User avatar">
+        </ion-avatar>
+
+        <div class="message-content-wrapper">
+          <div class="message-header">
+            <span class="sender-name" [class.my-name]="isMyMessage(message)">
+              {{ getDisplayName(message) }}
+            </span>
+            <span class="message-time" [title]="formatFullDate(message.created_at)">
+              {{ formatTime(message.created_at) }}
+            </span>
+          </div>
+
+          <div class="message-body">
+            <p class="message-text">{{ message.content }}</p>
+          </div>
+
+          <div class="message-actions">
+            <ion-button fill="clear" size="small" (click)="startReply(message)" class="reply-button">
+              <ion-icon name="arrow-undo-outline" slot="start"></ion-icon>
+              <span>Reply</span>
+            </ion-button>
+            <span class="reply-count" *ngIf="message.replies && message.replies.length > 0">
+              {{ message.replies.length }} {{ message.replies.length === 1 ? 'reply' : 'replies' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Replies Section -->
+      <div *ngIf="message.replies && message.replies.length > 0" class="replies-container">
+        <div class="replies-divider">
+          <ion-icon name="return-down-forward-outline"></ion-icon>
+          <span>{{ message.replies.length }} {{ message.replies.length === 1 ? 'Reply' : 'Replies' }}</span>
+        </div>
+
+        <div *ngFor="let reply of message.replies" class="reply-item">
+          <ion-avatar class="reply-avatar">
+            <img 
+              [src]="getUserAvatar(reply)" 
+              [alt]="getDisplayName(reply)"
+              [title]="getDisplayName(reply)"
+              (error)="onImageError($event)"
+              title="User avatar">
+          </ion-avatar>
+
+          <div class="reply-content-wrapper">
+            <div class="reply-header">
+              <span class="reply-sender-name" [class.my-name]="isMyMessage(reply)">
+                {{ getDisplayName(reply) }}
+              </span>
+              <span class="reply-time" [title]="formatFullDate(reply.created_at)">
+                {{ formatTime(reply.created_at) }}
+              </span>
+            </div>
+
+            <div class="reply-body">
+              <p class="reply-text">{{ reply.content }}</p>
+            </div>
+
+            <div class="reply-actions">
+              <ion-button fill="clear" size="small" (click)="startReply(reply)" class="reply-button">
+                <ion-icon name="arrow-undo-outline" slot="start"></ion-icon>
+                <span>Reply</span>
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reply Input for this message -->
+      <div *ngIf="replyToMessage && replyToMessage.id === message.id" class="reply-input-container">
+        <div class="reply-input-header">
+          <span>Replying to {{ getDisplayName(message) }}</span>
+          <ion-button fill="clear" size="small" (click)="cancelReply()">
+            <ion-icon name="close" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+        <div class="reply-input-wrapper">
+          <ion-textarea
+            id="reply-input"
+            [(ngModel)]="replyText"
+            placeholder="Write a reply..."
+            rows="2"
+            [maxlength]="1000"
+            [counter]="true"
+            class="reply-textarea">
+          </ion-textarea>
+          <ion-button 
+            fill="solid" 
+            color="primary" 
+            (click)="sendReply()"
+            [disabled]="!replyText.trim()"
+            class="send-reply-button">
+            <ion-icon name="send" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spacer for input -->
+  <div class="spacer"></div>
+</ion-content>
+
+<!-- Main Message Input Footer -->
+<ion-footer class="message-input-footer">
+  <div class="input-container">
+    <div class="input-wrapper">
+      <ion-avatar class="current-user-avatar">
+        <img 
+          [src]="getCurrentUserAvatar()" 
+          [alt]="currentUserName || 'Your avatar'"
+          [title]="currentUserName || 'Your avatar'"
+          (error)="onImageError($event)"
+          title="Your avatar">
+      </ion-avatar>
+      
+      <div class="input-field-wrapper">
+        <ion-textarea
+          [(ngModel)]="newMessage"
+          placeholder="Share your thoughts with the community..."
+          rows="2"
+          [maxlength]="2000"
+          [counter]="true"
+          (keydown.enter)="handleKeyDown($any($event))"
+          class="message-textarea">
+        </ion-textarea>
+        
+        <ion-button 
+          fill="solid" 
+          color="primary" 
+          (click)="sendMessage()"
+          [disabled]="!newMessage.trim()"
+          class="send-button">
+          <ion-icon name="send" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Reply Preview -->
+    <div *ngIf="replyToMessage && !replyToMessage.parent_id" class="reply-preview">
+      <div class="reply-preview-content">
+        <ion-icon name="arrow-undo-outline" class="reply-preview-icon"></ion-icon>
+        <div class="reply-preview-text">
+          <strong>Replying to {{ getDisplayName(replyToMessage) }}</strong>
+          <p>{{ replyToMessage.content && replyToMessage.content.length > 50 ? replyToMessage.content.substring(0, 50) + '...' : (replyToMessage.content || '') }}</p>
+        </div>
+        <ion-button fill="clear" size="small" (click)="cancelReply()">
+          <ion-icon name="close" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+      
+      <div class="reply-input-wrapper-inline">
+        <ion-textarea
+          id="reply-input"
+          [(ngModel)]="replyText"
+          placeholder="Write a reply..."
+          rows="2"
+          [maxlength]="1000"
+          [counter]="true"
+          class="reply-textarea-inline">
+        </ion-textarea>
+        <ion-button 
+          fill="solid" 
+          color="primary" 
+          (click)="sendReply()"
+          [disabled]="!replyText.trim()"
+          class="send-reply-button-inline">
+          <ion-icon name="send" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-footer>

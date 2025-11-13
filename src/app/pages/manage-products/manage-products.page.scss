@@ -1,0 +1,317 @@
+ion-content {
+    --background: #89a082; // light gray background
+  }
+
+  ion-toolbar {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.main-header {
+    background: #89a082;
+}
+
+ion-segment {
+    // box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+ 
+    ion-label {
+        color: white;
+    }
+}
+
+/* Header Gradient */
+.header-gradient {
+    --background: linear-gradient(90deg, #4a90e2, #50e3c2);
+    color: #fff;
+  }
+  
+  /* Toolbar Buttons */
+  ion-toolbar ion-button {
+    --color: #fff;
+  }
+  
+  /* Card Styling */
+  ion-card {
+    margin-bottom: 20px;
+    // padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.2s ease-in-out;
+    background: #bcd6c7;
+  
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+  }
+  
+  /* Card Header */
+  ion-card-header {
+    background: #f8f8f8;
+    ion-card-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #333;
+    }
+    ion-card-subtitle {
+      color: #b4b6b8;
+      font-size: 0.9rem;
+    }
+  }
+  
+  /* Form Inputs */
+  ion-item {
+    // --background: #fff;
+    --background: #eaf1f3;
+    --border-radius: 10px;
+    margin: 12px;
+  
+    ion-label {
+      color: #555;
+      font-weight: 500;
+    }
+  
+    ion-input, ion-textarea, ion-select {
+      color: #333;
+    }
+  }
+  
+  /* Buttons */
+  ion-button {
+    border-radius: 8px;
+    font-weight: 600;
+  
+    &[color="danger"] {
+      --background: #e74c3c;
+      --color: #fff;
+    }
+  }
+  
+  /* Product Photos */
+  ion-item input[type="file"] {
+    display: block;
+    margin-top: 8px;
+  }
+  
+  /* Grid View Styling */
+  ion-grid ion-col ion-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+  }
+  
+  /* List View Styling */
+  ion-list ion-item ion-thumbnail img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  /* Searchbar Styling */
+  ion-searchbar {
+    margin-bottom: 15px;
+    --background: #f0f0f0;
+    --border-radius: 12px;
+    --placeholder-color: #aaa;
+    --color: #333;
+  }
+  
+  /* Segment Styling */
+  ion-segment {
+    margin-bottom: 15px;
+    ion-segment-button {
+      font-weight: 600;
+      color: #4a90e2;
+  
+      &.segment-activated {
+        background: #4a90e2;
+        color: #fff;
+      }
+    }
+  }
+  
+  /* Mobile Responsiveness */
+  @media (max-width: 600px) {
+    ion-card-header ion-card-title {
+      font-size: 1rem;
+    }
+  
+    ion-grid ion-col {
+      width: 100%;
+    }
+  
+    ion-button {
+      font-size: 0.85rem;
+    }
+  }
+
+  ion-list {
+    background: transparent;
+  }
+
+  form {
+    --background: transparent;
+  }
+
+// Form Section Styles
+.form-section {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  h3 {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 8px;
+  }
+
+  ion-item {
+    margin-bottom: 8px;
+    --background: transparent;
+    --border-color: #e0e0e0;
+    --border-radius: 8px;
+  }
+}
+
+// Custom Fields Styles
+.custom-fields {
+  .custom-field {
+    background: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #e0e0e0;
+
+    ion-item {
+      margin-bottom: 8px;
+    }
+
+    ion-button {
+      margin-top: 8px;
+    }
+  }
+}
+
+// Image Preview Styles
+// Enhanced image upload styling
+.image-upload-area {
+  margin-bottom: 20px;
+  
+  .upload-button {
+    --border-radius: 12px;
+    --border-width: 2px;
+    --border-style: dashed;
+    --border-color: #007bff;
+    --color: #007bff;
+    margin-bottom: 8px;
+    height: 60px;
+    
+    &:hover {
+      --background: rgba(0, 123, 255, 0.1);
+    }
+  }
+  
+  .upload-hint {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    margin: 0;
+  }
+}
+
+.image-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  
+  .preview-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background: white;
+    transition: transform 0.2s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+    
+    img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+    
+    .image-info {
+      padding: 8px;
+      background: #f8f9fa;
+      
+      .image-name {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: #333;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 2px;
+      }
+      
+      .image-size {
+        display: block;
+        font-size: 10px;
+        color: #666;
+      }
+    }
+    
+    .remove-button {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      --padding-start: 6px;
+      --padding-end: 6px;
+      --padding-top: 6px;
+      --padding-bottom: 6px;
+      --background: rgba(220, 53, 69, 0.9);
+      --border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      
+      ion-icon {
+        font-size: 14px;
+        color: white;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .form-section {
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+
+  .image-preview {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
+
+    .preview-item img {
+      height: 80px;
+    }
+  }
+
+  .custom-field {
+    padding: 12px;
+  }
+}
+  

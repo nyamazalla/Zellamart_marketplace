@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/transactions"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Transaction Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="tx">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>ID: {{ tx.id }}</ion-card-title>
+      <ion-card-subtitle>Status: {{ tx.status || 'completed' }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item><ion-label>Amount</ion-label><ion-note slot="end">LSL {{ tx.amount || tx.totalAmount | number:'1.2-2' }}</ion-note></ion-item>
+        <ion-item><ion-label>Type</ion-label><ion-note slot="end">{{ tx.type || 'payment' }}</ion-note></ion-item>
+        <ion-item><ion-label>Date</ion-label><ion-note slot="end">{{ tx.createdAt?.toDate?.() || tx.createdAt | date:'medium' }}</ion-note></ion-item>
+        <ion-item *ngIf="tx.userId"><ion-label>User</ion-label><ion-note slot="end">{{ tx.userId }}</ion-note></ion-item>
+        <ion-item *ngIf="tx.vendorId"><ion-label>Vendor</ion-label><ion-note slot="end">{{ tx.vendorId }}</ion-note></ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+

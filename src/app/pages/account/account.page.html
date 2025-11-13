@@ -1,0 +1,475 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My Account</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showAccountOptions()">
+        <ion-icon name="ellipsis-vertical-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading account...</p>
+  </div>
+
+  <!-- Account Content -->
+  <div *ngIf="!isLoading && user" class="account-content">
+
+    <!-- Profile Header -->
+    <ion-card class="profile-card">
+      <ion-card-content>
+        <div class="profile-header">
+          <div class="profile-avatar-container">
+            <ion-avatar class="profile-avatar">
+              <img [src]="profileImageUrl || user.profileImageUrl || user.profileimageurl || 'https://i.pravatar.cc/150?img=12'" [alt]="user.displayName || user.full_name || user.email || 'User'" [title]="user.displayName || user.full_name || user.email || 'User'" title="User profile picture">
+            </ion-avatar>
+            <ion-button 
+              *ngIf="isEditing" 
+              fill="clear" 
+              size="small" 
+              class="change-photo-btn"
+              (click)="fileInput.click()">
+              <ion-icon name="camera-outline"></ion-icon>
+            </ion-button>
+            <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" class="file-input-hidden" title="Upload profile picture" aria-label="Upload profile picture">
+          </div>
+          <div class="profile-info">
+            <h2>{{ user.displayName || user.full_name || (user.firstname && user.lastname ? (user.firstname + ' ' + user.lastname) : (user.firstName && user.lastName ? (user.firstName + ' ' + user.lastName) : (user.email || 'User'))) }}</h2>
+            <p>{{ user.email }}</p>
+            <p *ngIf="user.location" class="location">
+              <ion-icon name="location-outline" size="small"></ion-icon>
+              {{ user.location }}
+            </p>
+            <div class="profile-badges">
+              <ion-badge *ngIf="user.isEmailVerified" color="success">
+                <ion-icon name="checkmark-circle" size="small"></ion-icon>
+                Verified
+              </ion-badge>
+              <ion-badge *ngIf="user.role === 'vendor'" color="primary">
+                <ion-icon name="storefront" size="small"></ion-icon>
+                Vendor
+              </ion-badge>
+            </div>
+          </div>
+          <ion-button 
+            fill="outline" 
+            size="small" 
+            (click)="toggleEdit()"
+            *ngIf="!isEditing">
+            <ion-icon name="create-outline" slot="start"></ion-icon>
+            Edit
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Quick Actions -->
+    <ion-card class="quick-actions-card">
+      <ion-card-content>
+        <h3>Quick Actions</h3>
+        <div class="quick-actions-grid">
+          <div class="action-item" (click)="goToOrders()">
+            <ion-icon name="receipt-outline" color="primary"></ion-icon>
+            <span>My Orders</span>
+          </div>
+          <div class="action-item" (click)="goToWishlist()">
+            <ion-icon name="heart-outline" color="danger"></ion-icon>
+            <span>Wishlist</span>
+          </div>
+          <div class="action-item" (click)="goToTransactions()">
+            <ion-icon name="card-outline" color="success"></ion-icon>
+            <span>Transactions</span>
+          </div>
+          <div class="action-item" (click)="goToSales()" *ngIf="user.role === 'vendor'">
+            <ion-icon name="trending-up-outline" color="warning"></ion-icon>
+            <span>Sales Analytics</span>
+          </div>
+          <div class="action-item" (click)="addAddress()">
+            <ion-icon name="location-outline" color="tertiary"></ion-icon>
+            <span>Add Address</span>
+          </div>
+          <div class="action-item" (click)="goToSettings()">
+            <ion-icon name="settings-outline" color="medium"></ion-icon>
+            <span>Settings</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Profile Information -->
+    <ion-card class="profile-info-card">
+      <ion-card-header>
+        <ion-card-title>Profile Information</ion-card-title>
+        <ion-button 
+          *ngIf="!isEditing" 
+          fill="clear" 
+          size="small" 
+          (click)="toggleEdit()">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Edit
+        </ion-button>
+      </ion-card-header>
+      <ion-card-content>
+        <div *ngIf="!isEditing" class="profile-details">
+          <div class="detail-item">
+            <ion-icon name="person-outline"></ion-icon>
+            <div class="detail-content">
+              <span class="detail-label">Name</span>
+              <span class="detail-value">{{ user.displayName || user.full_name || (user.firstname && user.lastname ? (user.firstname + ' ' + user.lastname) : (user.firstName && user.lastName ? (user.firstName + ' ' + user.lastName) : (user.email || 'User'))) }}</span>
+            </div>
+          </div>
+          <div class="detail-item">
+            <ion-icon name="mail-outline"></ion-icon>
+            <div class="detail-content">
+              <span class="detail-label">Email</span>
+              <span class="detail-value">{{ user.email }}</span>
+            </div>
+          </div>
+          <div class="detail-item" *ngIf="user.phone">
+            <ion-icon name="call-outline"></ion-icon>
+            <div class="detail-content">
+              <span class="detail-label">Phone</span>
+              <span class="detail-value">{{ user.phone }}</span>
+            </div>
+          </div>
+          <div class="detail-item" *ngIf="user.location">
+            <ion-icon name="location-outline"></ion-icon>
+            <div class="detail-content">
+              <span class="detail-label">Location</span>
+              <span class="detail-value">{{ user.location }}</span>
+            </div>
+          </div>
+          <div class="detail-item" *ngIf="user.dateOfBirth">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <div class="detail-content">
+              <span class="detail-label">Date of Birth</span>
+              <span class="detail-value">{{ user.dateOfBirth | date:'mediumDate' }}</span>
+            </div>
+          </div>
+          <div class="detail-item" *ngIf="user.gender">
+            <ion-icon name="male-female-outline"></ion-icon>
+            <div class="detail-content">
+              <span class="detail-label">Gender</span>
+              <span class="detail-value">{{ user.gender | titlecase }}</span>
+            </div>
+          </div>
+          <div class="detail-item" *ngIf="user.idType && user.idNumber">
+            <ion-icon name="card-outline"></ion-icon>
+            <div class="detail-content">
+              <span class="detail-label">{{ user.idType | titlecase }}</span>
+              <span class="detail-value">{{ user.idNumber }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Form -->
+        <form *ngIf="isEditing" (ngSubmit)="saveProfile()">
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6">
+                <ion-item>
+                  <ion-label position="floating">First Name *</ion-label>
+                  <ion-input [(ngModel)]="editForm.firstName" name="firstName" required></ion-input>
+                </ion-item>
+              </ion-col>
+              <ion-col size="6">
+                <ion-item>
+                  <ion-label position="floating">Last Name *</ion-label>
+                  <ion-input [(ngModel)]="editForm.lastName" name="lastName" required></ion-input>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12">
+                <ion-item>
+                  <ion-label position="floating">Email *</ion-label>
+                  <ion-input [(ngModel)]="editForm.email" name="email" type="email" required></ion-input>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="6">
+                <ion-item>
+                  <ion-label position="floating">Phone</ion-label>
+                  <ion-input [(ngModel)]="editForm.phone" name="phone" type="tel"></ion-input>
+                </ion-item>
+              </ion-col>
+              <ion-col size="6">
+                <ion-item>
+                  <ion-label position="floating">Location</ion-label>
+                  <ion-input [(ngModel)]="editForm.location" name="location"></ion-input>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="6">
+                <ion-item>
+                  <ion-label position="floating">Date of Birth</ion-label>
+                  <ion-input [(ngModel)]="editForm.dateOfBirth" name="dateOfBirth" type="date"></ion-input>
+                </ion-item>
+              </ion-col>
+              <ion-col size="6">
+                <ion-item>
+                  <ion-label>Gender</ion-label>
+                  <ion-select [(ngModel)]="editForm.gender" name="gender" placeholder="Select Gender">
+                    <ion-select-option value="male">Male</ion-select-option>
+                    <ion-select-option value="female">Female</ion-select-option>
+                    <ion-select-option value="other">Other</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="6">
+                <ion-item>
+                  <ion-label>ID Type</ion-label>
+                  <ion-select [(ngModel)]="editForm.idType" name="idType" placeholder="Select ID Type">
+                    <ion-select-option value="nationalId">National ID</ion-select-option>
+                    <ion-select-option value="passport">Passport</ion-select-option>
+                    <ion-select-option value="driversLicense">Driver's License</ion-select-option>
+                    <ion-select-option value="studentId">Student ID</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-col>
+              <ion-col size="6">
+                <ion-item>
+                  <ion-label position="floating">ID Number</ion-label>
+                  <ion-input [(ngModel)]="editForm.idNumber" name="idNumber"></ion-input>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+          
+          <div class="form-actions">
+            <ion-button fill="outline" (click)="toggleEdit()">Cancel</ion-button>
+            <ion-button type="submit" color="primary" [disabled]="isUploadingImage">
+              <ion-spinner *ngIf="isUploadingImage" name="crescent" size="small"></ion-spinner>
+              {{ isUploadingImage ? 'Uploading...' : 'Save Changes' }}
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Addresses -->
+    <ion-card class="addresses-card">
+      <ion-card-header>
+        <ion-card-title>My Addresses</ion-card-title>
+        <ion-button fill="clear" size="small" (click)="addAddress()">
+          <ion-icon name="add-outline" slot="start"></ion-icon>
+          Add Address
+        </ion-button>
+      </ion-card-header>
+      <ion-card-content>
+        <div *ngIf="addresses.length === 0" class="empty-addresses">
+          <ion-icon name="location-outline" size="large"></ion-icon>
+          <p>No addresses saved yet</p>
+          <ion-button fill="outline" (click)="addAddress()">Add Your First Address</ion-button>
+        </div>
+        
+        <div *ngIf="addresses.length > 0" class="addresses-list">
+          <div class="address-item" *ngFor="let address of addresses">
+            <div class="address-content">
+              <div class="address-header">
+                <h4>{{ address.firstName }} {{ address.lastName }}</h4>
+                <div class="address-badges">
+                  <ion-badge *ngIf="address.isDefault" color="success">Default</ion-badge>
+                  <ion-badge [color]="address.type === 'shipping' ? 'primary' : 'secondary'">
+                    {{ address.type | titlecase }}
+                  </ion-badge>
+                </div>
+              </div>
+              <p class="address-text">
+                {{ address.street }}{{ address.apartment ? ', ' + address.apartment : '' }}<br>
+                {{ address.city }}, {{ address.state }} {{ address.zipCode }}<br>
+                {{ address.country }}
+              </p>
+              <p class="address-phone" *ngIf="address.phone">
+                <ion-icon name="call-outline" size="small"></ion-icon>
+                {{ address.phone }}
+              </p>
+            </div>
+            <div class="address-actions">
+              <ion-button 
+                fill="clear" 
+                size="small" 
+                (click)="editAddress(address)">
+                <ion-icon name="create-outline"></ion-icon>
+              </ion-button>
+              <ion-button 
+                fill="clear" 
+                size="small" 
+                (click)="deleteAddress(address)"
+                color="danger">
+                <ion-icon name="trash-outline"></ion-icon>
+              </ion-button>
+              <ion-button 
+                *ngIf="!address.isDefault" 
+                fill="clear" 
+                size="small" 
+                (click)="setDefaultAddress(address)"
+                color="success">
+                <ion-icon name="star-outline"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Security -->
+    <ion-card class="security-card">
+      <ion-card-header>
+        <ion-card-title>Security</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="security-options">
+          <div class="security-item" (click)="changePassword()">
+            <ion-icon name="key-outline" color="primary"></ion-icon>
+            <div class="security-content">
+              <h4>Change Password</h4>
+              <p>Update your account password</p>
+            </div>
+            <ion-icon name="chevron-forward-outline" color="medium"></ion-icon>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>
+
+<!-- Address Edit Modal -->
+<ion-modal [isOpen]="isEditingAddress" (didDismiss)="cancelAddressEdit()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>{{ editingAddress ? 'Edit Address' : 'Add Address' }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cancelAddressEdit()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <form (ngSubmit)="saveAddress()">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="6">
+              <ion-item>
+                <ion-label position="floating">First Name *</ion-label>
+                <ion-input [(ngModel)]="newAddress.firstName" name="firstName" required></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6">
+              <ion-item>
+                <ion-label position="floating">Last Name *</ion-label>
+                <ion-input [(ngModel)]="newAddress.lastName" name="lastName" required></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12">
+              <ion-item>
+                <ion-label position="floating">Company</ion-label>
+                <ion-input [(ngModel)]="newAddress.company" name="company"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12">
+              <ion-item>
+                <ion-label position="floating">Street Address *</ion-label>
+                <ion-input [(ngModel)]="newAddress.street" name="street" required></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12">
+              <ion-item>
+                <ion-label position="floating">Apartment, Suite, etc.</ion-label>
+                <ion-input [(ngModel)]="newAddress.apartment" name="apartment"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="6">
+              <ion-item>
+                <ion-label position="floating">City *</ion-label>
+                <ion-input [(ngModel)]="newAddress.city" name="city" required></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6">
+              <ion-item>
+                <ion-label position="floating">State</ion-label>
+                <ion-input [(ngModel)]="newAddress.state" name="state"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="6">
+              <ion-item>
+                <ion-label position="floating">ZIP Code</ion-label>
+                <ion-input [(ngModel)]="newAddress.zipCode" name="zipCode"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6">
+                <ion-item>
+                  <ion-label>Country</ion-label>
+                  <ion-select [(ngModel)]="newAddress.country" name="country">
+                    <ion-select-option value="Lesotho">Lesotho</ion-select-option>
+                    <ion-select-option value="South Africa">South Africa</ion-select-option>
+                    <ion-select-option value="Botswana">Botswana</ion-select-option>
+                    <ion-select-option value="Namibia">Namibia</ion-select-option>
+                    <ion-select-option value="Zimbabwe">Zimbabwe</ion-select-option>
+                  </ion-select>
+                </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12">
+              <ion-item>
+                <ion-label position="floating">Phone *</ion-label>
+                <ion-input [(ngModel)]="newAddress.phone" name="phone" type="tel" required></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12">
+              <ion-item>
+                <ion-label>Address Type</ion-label>
+                <ion-select [(ngModel)]="newAddress.type" name="type">
+                  <ion-select-option value="shipping">Shipping Address</ion-select-option>
+                  <ion-select-option value="billing">Billing Address</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12">
+              <ion-item>
+                <ion-checkbox [(ngModel)]="newAddress.isDefault" name="isDefault"></ion-checkbox>
+                <ion-label>Set as default address</ion-label>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+        
+        <div class="modal-actions">
+          <ion-button fill="outline" (click)="cancelAddressEdit()">Cancel</ion-button>
+          <ion-button type="submit" color="primary">Save Address</ion-button>
+        </div>
+      </form>
+    </ion-content>
+  </ng-template>
+</ion-modal>

@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Transactions</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item *ngFor="let t of transactions" (click)="viewDetails(t.id)">
+      <ion-label>
+        <h2>{{ t.type | titlecase }} - LSL {{ t.amount || t.totalAmount | number:'1.2-2' }}</h2>
+        <p>{{ t.createdAt?.toDate?.() || t.createdAt | date:'short' }}</p>
+      </ion-label>
+      <ion-badge [color]="t.status === 'completed' ? 'success' : 'medium'">{{ t.status || 'completed' }}</ion-badge>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+
